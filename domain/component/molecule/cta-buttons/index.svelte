@@ -1,10 +1,7 @@
 <script lang="ts">
 	import BaseIcon from '$stylist/svg/component/atom/icon/index.svelte';
 	import type { RecipeCtaButtons } from '$stylist/domain/interface/recipe/cta-buttons';
-
-	const Package = 'box';
-	const Layers = 'layers';
-	const ArrowRight = 'arrow-right';
+	import createCtaButtonsState from '$stylist/domain/component/molecule/cta-buttons/state.svelte';
 
 	let {
 		// Kept so it is not spread onto the wrapper as an attribute.
@@ -17,48 +14,51 @@
 		playgroundTitle = 'Interactive Playground',
 		playgroundDescription = 'Experiment with components, explore their behavior, and learn from working examples.',
 		playgroundActionLabel = 'Start Exploring',
+		mcpHref = '#mcp',
+		mcpTitle = 'Use MCP',
+		mcpDescription = 'Connect your coding assistant to the library, its source code, stories, and actual component contracts.',
+		mcpActionLabel = 'Connect Your Assistant',
 		onComponentsOpen,
 		onPlaygroundOpen,
 		class: className = '',
 		...restProps
 	}: RecipeCtaButtons = $props();
 
-	function handleComponentsClick(event: MouseEvent) {
-		if (!onComponentsOpen) return;
-		event.preventDefault();
-		onComponentsOpen();
-	}
-
-	function handlePlaygroundClick(event: MouseEvent) {
-		if (!onPlaygroundOpen) return;
-		event.preventDefault();
-		onPlaygroundOpen();
-	}
+	const state = createCtaButtonsState(() => ({ onComponentsOpen, onPlaygroundOpen }));
 </script>
 
 <div class={`c-marketing-cta-buttons ${className}`} {...restProps}>
-	<a href={componentsHref} class="cta-card cta-card--warm" onclick={handleComponentsClick}>
+	<a href={componentsHref} class="cta-card cta-card--warm" onclick={state.openComponents}>
 		<span class="cta-card-icon" aria-hidden="true">
-			<BaseIcon name={Package} size={28} />
+			<BaseIcon name="component" size={28} />
 		</span>
 		<h3 class="cta-card-title">{componentsTitle}</h3>
 		<p class="cta-card-desc">{componentsDescription}</p>
 		<span class="cta-card-action">
 			{componentsActionLabel}
-			<BaseIcon name={ArrowRight} size={18} class="cta-arrow" />
+			<BaseIcon name="arrow-right" size={18} class="cta-arrow" />
 		</span>
 	</a>
 
-	<a href={playgroundHref} class="cta-card cta-card--cool" onclick={handlePlaygroundClick}>
+	<a href={playgroundHref} class="cta-card cta-card--cool" onclick={state.openPlayground}>
 		<span class="cta-card-icon" aria-hidden="true">
-			<BaseIcon name={Layers} size={28} />
+			<BaseIcon name="layers" size={28} />
 		</span>
 		<h3 class="cta-card-title">{playgroundTitle}</h3>
 		<p class="cta-card-desc">{playgroundDescription}</p>
 		<span class="cta-card-action">
 			{playgroundActionLabel}
-			<BaseIcon name={ArrowRight} size={18} class="cta-arrow" />
+			<BaseIcon name="arrow-right" size={18} class="cta-arrow" />
 		</span>
+	</a>
+
+	<a href={mcpHref} class="cta-card cta-card--mcp">
+		<span class="cta-card-icon" aria-hidden="true"><BaseIcon name="code" size={28} /></span>
+		<h3 class="cta-card-title">{mcpTitle}</h3>
+		<p class="cta-card-desc">{mcpDescription}</p>
+		<span class="cta-card-action"
+			>{mcpActionLabel}<BaseIcon name="arrow-right" size={18} class="cta-arrow" /></span
+		>
 	</a>
 </div>
 
@@ -67,14 +67,14 @@
 		margin-left: auto;
 		margin-right: auto;
 		display: grid;
-		max-width: 64rem;
+		max-width: 72rem;
 		grid-template-columns: 1fr;
 		gap: 1.5rem;
 	}
 
-	@media (min-width: 768px) {
+	@media (min-width: 900px) {
 		.c-marketing-cta-buttons {
-			grid-template-columns: repeat(2, 1fr);
+			grid-template-columns: repeat(3, minmax(0, 1fr));
 		}
 	}
 
@@ -87,7 +87,7 @@
 		overflow: hidden;
 		border-radius: 28px;
 		border: 1px solid color-mix(in srgb, var(--cta-accent) 22%, var(--color-border-primary));
-		padding: 2rem;
+		padding: clamp(1.25rem, 2.5vw, 2rem);
 		color: var(--color-text-primary);
 		text-align: left;
 		text-decoration: none;
@@ -135,6 +135,22 @@
 				transparent 55%
 			),
 			color-mix(in srgb, var(--color-background-primary) 92%, white 8%);
+	}
+
+	.cta-card--mcp {
+		--cta-accent: var(--color-success-500, #10b981);
+		background:
+			radial-gradient(
+				circle at top left,
+				color-mix(in srgb, var(--cta-accent) 18%, transparent),
+				transparent 65%
+			),
+			color-mix(in srgb, var(--color-background-primary) 92%, white 8%);
+	}
+
+	.cta-card:focus-visible {
+		outline: 3px solid var(--cta-accent);
+		outline-offset: 4px;
 	}
 
 	.cta-card-icon {

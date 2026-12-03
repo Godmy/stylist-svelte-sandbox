@@ -6,7 +6,10 @@
 	import SamoOverview from '$stylist/domain/component/molecule/samo-overview/index.svelte';
 	import SamoPractice from '$stylist/domain/component/molecule/samo-practice/index.svelte';
 	import SamoSolidGrid from '$stylist/domain/component/molecule/samo-solid-grid/index.svelte';
+	import SamoMcp from '$stylist/domain/component/molecule/samo-mcp/index.svelte';
 	import type { RecipeSamoMethodology } from '$stylist/domain/interface/recipe/samo-methodology';
+	import { SAMO_CHAPTER_LABEL } from '$stylist/domain/const/map/samo-chapter';
+	import { scrollToChapter } from '$stylist/domain/function/script/scroll-to-chapter';
 
 	let {
 		navLabel = 'Inside the methodology',
@@ -14,35 +17,17 @@
 		onOpenGuide,
 		class: className = ''
 	}: RecipeSamoMethodology = $props();
-
-	const chapters = [
-		{ id: 'samo-overview', label: 'SAMO' },
-		{ id: 'samo-solid', label: 'SOLID' },
-		{ id: 'samo-assembly', label: 'Assembly' },
-		{ id: 'samo-nested', label: 'Nested methods' },
-		{ id: 'samo-morphology', label: 'Morphological box' },
-		{ id: 'samo-architecture', label: 'Governance' },
-		{ id: 'samo-practice', label: 'Practice' }
-	];
-
-	// Scrolls instead of using hash links, so the sandbox's own routing state stays untouched.
-	function openChapter(id: string) {
-		const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-		document
-			.getElementById(id)
-			?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
-	}
 </script>
 
 <section class={`c-samo-methodology ${className}`} aria-label="SAMO methodology">
 	<nav class="smt-nav" aria-label={navLabel}>
 		<span class="smt-nav-label">{navLabel}</span>
 		<ul class="smt-nav-list">
-			{#each chapters as chapter, index (chapter.id)}
+			{#each Object.entries(SAMO_CHAPTER_LABEL) as [id, label], index (id)}
 				<li>
-					<button type="button" class="smt-nav-link" onclick={() => openChapter(chapter.id)}>
+					<button type="button" class="smt-nav-link" onclick={() => scrollToChapter(id)}>
 						<span class="smt-nav-index">{String(index + 1).padStart(2, '0')}</span>
-						{chapter.label}
+						{label}
 					</button>
 				</li>
 			{/each}
@@ -75,6 +60,9 @@
 	</div>
 	<div id="samo-practice" class="smt-chapter">
 		<SamoPractice />
+	</div>
+	<div id="mcp" class="smt-chapter" tabindex="-1">
+		<SamoMcp />
 	</div>
 
 	{#if onOpenGuide}
@@ -156,6 +144,16 @@
 
 	.smt-chapter {
 		scroll-margin-top: 1.5rem;
+	}
+
+	#mcp {
+		scroll-margin-top: 10rem;
+	}
+
+	@media (min-width: 900px) {
+		#mcp {
+			scroll-margin-top: 6.5rem;
+		}
 	}
 
 	.smt-guide-link {

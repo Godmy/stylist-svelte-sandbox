@@ -1209,7 +1209,7 @@
         },
         "molecule": {
           "cluster-toolbar": "DEFINED_RENDERED_STORY_COMPONENT",
-          "cta-buttons": "DEFINED_STORY_COMPONENT",
+          "cta-buttons": "DEFINED_REACTIVE_STORY_COMPONENT",
           "device-viewport": "DEFINED_RENDERED_STORY_COMPONENT",
           "domain-list": "DEFINED_RENDERED_STORY_COMPONENT",
           "domain-menu": "DEFINED_RENDERED_STORY_COMPONENT",
@@ -1227,6 +1227,7 @@
           "samo-extension-walkthrough": "DEFINED_REACTIVE_STORY_COMPONENT",
           "samo-guide-hero": "DEFINED_STORY_COMPONENT",
           "samo-local-dev": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "samo-mcp": "DEFINED_STORY_COMPONENT",
           "samo-morphology-box": "DEFINED_REACTIVE_STORY_COMPONENT",
           "samo-nested-methods": "DEFINED_REACTIVE_STORY_COMPONENT",
           "samo-overview": "DEFINED_REACTIVE_STORY_COMPONENT",
@@ -1274,7 +1275,8 @@
           "stylist-preview-view-mode": "INDEXED_CONST"
         },
         "map": {
-          "controller-type": "INDEX_BARREL"
+          "controller-type": "INDEX_BARREL",
+          "samo-chapter": "INDEXED_CONST"
         },
         "object": {
           "controller-type": "INDEXED_CONST",
@@ -1322,6 +1324,9 @@
           "preview-variables": "INDEXED_FUNCTION",
           "story-controls": "INDEXED_FUNCTION",
           "tree-families": "INDEXED_FUNCTION"
+        },
+        "script": {
+          "scroll-to-chapter": "INDEXED_FUNCTION"
         },
         "serialize": {
           "unknown-error": "INDEXED_FUNCTION"
@@ -1377,6 +1382,7 @@
           "samo-extension-walkthrough": "INDEXED_INTERFACE",
           "samo-guide-hero": "INDEXED_INTERFACE",
           "samo-local-dev": "INDEXED_INTERFACE",
+          "samo-mcp": "INDEXED_INTERFACE",
           "samo-methodology": "INDEXED_INTERFACE",
           "samo-morphology-box": "INDEXED_INTERFACE",
           "samo-nested-methods": "INDEXED_INTERFACE",

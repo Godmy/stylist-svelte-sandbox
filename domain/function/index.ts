@@ -14,6 +14,7 @@ export {
 	resolveStoryControls,
 	resolveTreeFamilies
 } from './resolve';
+export { scrollToChapter } from './script';
 export { serializeUnknownError } from './serialize';
 export {
 	createComponentFeedbackState,

@@ -24,6 +24,7 @@ export {
 	SamoExtensionWalkthrough,
 	SamoGuideHero,
 	SamoLocalDev,
+	SamoMcp,
 	SamoMorphologyBox,
 	SamoNestedMethods,
 	SamoOverview,

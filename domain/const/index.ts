@@ -6,7 +6,10 @@ export {
 	TOKEN_STYLIST_PREVIEW_SORT_BY,
 	TOKEN_STYLIST_PREVIEW_VIEW_MODE
 } from './array';
-export { TOKEN_CONTROLLER_TYPE } from './map';
+export {
+	SAMO_CHAPTER_LABEL,
+	TOKEN_CONTROLLER_TYPE
+} from './map';
 export {
 	DOMAIN_SCREEN,
 	PREVIEW_CONTROLS

@@ -36,6 +36,7 @@ export type {
 	RecipeSamoExtensionWalkthrough,
 	RecipeSamoGuideHero,
 	RecipeSamoLocalDev,
+	RecipeSamoMcp,
 	RecipeSamoMethodology,
 	RecipeSamoMorphologyBox,
 	RecipeSamoNestedMethods,

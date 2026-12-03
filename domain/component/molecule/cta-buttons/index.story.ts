@@ -7,10 +7,11 @@ export default {
 	component: CtaButtons,
 	title: 'CtaButtons',
 	description:
-		'Pair of call-to-action cards that lead to the component library and the playground.',
+		'Three call-to-action cards for the component library, playground, and MCP connection guide.',
 	args: {
 		componentsHref: '#components',
 		playgroundHref: '#playground',
+		mcpHref: '#mcp',
 		componentsTitle: 'Explore Components',
 		componentsDescription:
 			'Discover reusable UI components, organized examples, documentation, and source code.',
@@ -26,6 +27,9 @@ export default {
 		componentsActionLabel: { type: 'text' },
 		playgroundTitle: { type: 'text' },
 		playgroundDescription: { type: 'text' },
-		playgroundActionLabel: { type: 'text' }
+		playgroundActionLabel: { type: 'text' },
+		mcpTitle: { type: 'text' },
+		mcpDescription: { type: 'text' },
+		mcpActionLabel: { type: 'text' }
 	}
 } satisfies ContractStory<RecipeCtaButtons>;

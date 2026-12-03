@@ -73,7 +73,7 @@
 				cluster: 'component',
 				joint: 'molecule',
 				family: 'cta-buttons',
-				caption: 'The two cards right under the hero on this page.'
+				caption: 'The three cards right under the hero on this page.'
 			},
 			{
 				module: 'interaction',

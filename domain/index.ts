@@ -35,6 +35,7 @@ export {
 	SamoExtensionWalkthrough,
 	SamoGuideHero,
 	SamoLocalDev,
+	SamoMcp,
 	SamoMethodology,
 	SamoMorphologyBox,
 	SamoNestedMethods,
@@ -66,6 +67,7 @@ export {
 	JOINT_TOOLBAR_ITEMS,
 	PRESET_FILE,
 	PREVIEW_CONTROLS,
+	SAMO_CHAPTER_LABEL,
 	STYLIST_GRAPH_WORKSPACE_SEED,
 	TOKEN_CONTROLLER_TYPE,
 	TOKEN_STYLIST_PREVIEW_SORT_BY,
@@ -90,6 +92,7 @@ export {
 	resolvePreviewVariables,
 	resolveStoryControls,
 	resolveTreeFamilies,
+	scrollToChapter,
 	serializeUnknownError,
 	transformStoryJson
 } from './function';
@@ -183,6 +186,7 @@ export type {
 	RecipeSamoExtensionWalkthrough,
 	RecipeSamoGuideHero,
 	RecipeSamoLocalDev,
+	RecipeSamoMcp,
 	RecipeSamoMethodology,
 	RecipeSamoMorphologyBox,
 	RecipeSamoNestedMethods,

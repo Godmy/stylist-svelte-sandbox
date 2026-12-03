@@ -18,6 +18,7 @@ export { SamoChangeFlow } from './samo-change-flow/index';
 export { SamoExtensionWalkthrough } from './samo-extension-walkthrough/index';
 export { SamoGuideHero } from './samo-guide-hero/index';
 export { SamoLocalDev } from './samo-local-dev/index';
+export { SamoMcp } from './samo-mcp/index';
 export { SamoMorphologyBox } from './samo-morphology-box/index';
 export { SamoNestedMethods } from './samo-nested-methods/index';
 export { SamoOverview } from './samo-overview/index';

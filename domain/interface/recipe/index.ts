@@ -34,6 +34,7 @@ export type { RecipeSamoChangeFlow } from './samo-change-flow';
 export type { RecipeSamoExtensionWalkthrough } from './samo-extension-walkthrough';
 export type { RecipeSamoGuideHero } from './samo-guide-hero';
 export type { RecipeSamoLocalDev } from './samo-local-dev';
+export type { RecipeSamoMcp } from './samo-mcp';
 export type { RecipeSamoMethodology } from './samo-methodology';
 export type { RecipeSamoMorphologyBox } from './samo-morphology-box';
 export type { RecipeSamoNestedMethods } from './samo-nested-methods';

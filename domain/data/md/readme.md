@@ -138,9 +138,9 @@ The page manifest contains only the tree, with dictionaries at every level: doma
 ## Landing copy
 
 - **Hero** (`stylist-hero`): presents Stylist Svelte as a domain-shaped workspace and shows the domain and story counts.
-- **CTA buttons**: both Explore Components and Interactive Playground open the component browser.
+- **CTA buttons**: Explore Components opens the catalog, Interactive Playground opens the component browser, and Use MCP scrolls to the MCP chapter on the landing.
 - **Why Stylist?**: Atomic Design architecture, Readable navigation, Story-first review, Domain diagnostics.
-- **Inside the methodology** (`samo-methodology`): SAMO chapters, with a link to the How it works guide.
+- **Inside the methodology** (`samo-methodology`): SAMO chapters and MCP, with a link to the How it works guide. The MCP chapter (`molecule/samo-mcp`, anchor `#mcp`) describes the public tools, connection endpoint and a practical request. The card and chapter navigation reach the same inline section; there is no standalone connection page.
 - **Our Mission**: make the component library readable before it becomes gigantic; Open Domain Workspace and Browse Components open the component browser.
 
 ## Notes

@@ -10,6 +10,10 @@ export interface RecipeCtaButtons extends ComputeIntersectAll<[HTMLAttributes<HT
 	playgroundTitle?: string;
 	playgroundDescription?: string;
 	playgroundActionLabel?: string;
+	mcpHref?: string;
+	mcpTitle?: string;
+	mcpDescription?: string;
+	mcpActionLabel?: string;
 	onComponentsOpen?: () => void;
 	onPlaygroundOpen?: () => void;
 	class?: string;
