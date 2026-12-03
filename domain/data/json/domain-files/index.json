@@ -1283,10 +1283,10 @@
     },
     {
       "name": "domain",
-      "fileCount": 427,
+      "fileCount": 434,
       "components": {
         "atoms": 3,
-        "molecules": 33,
+        "molecules": 34,
         "organisms": 13,
         "templates": 0,
         "pages": 5
@@ -1294,7 +1294,7 @@
       "clusters": [
         {
           "name": "component",
-          "fileCount": 216,
+          "fileCount": 220,
           "joints": [
             {
               "name": "atom",
@@ -1303,8 +1303,8 @@
             },
             {
               "name": "molecule",
-              "entityCount": 33,
-              "fileCount": 129
+              "entityCount": 34,
+              "fileCount": 133
             },
             {
               "name": "organism",
@@ -1320,7 +1320,7 @@
         },
         {
           "name": "const",
-          "fileCount": 22,
+          "fileCount": 23,
           "joints": [
             {
               "name": "array",
@@ -1329,8 +1329,8 @@
             },
             {
               "name": "map",
-              "entityCount": 1,
-              "fileCount": 2
+              "entityCount": 2,
+              "fileCount": 3
             },
             {
               "name": "object",
@@ -1372,7 +1372,7 @@
         },
         {
           "name": "function",
-          "fileCount": 31,
+          "fileCount": 32,
           "joints": [
             {
               "name": "capture",
@@ -1400,6 +1400,11 @@
               "fileCount": 10
             },
             {
+              "name": "script",
+              "entityCount": 1,
+              "fileCount": 1
+            },
+            {
               "name": "serialize",
               "entityCount": 1,
               "fileCount": 2
@@ -1418,7 +1423,7 @@
         },
         {
           "name": "interface",
-          "fileCount": 60,
+          "fileCount": 61,
           "joints": [
             {
               "name": "contract",
@@ -1427,8 +1432,8 @@
             },
             {
               "name": "recipe",
-              "entityCount": 54,
-              "fileCount": 55
+              "entityCount": 55,
+              "fileCount": 56
             },
             {
               "name": "slot",
@@ -3500,7 +3505,7 @@
     },
     {
       "name": "svg",
-      "fileCount": 974,
+      "fileCount": 980,
       "components": {
         "atoms": 11,
         "molecules": 2,
@@ -3543,7 +3548,7 @@
         },
         {
           "name": "data",
-          "fileCount": 865,
+          "fileCount": 871,
           "joints": [
             {
               "name": "flag",
@@ -3552,8 +3557,8 @@
             },
             {
               "name": "icon",
-              "entityCount": 855,
-              "fileCount": 855
+              "entityCount": 861,
+              "fileCount": 861
             }
           ]
         },
@@ -4488,9 +4493,9 @@
   ],
   "totals": {
     "domains": 39,
-    "files": 6241,
+    "files": 6254,
     "atoms": 295,
-    "molecules": 200,
+    "molecules": 201,
     "organisms": 164,
     "templates": 7,
     "pages": 15
