@@ -10,7 +10,7 @@
 
 	let props: RecipeStylistPreview & HTMLAttributes<HTMLDivElement> = $props();
 	const state = createStylistPreviewState(() => props);
-	const t = useMessage('stylist-preview', DOMAIN_STYLIST_PREVIEW_MESSAGE);
+	const t = useMessage(DOMAIN_STYLIST_PREVIEW_MESSAGE);
 </script>
 
 <section class="pcc-wrap {props.class ?? ''}" aria-label={t('title')}>
