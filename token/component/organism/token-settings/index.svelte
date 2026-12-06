@@ -61,7 +61,7 @@
 	</header>
 
 	<div class="token-settings__grid">
-		{#each settingsState.filteredSettings as setting (setting.key)}
+		{#each settingsState.filteredSettings as setting (`${setting.domain}:${setting.key}`)}
 			{@const currentValue = settingsState.getValue(setting.key, setting.values[0] ?? '')}
 			<article class="token-settings__item">
 				<header>

@@ -1,7 +1,8 @@
 import { L6_TOKEN_DEFINITIONS } from '$stylist/token/const/object/orbit-control-definition';
+import type { RecipePrismaticOrbitL6 } from '$stylist/token/interface/recipe/prismatic-orbit-l6';
 
 /** Reactive behavior of prismatic-orbit-l6; props are read lazily when needed. */
-export function createPrismaticOrbitL6ComponentState() {
+export function createPrismaticOrbitL6ComponentState(_props?: () => RecipePrismaticOrbitL6) {
 	let expanded = $state(false);
 	let orbitOpen = $state(false);
 	let seedX = $state(64);

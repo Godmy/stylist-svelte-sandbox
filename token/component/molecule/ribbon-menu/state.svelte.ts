@@ -1,6 +1,7 @@
 import type { TokenIconName } from '$stylist/svg/type/alias/icon-name';
+import type { RecipeRibbonMenu } from '$stylist/token/interface/recipe/ribbon-menu';
 /** Reactive behavior of ribbon-menu; props are read lazily when needed. */
-export function createRibbonMenuComponentState() {
+export function createRibbonMenuComponentState(_props?: () => RecipeRibbonMenu) {
 	type RibbonItem = {
 		id: string;
 		label: string;
