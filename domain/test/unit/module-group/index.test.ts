@@ -24,7 +24,8 @@ describe('resolveModuleGroup', () => {
 			'sandbox',
 			'management',
 			'global',
-			'prototype'
+			'prototype',
+			'network'
 		]);
 		expect(byName.prototype).toEqual([
 			...registry.prototype.domains,
@@ -39,6 +40,7 @@ describe('resolveModuleGroup', () => {
 			...registry.maplibre.domains,
 			...registry.weather.domains
 		]);
+		expect(byName.network).toEqual(['social-network', 'content-factory']);
 		expect(byName.business).toEqual(
 			expect.arrayContaining(['booking', 'sakartvelo', 'wbd', 'spanish', 'farm'])
 		);

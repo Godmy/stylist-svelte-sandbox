@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+  <title>access-control</title>
+  <path d="M12 2.5 20 6v5c0 5-3.3 8.4-8 10.5C7.3 19.4 4 16 4 11V6z"/>
+  <circle cx="12" cy="10.5" r="2.5"/>
+  <path d="M12 13v3.5"/>
+</svg>
