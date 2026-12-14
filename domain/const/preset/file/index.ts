@@ -171,9 +171,14 @@ export const PRESET_FILE = {
 	MODULE_ICONS: {
 		type: 'image',
 		files: [
+			'access-control.svg',
 			'admin.svg',
 			'architecture.svg',
+			'auth.svg',
+			'blender.svg',
+			'booking.svg',
 			'business.svg',
+			'content-factory.svg',
 			'customer.svg',
 			'default.svg',
 			'design-system.svg',
@@ -183,11 +188,26 @@ export const PRESET_FILE = {
 			'information.svg',
 			'interaction.svg',
 			'management.svg',
+			'maplibre.svg',
+			'motion.svg',
+			'network.svg',
+			'object-registry.svg',
+			'prezi.svg',
 			'prototype.svg',
+			'sakartvelo.svg',
 			'sandbox.svg',
+			'school.svg',
+			'scratch.svg',
+			'social-network.svg',
 			'spanish.svg',
+			'stuff.svg',
+			'task-processor.svg',
+			'tools.svg',
 			'travel.svg',
-			'wbd.svg'
+			'treejs.svg',
+			'wbd.svg',
+			'weather.svg',
+			'yoga.svg'
 		]
 	}
 } as const satisfies Record<string, { type: string; files: readonly TypeFile[] }>;

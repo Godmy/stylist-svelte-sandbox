@@ -162,6 +162,28 @@
         ]
       }
     },
+    "chemistry": {
+      "component": {
+        "atom": [
+          "chemical-property",
+          "periodic-element",
+          "periodic-element-type",
+          "spectral-absorption-line"
+        ],
+        "molecule": [
+          "absorption-spectrum-band",
+          "periodic-element-legend",
+          "periodic-element-light-interaction",
+          "periodic-element-property-grid",
+          "periodic-element-summary"
+        ],
+        "organism": [
+          "periodic-element-absorption-spectrum",
+          "periodic-element-detail-card",
+          "periodic-element-table"
+        ]
+      }
+    },
     "content": {
       "component": {
         "organism": [
@@ -651,6 +673,7 @@
         ],
         "organism": [
           "rich-text-editor",
+          "structured-text-editor",
           "tag-input"
         ]
       }
@@ -669,6 +692,7 @@
           "centered-layout",
           "container-query",
           "feature-items",
+          "framework-block",
           "grid",
           "nav-bar",
           "overlay-layout",
@@ -677,14 +701,23 @@
           "step-list"
         ],
         "organism": [
+          "canvas-layout",
+          "cards-layout",
           "cards-section",
           "comparison-section",
           "definition-section",
+          "flow-layout",
+          "graph-layout",
           "hero-banner",
           "hero-section",
+          "matrix-layout",
+          "pyramid-layout",
+          "radial-layout",
           "result-section",
+          "scale-layout",
           "site-navigation-drawer",
-          "steps-section"
+          "steps-section",
+          "timeline-layout"
         ],
         "template": [
           "landing-template",
@@ -723,6 +756,39 @@
           "language-selector",
           "locale-switcher",
           "translation-editor"
+        ]
+      }
+    },
+    "marketing": {
+      "component": {
+        "atom": [
+          "announcement-banner",
+          "promo-banner"
+        ],
+        "molecule": [
+          "conversion-funnel",
+          "cta-banner",
+          "framework-panel",
+          "hero"
+        ],
+        "organism": [
+          "abtest-configurator",
+          "ansoff-matrix",
+          "bcg-matrix",
+          "business-model-canvas",
+          "buyer-persona",
+          "jobs-to-be-done",
+          "lean-canvas",
+          "marketing-mix-4p",
+          "marketing-mix-7p",
+          "pestle-analysis",
+          "porter-five-forces",
+          "stp-segmentation",
+          "swot-analysis",
+          "test-results-viewer",
+          "traffic-analytics",
+          "user-behavior-metrics",
+          "value-proposition-canvas"
         ]
       }
     },
@@ -788,7 +854,13 @@
           "app-header",
           "drawer",
           "mega-menu",
+          "mobile-menu-content",
+          "mobile-menu-footer",
+          "mobile-menu-header",
           "site-menu"
+        ],
+        "template": [
+          "mobile-menu"
         ]
       }
     },

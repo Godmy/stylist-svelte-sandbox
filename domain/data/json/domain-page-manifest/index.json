@@ -87,6 +87,7 @@
           "sticky-scroll-progress": "REACTIVE_BARREL"
         },
         "transform": {
+          "beach-water-vertical": "INDEXED_FUNCTION",
           "duration-ms": "INDEXED_FUNCTION",
           "pointer-position": "INDEXED_FUNCTION",
           "tilt-rotation": "INDEXED_FUNCTION",
@@ -146,6 +147,7 @@
           "animated-digit": "FUNCTION_TEST"
         },
         "unit": {
+          "beach-water-vertical": "FUNCTION_TEST",
           "carousel-index": "FUNCTION_TEST",
           "pointer-position": "FUNCTION_TEST",
           "tilt-sample": "FUNCTION_TEST"
@@ -716,6 +718,74 @@
           "chart": "INDEXED_TYPE",
           "heatmap-axis-value": "INDEXED_TYPE",
           "line-type": "INDEXED_TYPE"
+        }
+      }
+    },
+    "chemistry": {
+      "component": {
+        "atom": {
+          "chemical-property": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "periodic-element": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "periodic-element-type": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "spectral-absorption-line": "DEFINED_REACTIVE_STORY_COMPONENT"
+        },
+        "molecule": {
+          "absorption-spectrum-band": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "periodic-element-legend": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "periodic-element-light-interaction": "DEFINED_STORY_COMPONENT",
+          "periodic-element-property-grid": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "periodic-element-summary": "DEFINED_STORY_COMPONENT"
+        },
+        "organism": {
+          "periodic-element-absorption-spectrum": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
+          "periodic-element-detail-card": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
+          "periodic-element-table": "DEFINED_REACTIVE_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "periodic-elements": "INDEXED_CONST"
+        },
+        "record": {
+          "absorption-spectrum-band-message": "INDEXED_CONST",
+          "element-absorption-spectral-lines": "INDEXED_CONST",
+          "periodic-element-absorption-spectrum-message": "INDEXED_CONST",
+          "periodic-element-category-accent": "INDEXED_CONST",
+          "periodic-element-detail": "INDEXED_CONST",
+          "periodic-element-detail-card-message": "INDEXED_CONST",
+          "periodic-element-legend-message": "INDEXED_CONST",
+          "periodic-element-light-interaction": "INDEXED_CONST",
+          "periodic-element-light-interaction-message": "INDEXED_CONST",
+          "periodic-element-message": "INDEXED_CONST",
+          "periodic-element-table-message": "INDEXED_CONST",
+          "periodic-element-type-message": "INDEXED_CONST",
+          "spectral-absorption-line-message": "INDEXED_CONST"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "absorption-spectrum-band": "INDEXED_INTERFACE",
+          "chemical-property": "INDEXED_INTERFACE",
+          "periodic-element": "INDEXED_INTERFACE",
+          "periodic-element-absorption-spectrum": "INDEXED_INTERFACE",
+          "periodic-element-detail-card": "INDEXED_INTERFACE",
+          "periodic-element-legend": "INDEXED_INTERFACE",
+          "periodic-element-light-interaction": "INDEXED_INTERFACE",
+          "periodic-element-property-grid": "INDEXED_INTERFACE",
+          "periodic-element-summary": "INDEXED_INTERFACE",
+          "periodic-element-table": "INDEXED_INTERFACE",
+          "periodic-element-type": "INDEXED_INTERFACE",
+          "spectral-absorption-line": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "localization": "FUNCTION_TEST"
+        }
+      },
+      "type": {
+        "object": {
+          "periodic-element-light-interaction": "INDEXED_TYPE"
         }
       }
     },
@@ -1504,7 +1574,7 @@
           "schema-table-header": "DEFINED_STORY_COMPONENT"
         },
         "molecule": {
-          "schema-gravity": "DEFINED_STORY_COMPONENT",
+          "schema-gravity": "DEFINED_RENDERED_STORY_COMPONENT",
           "schema-table": "DEFINED_STORY_COMPONENT"
         },
         "organism": {
@@ -1535,6 +1605,7 @@
       },
       "function": {
         "create": {
+          "schema-dependency-route-steps": "INDEXED_FUNCTION",
           "schema-dependency-routes": "INDEXED_FUNCTION"
         },
         "merge": {
@@ -1544,6 +1615,7 @@
           "schema-route-path": "INDEXED_FUNCTION"
         },
         "transform": {
+          "bundle-schema-dependency-route-steps": "INDEXED_FUNCTION",
           "bundle-schema-dependency-routes": "INDEXED_FUNCTION",
           "order-domains-by-connection": "INDEXED_FUNCTION",
           "schema-document-to-text": "INDEXED_FUNCTION",
@@ -2477,15 +2549,22 @@
         },
         "organism": {
           "rich-text-editor": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "structured-text-editor": "DEFINED_REACTIVE_STORY_COMPONENT",
           "tag-input": "DEFINED_REACTIVE_STORY_COMPONENT"
         }
       },
       "const": {
+        "record": {
+          "structured-text-editor-message": "INDEXED_CONST"
+        },
         "style": {
           "field": "INDEX_STYLESHEET"
         }
       },
       "function": {
+        "check": {
+          "structured-text-block": "INDEXED_FUNCTION"
+        },
         "resolve": {
           "input-attributes": "INDEXED_FUNCTION"
         },
@@ -2524,6 +2603,7 @@
           "radio-group": "INDEXED_INTERFACE",
           "rich-text-editor": "INDEXED_INTERFACE",
           "rich-text-format-toolbar": "INDEXED_INTERFACE",
+          "structured-text-editor": "INDEXED_INTERFACE",
           "tag-input": "INDEXED_INTERFACE",
           "text-area": "INDEXED_INTERFACE"
         },
@@ -2539,10 +2619,17 @@
       "test": {
         "render": {
           "html-contract": "FUNCTION_TEST",
-          "stories": "FUNCTION_TEST"
+          "stories": "FUNCTION_TEST",
+          "structured-text-editor": "FUNCTION_TEST"
         },
         "unit": {
-          "phone-format": "FUNCTION_TEST"
+          "phone-format": "FUNCTION_TEST",
+          "structured-text-block": "FUNCTION_TEST"
+        }
+      },
+      "type": {
+        "object": {
+          "structured-text-block": "INDEXED_TYPE"
         }
       }
     },
@@ -2568,6 +2655,7 @@
           "centered-layout": "DEFINED_REACTIVE_STORY_COMPONENT",
           "container-query": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
           "feature-items": "DEFINED_STORY_COMPONENT",
+          "framework-block": "DEFINED_STORY_COMPONENT",
           "grid": "DEFINED_STORY_COMPONENT",
           "nav-bar": "DEFINED_STORY_COMPONENT",
           "overlay-layout": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
@@ -2576,14 +2664,23 @@
           "step-list": "DEFINED_REACTIVE_STORY_COMPONENT"
         },
         "organism": {
+          "canvas-layout": "DEFINED_STORY_COMPONENT",
+          "cards-layout": "DEFINED_STORY_COMPONENT",
           "cards-section": "DEFINED_STORY_COMPONENT",
           "comparison-section": "DEFINED_REACTIVE_STORY_COMPONENT",
           "definition-section": "DEFINED_STORY_COMPONENT",
+          "flow-layout": "DEFINED_STORY_COMPONENT",
+          "graph-layout": "DEFINED_REACTIVE_STORY_COMPONENT",
           "hero-banner": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
           "hero-section": "DEFINED_STORY_COMPONENT",
+          "matrix-layout": "DEFINED_STORY_COMPONENT",
+          "pyramid-layout": "DEFINED_STORY_COMPONENT",
+          "radial-layout": "DEFINED_STORY_COMPONENT",
           "result-section": "DEFINED_STORY_COMPONENT",
+          "scale-layout": "DEFINED_STORY_COMPONENT",
           "site-navigation-drawer": "DEFINED_STORY_COMPONENT",
-          "steps-section": "DEFINED_STORY_COMPONENT"
+          "steps-section": "DEFINED_STORY_COMPONENT",
+          "timeline-layout": "DEFINED_REACTIVE_STORY_COMPONENT"
         },
         "page": {
           "landing": "DEFINED_STORY_COMPONENT"
@@ -2603,6 +2700,7 @@
           "column": "INDEXED_CONST",
           "container-query-type": "INDEXED_CONST",
           "density": "INDEXED_CONST",
+          "framework-tone": "INDEXED_CONST",
           "grid-molecule-justify": "INDEXED_CONST",
           "image-filter": "INDEXED_CONST",
           "item-layout-gravity": "INDEXED_CONST",
@@ -2625,6 +2723,23 @@
           "sidebar-collapsed-width": "INDEXED_CONST"
         }
       },
+      "function": {
+        "count": {
+          "scale-layout-summary": "INDEXED_FUNCTION"
+        },
+        "resolve": {
+          "graph-layout-levels": "INDEXED_FUNCTION",
+          "radial-layout-points": "INDEXED_FUNCTION",
+          "timeline-layout-span": "INDEXED_FUNCTION"
+        },
+        "serialize": {
+          "canvas-layout-areas": "INDEXED_FUNCTION",
+          "radial-layout-polygon": "INDEXED_FUNCTION"
+        },
+        "transform": {
+          "matrix-layout-rows": "INDEXED_FUNCTION"
+        }
+      },
       "interface": {
         "behavior": {
           "clickable": "INDEXED_INTERFACE",
@@ -2643,6 +2758,8 @@
           "aspect-ratio": "INDEXED_INTERFACE",
           "background": "INDEXED_INTERFACE",
           "border": "INDEXED_INTERFACE",
+          "canvas-layout": "INDEXED_INTERFACE",
+          "cards-layout": "INDEXED_INTERFACE",
           "cards-section": "INDEXED_INTERFACE",
           "centered-layout": "INDEXED_INTERFACE",
           "comparison-section": "INDEXED_INTERFACE",
@@ -2651,21 +2768,29 @@
           "definition-section": "INDEXED_INTERFACE",
           "divider": "INDEXED_INTERFACE",
           "feature-items": "INDEXED_INTERFACE",
+          "flow-layout": "INDEXED_INTERFACE",
+          "framework-block": "INDEXED_INTERFACE",
+          "graph-layout": "INDEXED_INTERFACE",
           "grid": "INDEXED_INTERFACE",
           "hero-banner": "INDEXED_INTERFACE",
           "hero-section": "INDEXED_INTERFACE",
           "landing": "INDEXED_INTERFACE",
           "landing-template": "INDEXED_INTERFACE",
+          "matrix-layout": "INDEXED_INTERFACE",
           "nav-bar": "INDEXED_INTERFACE",
           "overlay-layout": "INDEXED_INTERFACE",
           "page-shell": "INDEXED_INTERFACE",
+          "pyramid-layout": "INDEXED_INTERFACE",
+          "radial-layout": "INDEXED_INTERFACE",
           "result-section": "INDEXED_INTERFACE",
+          "scale-layout": "INDEXED_INTERFACE",
           "section-heading": "INDEXED_INTERFACE",
           "site-navigation-drawer": "INDEXED_INTERFACE",
           "split-layout": "INDEXED_INTERFACE",
           "stack": "INDEXED_INTERFACE",
           "step-list": "INDEXED_INTERFACE",
-          "steps-section": "INDEXED_INTERFACE"
+          "steps-section": "INDEXED_INTERFACE",
+          "timeline-layout": "INDEXED_INTERFACE"
         },
         "slot": {
           "badge": "INDEXED_INTERFACE",
@@ -2677,9 +2802,11 @@
       },
       "test": {
         "render": {
+          "framework-layout": "FUNCTION_TEST",
           "hero-banner": "FUNCTION_TEST"
         },
         "unit": {
+          "framework-layout": "FUNCTION_TEST",
           "style-layer": "FUNCTION_TEST"
         }
       },
@@ -2696,6 +2823,7 @@
           "container-query-type": "INDEXED_TYPE",
           "cursor": "INDEXED_TYPE",
           "density": "INDEXED_TYPE",
+          "framework-tone": "INDEXED_TYPE",
           "grid-molecule-justify": "INDEXED_TYPE",
           "item-layout-gravity": "INDEXED_TYPE",
           "item-layout-level": "INDEXED_TYPE",
@@ -2711,11 +2839,16 @@
           "trigger": "INDEXED_TYPE"
         },
         "object": {
+          "framework-block": "INDEXED_TYPE",
+          "framework-card": "INDEXED_TYPE",
+          "framework-link": "INDEXED_TYPE",
+          "framework-score": "INDEXED_TYPE",
           "landing-card": "INDEXED_TYPE",
           "landing-nav": "INDEXED_TYPE",
           "landing-section": "INDEXED_TYPE",
           "landing-step": "INDEXED_TYPE",
-          "nav-bar-link": "INDEXED_TYPE"
+          "nav-bar-link": "INDEXED_TYPE",
+          "timeline-layout-item": "INDEXED_TYPE"
         },
         "preset": {
           "preset": "INDEXED_TYPE"
@@ -2798,6 +2931,7 @@
           "locale-required": "INDEXED_CONST",
           "locale-rtl": "INDEXED_CONST",
           "plural-category": "INDEXED_CONST",
+          "text-role": "INDEXED_CONST",
           "translation": "INDEXED_CONST",
           "translation-editor-icon": "INDEXED_CONST"
         },
@@ -2811,6 +2945,11 @@
         "value": {
           "locale-context": "INDEXED_CONST",
           "locale-fallback": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "translation-seed": "INDEX_JSON"
         }
       },
       "function": {
@@ -2868,7 +3007,8 @@
           "format-usd": "FUNCTION_TEST",
           "message": "FUNCTION_TEST",
           "message-catalog": "FUNCTION_TEST",
-          "style-layer": "FUNCTION_TEST"
+          "style-layer": "FUNCTION_TEST",
+          "translation-seed": "FUNCTION_TEST"
         }
       },
       "type": {
@@ -2877,6 +3017,7 @@
           "message-value": "INDEXED_TYPE",
           "plural-category": "INDEXED_TYPE",
           "text-direction": "INDEXED_TYPE",
+          "text-role": "INDEXED_TYPE",
           "translation": "INDEXED_TYPE"
         },
         "object": {
@@ -2886,6 +3027,156 @@
           "plural-message": "INDEXED_TYPE",
           "translatable-text": "INDEXED_TYPE",
           "translation-locale": "INDEXED_TYPE"
+        }
+      }
+    },
+    "marketing": {
+      "class": {
+        "manager": {
+          "marketing": "INDEXED_CLASS"
+        }
+      },
+      "component": {
+        "atom": {
+          "announcement-banner": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
+          "promo-banner": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT"
+        },
+        "molecule": {
+          "conversion-funnel": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "cta-banner": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
+          "framework-panel": "DEFINED_STORY_COMPONENT",
+          "hero": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT"
+        },
+        "organism": {
+          "abtest-configurator": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "ansoff-matrix": "DEFINED_STORY_COMPONENT",
+          "bcg-matrix": "DEFINED_STORY_COMPONENT",
+          "business-model-canvas": "DEFINED_STORY_COMPONENT",
+          "buyer-persona": "DEFINED_STORY_COMPONENT",
+          "jobs-to-be-done": "DEFINED_STORY_COMPONENT",
+          "lean-canvas": "DEFINED_STORY_COMPONENT",
+          "marketing-mix-4p": "DEFINED_STORY_COMPONENT",
+          "marketing-mix-7p": "DEFINED_STORY_COMPONENT",
+          "pestle-analysis": "DEFINED_STORY_COMPONENT",
+          "porter-five-forces": "DEFINED_STORY_COMPONENT",
+          "stp-segmentation": "DEFINED_STORY_COMPONENT",
+          "swot-analysis": "DEFINED_STORY_COMPONENT",
+          "test-results-viewer": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "traffic-analytics": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "user-behavior-metrics": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "value-proposition-canvas": "DEFINED_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "ansoff-zone": "INDEXED_CONST",
+          "bcg-zone": "INDEXED_CONST",
+          "business-model-area": "INDEXED_CONST",
+          "business-model-zone": "INDEXED_CONST",
+          "lean-canvas-area": "INDEXED_CONST",
+          "lean-canvas-zone": "INDEXED_CONST",
+          "marketing-mix-4p-zone": "INDEXED_CONST",
+          "marketing-mix-7p-zone": "INDEXED_CONST",
+          "pestle-zone": "INDEXED_CONST",
+          "porter-zone": "INDEXED_CONST",
+          "stp-zone": "INDEXED_CONST",
+          "swot-zone": "INDEXED_CONST",
+          "test": "INDEXED_CONST",
+          "value-proposition-area": "INDEXED_CONST",
+          "value-proposition-zone": "INDEXED_CONST"
+        },
+        "object": {
+          "token-setting": "INDEXED_CONST"
+        },
+        "record": {
+          "abtest-configurator-message": "INDEXED_CONST",
+          "ansoff-matrix-message": "INDEXED_CONST",
+          "bcg-matrix-message": "INDEXED_CONST",
+          "business-model-canvas-message": "INDEXED_CONST",
+          "buyer-persona-message": "INDEXED_CONST",
+          "conversion-funnel-message": "INDEXED_CONST",
+          "jobs-to-be-done-message": "INDEXED_CONST",
+          "lean-canvas-message": "INDEXED_CONST",
+          "marketing-mix-4p-message": "INDEXED_CONST",
+          "marketing-mix-7p-message": "INDEXED_CONST",
+          "pestle-analysis-message": "INDEXED_CONST",
+          "porter-five-forces-message": "INDEXED_CONST",
+          "promo-banner-message": "INDEXED_CONST",
+          "stp-segmentation-message": "INDEXED_CONST",
+          "swot-analysis-message": "INDEXED_CONST",
+          "test-results-viewer-message": "INDEXED_CONST",
+          "traffic-analytics-message": "INDEXED_CONST",
+          "user-behavior-metrics-message": "INDEXED_CONST",
+          "value-proposition-canvas-message": "INDEXED_CONST"
+        }
+      },
+      "function": {
+        "create": {
+          "buyer-persona-cards": "INDEXED_FUNCTION",
+          "framework-blocks": "INDEXED_FUNCTION",
+          "job-story-cards": "INDEXED_FUNCTION",
+          "porter-force-scores": "INDEXED_FUNCTION"
+        },
+        "merge": {
+          "bcg-entries": "INDEXED_FUNCTION"
+        },
+        "resolve": {
+          "bcg-quadrant": "INDEXED_FUNCTION"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "abtest-configurator": "INDEXED_INTERFACE",
+          "announcement-banner": "INDEXED_INTERFACE",
+          "ansoff-matrix": "INDEXED_INTERFACE",
+          "bcg-matrix": "INDEXED_INTERFACE",
+          "business-model-canvas": "INDEXED_INTERFACE",
+          "buyer-persona": "INDEXED_INTERFACE",
+          "conversion-funnel": "INDEXED_INTERFACE",
+          "cta-banner": "INDEXED_INTERFACE",
+          "framework-panel": "INDEXED_INTERFACE",
+          "hero": "INDEXED_INTERFACE",
+          "jobs-to-be-done": "INDEXED_INTERFACE",
+          "lean-canvas": "INDEXED_INTERFACE",
+          "marketing-mix-4p": "INDEXED_INTERFACE",
+          "marketing-mix-7p": "INDEXED_INTERFACE",
+          "pestle-analysis": "INDEXED_INTERFACE",
+          "porter-five-forces": "INDEXED_INTERFACE",
+          "promo-banner": "INDEXED_INTERFACE",
+          "stp-segmentation": "INDEXED_INTERFACE",
+          "swot-analysis": "INDEXED_INTERFACE",
+          "test-results-viewer": "INDEXED_INTERFACE",
+          "traffic-analytics": "INDEXED_INTERFACE",
+          "user-behavior-metrics": "INDEXED_INTERFACE",
+          "value-proposition-canvas": "INDEXED_INTERFACE"
+        },
+        "slot": {
+          "ab-test": "INDEXED_INTERFACE",
+          "ab-test-configurator": "INDEXED_INTERFACE",
+          "ab-test-variant": "INDEXED_INTERFACE",
+          "framework-entries": "INDEXED_INTERFACE",
+          "funnel-step": "INDEXED_INTERFACE",
+          "hero-cta": "INDEXED_INTERFACE",
+          "test-result": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "framework": "FUNCTION_TEST",
+          "localization": "FUNCTION_TEST"
+        },
+        "unit": {
+          "framework": "FUNCTION_TEST"
+        }
+      },
+      "type": {
+        "object": {
+          "bcg-product": "INDEXED_TYPE",
+          "buyer-persona": "INDEXED_TYPE",
+          "job-story": "INDEXED_TYPE"
+        },
+        "record": {
+          "test": "INDEXED_TYPE"
         }
       }
     },
@@ -3038,7 +3329,13 @@
           "app-header": "DEFINED_RENDERED_STORY_COMPONENT",
           "drawer": "DEFINED_RENDERED_STORY_COMPONENT",
           "mega-menu": "DEFINED_RENDERED_STORY_COMPONENT",
+          "mobile-menu-content": "INDEXED_COMPONENT",
+          "mobile-menu-footer": "INDEXED_COMPONENT",
+          "mobile-menu-header": "DEFINED_REACTIVE_STORY_COMPONENT",
           "site-menu": "DEFINED_REACTIVE_STORY_COMPONENT"
+        },
+        "template": {
+          "mobile-menu": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT"
         }
       },
       "const": {
@@ -3084,6 +3381,10 @@
           "mega-menu-panel": "INDEXED_INTERFACE",
           "mega-menu-trigger": "INDEXED_INTERFACE",
           "menu-item": "INDEXED_INTERFACE",
+          "mobile-menu": "INDEXED_INTERFACE",
+          "mobile-menu-content": "INDEXED_INTERFACE",
+          "mobile-menu-footer": "INDEXED_INTERFACE",
+          "mobile-menu-header": "INDEXED_INTERFACE",
           "site-menu": "INDEXED_INTERFACE"
         },
         "slot": {
@@ -3094,6 +3395,9 @@
         }
       },
       "test": {
+        "render": {
+          "mobile-menu": "FUNCTION_TEST"
+        },
         "unit": {
           "site-menu-group": "FUNCTION_TEST",
           "site-menu-search": "FUNCTION_TEST"
@@ -3700,6 +4004,7 @@
           "container": "INDEX_SVG",
           "content": "INDEX_SVG",
           "content-editor": "INDEX_SVG",
+          "content-factory": "INDEX_SVG",
           "contract": "INDEX_SVG",
           "contracts": "INDEX_SVG",
           "control": "INDEX_SVG",
@@ -3784,6 +4089,7 @@
           "field-highlighter": "INDEX_SVG",
           "file": "INDEX_SVG",
           "file-browser": "INDEX_SVG",
+          "file-check": "INDEX_SVG",
           "file-code": "INDEX_SVG",
           "file-input": "INDEX_SVG",
           "file-list-item": "INDEX_SVG",
@@ -3973,6 +4279,7 @@
           "national-park": "INDEX_SVG",
           "navigation": "INDEX_SVG",
           "navigation-organism": "INDEX_SVG",
+          "network": "INDEX_SVG",
           "node-icon": "INDEX_SVG",
           "node-property": "INDEX_SVG",
           "notification": "INDEX_SVG",
@@ -4143,6 +4450,7 @@
           "social-activity-feed": "INDEX_SVG",
           "social-feed": "INDEX_SVG",
           "social-login": "INDEX_SVG",
+          "social-network": "INDEX_SVG",
           "social-share": "INDEX_SVG",
           "spacer": "INDEX_SVG",
           "spacing": "INDEX_SVG",
