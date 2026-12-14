@@ -1,6 +1,6 @@
-/** Visual domains whose components inherit the html skin: the design system and search. */
+/** Visual domains whose stories support the shared HTML appearance panel. */
 const SKINNED_DOMAIN =
-	/(^|\/)(typography|svg|mathml|layout|theme|localization|search)\/component\//;
+	/(^|\/)(typography|svg|mathml|layout|theme|localization|search|tree|control|dialog|file|form|pager)\/component\//;
 
 /** Families without a visual part of their own: context providers, sandbox chrome, svg primitives. */
 const UNSKINNED_FAMILY = new Set([

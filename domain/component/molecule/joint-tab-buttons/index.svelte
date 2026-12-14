@@ -8,6 +8,7 @@
 
 	let {
 		files = [],
+		recipeFile = null,
 		markdownFile = null,
 		storyFile = null,
 		selectedEntityName = '',
@@ -98,6 +99,15 @@
 			</button>
 		{/if}
 
+		{#if recipeFile}
+			<button
+				type="button"
+				class="tab"
+				class:active={previewMode === 'file' && activeFilePath === recipeFile.path}
+				data-hint={recipeFile.path}
+				onclick={() => onFileSelect?.(recipeFile.path)}>recipe</button
+			>
+		{/if}
 		{#each files as file (file.path)}
 			<button
 				type="button"

@@ -155,6 +155,7 @@
 	}
 
 	.field {
+		color-scheme: inherit;
 		box-sizing: border-box;
 		width: 100%;
 		min-width: 0;
@@ -165,6 +166,15 @@
 		font: inherit;
 		font-size: 0.82rem;
 		color: var(--color-text-primary);
+	}
+
+	select.field option {
+		background: var(--color-background-primary);
+		color: var(--color-text-primary);
+	}
+	select.field option:checked {
+		background: var(--color-primary-600);
+		color: var(--color-on-primary, white);
 	}
 
 	.code {

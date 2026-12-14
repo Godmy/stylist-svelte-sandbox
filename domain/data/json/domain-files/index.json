@@ -4034,10 +4034,10 @@
     },
     {
       "name": "tree",
-      "fileCount": 47,
+      "fileCount": 74,
       "components": {
         "atoms": 0,
-        "molecules": 3,
+        "molecules": 5,
         "organisms": 1,
         "templates": 0,
         "pages": 0
@@ -4045,12 +4045,12 @@
       "clusters": [
         {
           "name": "component",
-          "fileCount": 18,
+          "fileCount": 26,
           "joints": [
             {
               "name": "molecule",
-              "entityCount": 3,
-              "fileCount": 12
+              "entityCount": 5,
+              "fileCount": 20
             },
             {
               "name": "organism",
@@ -4072,39 +4072,64 @@
         },
         {
           "name": "function",
-          "fileCount": 9,
+          "fileCount": 18,
           "joints": [
             {
+              "name": "check",
+              "entityCount": 1,
+              "fileCount": 2
+            },
+            {
+              "name": "resolve",
+              "entityCount": 1,
+              "fileCount": 2
+            },
+            {
               "name": "script",
-              "entityCount": 4,
-              "fileCount": 5
+              "entityCount": 5,
+              "fileCount": 6
             },
             {
               "name": "state",
-              "entityCount": 1,
-              "fileCount": 3
+              "entityCount": 3,
+              "fileCount": 7
             }
           ]
         },
         {
           "name": "interface",
-          "fileCount": 6,
+          "fileCount": 14,
           "joints": [
             {
+              "name": "behavior",
+              "entityCount": 1,
+              "fileCount": 2
+            },
+            {
+              "name": "contract",
+              "entityCount": 1,
+              "fileCount": 2
+            },
+            {
               "name": "recipe",
-              "entityCount": 4,
-              "fileCount": 5
+              "entityCount": 5,
+              "fileCount": 6
+            },
+            {
+              "name": "slot",
+              "entityCount": 2,
+              "fileCount": 3
             }
           ]
         },
         {
           "name": "test",
-          "fileCount": 3,
+          "fileCount": 4,
           "joints": [
             {
               "name": "render",
-              "entityCount": 2,
-              "fileCount": 2
+              "entityCount": 3,
+              "fileCount": 3
             },
             {
               "name": "script",
@@ -4493,9 +4518,9 @@
   ],
   "totals": {
     "domains": 39,
-    "files": 6254,
+    "files": 6281,
     "atoms": 295,
-    "molecules": 201,
+    "molecules": 203,
     "organisms": 164,
     "templates": 7,
     "pages": 15

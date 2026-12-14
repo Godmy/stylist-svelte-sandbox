@@ -4771,6 +4771,8 @@
       "component": {
         "molecule": {
           "flat-tree": "DEFINED_STORY_COMPONENT",
+          "tree-component": "DEFINED_STORY_COMPONENT",
+          "tree-composite": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
           "tree-node-item": "DEFINED_REACTIVE_STORY_COMPONENT",
           "tree-viewer": "DEFINED_REACTIVE_STORY_COMPONENT"
         },
@@ -4785,27 +4787,48 @@
         }
       },
       "function": {
+        "check": {
+          "tree-interaction": "INDEXED_FUNCTION"
+        },
+        "resolve": {
+          "tree-viewer-node": "INDEXED_FUNCTION"
+        },
         "script": {
           "build-catalog-tree": "INDEXED_FUNCTION",
           "filter-catalog-tree": "INDEXED_FUNCTION",
           "normalize-tree-viewer-node": "INDEXED_FUNCTION",
-          "pretty-json": "INDEXED_FUNCTION"
+          "pretty-json": "INDEXED_FUNCTION",
+          "tree-keydown": "INDEXED_FUNCTION"
         },
         "state": {
-          "tree-expansion": "REACTIVE_BARREL"
+          "tree": "REACTIVE_BARREL",
+          "tree-expansion": "REACTIVE_BARREL",
+          "tree-node": "REACTIVE_BARREL"
         }
       },
       "interface": {
+        "behavior": {
+          "tree-node": "INDEXED_INTERFACE"
+        },
+        "contract": {
+          "tree-controller": "INDEXED_INTERFACE"
+        },
         "recipe": {
           "catalog": "INDEXED_INTERFACE",
           "tree": "INDEXED_INTERFACE",
+          "tree-component": "INDEXED_INTERFACE",
           "tree-node-item": "INDEXED_INTERFACE",
           "tree-viewer": "INDEXED_INTERFACE"
+        },
+        "slot": {
+          "tree-content": "INDEXED_INTERFACE",
+          "tree-node": "INDEXED_INTERFACE"
         }
       },
       "test": {
         "render": {
           "catalog": "FUNCTION_TEST",
+          "composition": "FUNCTION_TEST",
           "localization": "FUNCTION_TEST"
         },
         "script": {

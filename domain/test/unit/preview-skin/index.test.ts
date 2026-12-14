@@ -41,6 +41,13 @@ describe('resolvePreviewSkin', () => {
 			expect(resolvePreviewSkin(`/src/lib/${path}/index.story.ts`), path).toBe(true);
 	});
 
+	it('supports interactive visual domain stories', () => {
+		for (const domain of ['tree', 'control', 'dialog', 'file', 'form', 'pager', 'search'])
+			expect(
+				resolvePreviewSkin(`/src/lib/${domain}/component/molecule/example/index.story.ts`)
+			).toBe(true);
+	});
+
 	it('keeps other domains out, including names that merely end in a domain name', () => {
 		expect(resolvePreviewSkin('/src/lib/button/component/atom/button/index.story.ts')).toBe(false);
 		expect(resolvePreviewSkin('/src/lib/page-layout/component/atom/x/index.story.ts')).toBe(false);

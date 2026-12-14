@@ -1,6 +1,7 @@
 import type { TabFile } from '$stylist/domain/type/object/tab-file';
 export interface RecipeJointTabButtons {
 	files?: TabFile[];
+	recipeFile?: TabFile | null;
 	markdownFile?: TabFile | null;
 	storyFile?: TabFile | null;
 	selectedEntityName?: string;

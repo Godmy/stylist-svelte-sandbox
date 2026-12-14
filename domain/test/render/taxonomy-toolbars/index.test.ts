@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, within } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import ClusterToolbar from '$stylist/domain/component/molecule/cluster-toolbar/index.svelte';
 import JointToolbar from '$stylist/domain/component/molecule/joint-toolbar/index.svelte';
+import JointTabButtons from '$stylist/domain/component/molecule/joint-tab-buttons/index.svelte';
 import { expandComponentTree } from '$stylist/domain/function/transform/expand-component-tree';
 import type { TypeDomainTree } from '$stylist/domain/type/object/domain-tree';
 import type { TypeDomainTreeInput } from '$stylist/domain/type/alias/domain-tree-input';
@@ -10,6 +11,20 @@ import manifest from '$stylist/domain/data/json/domain-page-manifest/index.json'
 afterEach(cleanup);
 
 describe('manifest taxonomy navigation', () => {
+	it('opens the recipe without requiring it to be a sibling component file', async () => {
+		const onFileSelect = vi.fn();
+		const recipeFile = { name: 'recipe', path: 'tree/interface/recipe/tree-component/index.ts' };
+		const view = render(JointTabButtons, {
+			recipeFile,
+			onFileSelect,
+			activeFilePath: recipeFile.path,
+			previewMode: 'file'
+		});
+		const tab = view.getByRole('button', { name: 'recipe' });
+		expect(tab.classList.contains('active')).toBe(true);
+		await fireEvent.click(tab);
+		expect(onFileSelect).toHaveBeenCalledWith(recipeFile.path);
+	});
 	it('orders interface joints as behavior, slot, recipe before the remaining joints', () => {
 		const tree = expandComponentTree({
 			svg: {

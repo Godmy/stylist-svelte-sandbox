@@ -3,6 +3,25 @@ import { resolveComponentDescriptor } from '$stylist/domain/function/resolve/com
 import type { TypeDomainTree } from '$stylist/domain/type/object/domain-tree';
 
 describe('resolveComponentDescriptor', () => {
+	it('resolves shared recipes for tree adapters and composites', () => {
+		const tree: TypeDomainTree = {
+			tree: {
+				component: {
+					molecule: {
+						'flat-tree': 'DEFINED_STORY_COMPONENT',
+						'tree-composite': 'DEFINED_RENDERED_REACTIVE_STORY_COMPONENT'
+					}
+				},
+				interface: { recipe: { tree: 'INDEXED_INTERFACE', 'tree-component': 'INDEXED_INTERFACE' } }
+			}
+		};
+		expect(
+			resolveComponentDescriptor(tree, 'tree/component/molecule/flat-tree')?.recipeTypePath
+		).toBe('tree/interface/recipe/tree/index.ts');
+		expect(
+			resolveComponentDescriptor(tree, 'tree/component/molecule/tree-composite')?.recipeTypePath
+		).toBe('tree/interface/recipe/tree-component/index.ts');
+	});
 	it('resolves index.story.ts as the story of a contract family', () => {
 		const tree: TypeDomainTree = {
 			button: { component: { atom: { 'tool-button': 'DEFINED_RENDERED_STORY_COMPONENT' } } }

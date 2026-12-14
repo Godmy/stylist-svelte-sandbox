@@ -1,3 +1,4 @@
+import { resolveComponentDescriptor } from '$stylist/domain/function/resolve/component-descriptor';
 import { untrack } from 'svelte';
 
 import { resolveModuleGroup } from '$stylist/domain/function/resolve/module-group';
@@ -105,6 +106,11 @@ export function createDomainPageState(
 				activeEntity?.files.find((f) => f.name === 'index.story.svelte') ??
 				null
 		);
+		const recipePath = $derived(
+			activeCluster === 'component'
+				? resolveComponentDescriptor(input.tree, activeEntityPath)?.recipeTypePath
+				: undefined
+		);
 		const activeFamily = $derived(activeEntity?.name.split('/').at(-1) ?? '');
 		const activeFamilyName = $derived(activeEntity?.name ?? '');
 		const breadcrumbFile = $derived(activeFilePath ? (activeFilePath.split('/').pop() ?? '') : '');
@@ -200,7 +206,11 @@ export function createDomainPageState(
 
 		$effect(() => {
 			if (!activeEntity) return;
-			if (!activeFilePath || !activeEntity.files.some((f) => f.path === activeFilePath)) {
+			if (
+				!activeFilePath ||
+				(!activeEntity.files.some((f) => f.path === activeFilePath) &&
+					activeFilePath !== recipePath)
+			) {
 				activeFilePath = activeEntity.files[0]?.path ?? '';
 			}
 		});
@@ -476,6 +486,9 @@ export function createDomainPageState(
 			},
 			get activeEntityPath(): typeof activeEntityPath {
 				return activeEntityPath;
+			},
+			get recipeFile() {
+				return recipePath ? { name: 'recipe', path: recipePath } : null;
 			},
 			get activeFilePath(): typeof activeFilePath {
 				return activeFilePath;

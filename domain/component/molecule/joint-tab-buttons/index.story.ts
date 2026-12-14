@@ -16,6 +16,7 @@ export default {
 	description: 'File tab strip with preview mode actions for the domain workspace.',
 	args: {
 		files,
+		recipeFile: { name: 'recipe', path: '/src/lib/dialog/interface/recipe/dialog/index.ts' },
 		markdownFile: { name: 'README.md', path: `${root}/README.md` },
 		storyFile: { name: 'index.story.ts', path: `${root}/index.story.ts` },
 		selectedEntityName: 'invite-page',
