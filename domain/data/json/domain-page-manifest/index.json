@@ -255,6 +255,139 @@
         }
       }
     },
+    "audience": {
+      "component": {
+        "organism": {
+          "customer-avatar": "DEFINED_STORY_COMPONENT",
+          "customer-journey-map": "DEFINED_STORY_COMPONENT",
+          "empathy-map": "DEFINED_STORY_COMPONENT",
+          "kano-model": "DEFINED_STORY_COMPONENT",
+          "mom-test-interview": "DEFINED_STORY_COMPONENT",
+          "pain-gain-map": "DEFINED_STORY_COMPONENT",
+          "product-market-fit-survey": "DEFINED_STORY_COMPONENT",
+          "rfm-analysis": "DEFINED_STORY_COMPONENT",
+          "segment-attractiveness-matrix": "DEFINED_STORY_COMPONENT",
+          "segment-product-matrix": "DEFINED_STORY_COMPONENT",
+          "segmentation-5w": "DEFINED_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "customer-avatar-zone": "INDEXED_CONST",
+          "customer-journey-map-zone": "INDEXED_CONST",
+          "empathy-map-zone": "INDEXED_CONST",
+          "kano-model-zone": "INDEXED_CONST",
+          "mom-test-interview-zone": "INDEXED_CONST",
+          "pain-gain-map-field": "INDEXED_CONST",
+          "rfm-analysis-zone": "INDEXED_CONST",
+          "segment-attractiveness-matrix-zone": "INDEXED_CONST",
+          "segment-product-matrix-zone": "INDEXED_CONST",
+          "segmentation-5w-zone": "INDEXED_CONST"
+        },
+        "preset": {
+          "product-market-fit-survey-metric": "INDEXED_CONST"
+        },
+        "record": {
+          "audience-content": "INDEXED_CONST",
+          "customer-avatar-message": "INDEXED_CONST",
+          "customer-journey-map-message": "INDEXED_CONST",
+          "empathy-map-message": "INDEXED_CONST",
+          "kano-model-message": "INDEXED_CONST",
+          "mom-test-interview-message": "INDEXED_CONST",
+          "mom-test-interview-rule": "INDEXED_CONST",
+          "pain-gain-map-message": "INDEXED_CONST",
+          "product-market-fit-survey-message": "INDEXED_CONST",
+          "rfm-analysis-message": "INDEXED_CONST",
+          "segment-attractiveness-matrix-message": "INDEXED_CONST",
+          "segment-product-matrix-message": "INDEXED_CONST",
+          "segmentation-5w-message": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "customer-avatar-content": "INDEX_JSON",
+          "customer-journey-map-content": "INDEX_JSON",
+          "empathy-map-content": "INDEX_JSON",
+          "kano-model-content": "INDEX_JSON",
+          "mom-test-interview-content": "INDEX_JSON",
+          "pain-gain-map-content": "INDEX_JSON",
+          "product-market-fit-survey-content": "INDEX_JSON",
+          "rfm-analysis-content": "INDEX_JSON",
+          "segment-attractiveness-matrix-content": "INDEX_JSON",
+          "segment-product-matrix-content": "INDEX_JSON",
+          "segmentation-5w-content": "INDEX_JSON"
+        },
+        "md": {
+          "customer-avatar-content-en": "DATA_MARKDOWN",
+          "customer-avatar-content-ru": "DATA_MARKDOWN",
+          "customer-journey-map-content-en": "DATA_MARKDOWN",
+          "customer-journey-map-content-ru": "DATA_MARKDOWN",
+          "empathy-map-content-en": "DATA_MARKDOWN",
+          "empathy-map-content-ru": "DATA_MARKDOWN",
+          "kano-model-content-en": "DATA_MARKDOWN",
+          "kano-model-content-ru": "DATA_MARKDOWN",
+          "mom-test-interview-content-en": "DATA_MARKDOWN",
+          "mom-test-interview-content-ru": "DATA_MARKDOWN",
+          "pain-gain-map-content-en": "DATA_MARKDOWN",
+          "pain-gain-map-content-ru": "DATA_MARKDOWN",
+          "product-market-fit-survey-content-en": "DATA_MARKDOWN",
+          "product-market-fit-survey-content-ru": "DATA_MARKDOWN",
+          "rfm-analysis-content-en": "DATA_MARKDOWN",
+          "rfm-analysis-content-ru": "DATA_MARKDOWN",
+          "segment-attractiveness-matrix-content-en": "DATA_MARKDOWN",
+          "segment-attractiveness-matrix-content-ru": "DATA_MARKDOWN",
+          "segment-product-matrix-content-en": "DATA_MARKDOWN",
+          "segment-product-matrix-content-ru": "DATA_MARKDOWN",
+          "segmentation-5w-content-en": "DATA_MARKDOWN",
+          "segmentation-5w-content-ru": "DATA_MARKDOWN"
+        }
+      },
+      "function": {
+        "count": {
+          "product-market-fit": "INDEXED_FUNCTION"
+        },
+        "create": {
+          "customer-journey-blocks": "INDEXED_FUNCTION",
+          "segment-product-blocks": "INDEXED_FUNCTION"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "customer-avatar": "INDEXED_INTERFACE",
+          "customer-journey-map": "INDEXED_INTERFACE",
+          "empathy-map": "INDEXED_INTERFACE",
+          "kano-model": "INDEXED_INTERFACE",
+          "mom-test-interview": "INDEXED_INTERFACE",
+          "pain-gain-map": "INDEXED_INTERFACE",
+          "product-market-fit-survey": "INDEXED_INTERFACE",
+          "rfm-analysis": "INDEXED_INTERFACE",
+          "segment-attractiveness-matrix": "INDEXED_INTERFACE",
+          "segment-product-matrix": "INDEXED_INTERFACE",
+          "segmentation-5w": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "story": "FUNCTION_TEST"
+        },
+        "unit": {
+          "audience-content": "FUNCTION_TEST",
+          "audience-matrix": "FUNCTION_TEST"
+        }
+      },
+      "type": {
+        "alias": {
+          "customer-journey-row": "INDEXED_TYPE",
+          "segment-product-fit": "INDEXED_TYPE"
+        },
+        "object": {
+          "audience-axis-item": "INDEXED_TYPE",
+          "customer-journey-stage": "INDEXED_TYPE",
+          "pain-gain-map-item": "INDEXED_TYPE",
+          "segment-product-cell": "INDEXED_TYPE"
+        }
+      }
+    },
     "audio": {
       "class": {
         "manager": {

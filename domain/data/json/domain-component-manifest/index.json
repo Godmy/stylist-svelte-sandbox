@@ -53,6 +53,23 @@
         ]
       }
     },
+    "audience": {
+      "component": {
+        "organism": [
+          "customer-avatar",
+          "customer-journey-map",
+          "empathy-map",
+          "kano-model",
+          "mom-test-interview",
+          "pain-gain-map",
+          "product-market-fit-survey",
+          "rfm-analysis",
+          "segment-attractiveness-matrix",
+          "segment-product-matrix",
+          "segmentation-5w"
+        ]
+      }
+    },
     "audio": {
       "component": {
         "atom": [
