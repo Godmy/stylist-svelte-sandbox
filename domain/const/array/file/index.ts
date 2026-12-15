@@ -76,6 +76,7 @@ export const ARRAY_FILE = [
 	'sandbox.svg',
 	'schema.md',
 	'school.svg',
+	'science.svg',
 	'scratch.svg',
 	'skinned.vert',
 	'social-network.svg',

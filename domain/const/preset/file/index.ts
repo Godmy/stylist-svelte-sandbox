@@ -197,6 +197,7 @@ export const PRESET_FILE = {
 			'sakartvelo.svg',
 			'sandbox.svg',
 			'school.svg',
+			'science.svg',
 			'scratch.svg',
 			'social-network.svg',
 			'spanish.svg',
