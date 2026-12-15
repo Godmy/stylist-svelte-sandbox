@@ -5219,10 +5219,10 @@
     },
     {
       "name": "tree",
-      "fileCount": 74,
+      "fileCount": 60,
       "components": {
         "atoms": 0,
-        "molecules": 5,
+        "molecules": 3,
         "organisms": 1,
         "templates": 0,
         "pages": 0
@@ -5230,12 +5230,12 @@
       "clusters": [
         {
           "name": "component",
-          "fileCount": 26,
+          "fileCount": 18,
           "joints": [
             {
               "name": "molecule",
-              "entityCount": 5,
-              "fileCount": 20
+              "entityCount": 3,
+              "fileCount": 12
             },
             {
               "name": "organism",
@@ -5257,7 +5257,7 @@
         },
         {
           "name": "function",
-          "fileCount": 18,
+          "fileCount": 15,
           "joints": [
             {
               "name": "check",
@@ -5265,14 +5265,9 @@
               "fileCount": 2
             },
             {
-              "name": "resolve",
-              "entityCount": 1,
-              "fileCount": 2
-            },
-            {
               "name": "script",
-              "entityCount": 5,
-              "fileCount": 6
+              "entityCount": 4,
+              "fileCount": 5
             },
             {
               "name": "state",
@@ -5283,7 +5278,7 @@
         },
         {
           "name": "interface",
-          "fileCount": 14,
+          "fileCount": 12,
           "joints": [
             {
               "name": "behavior",
@@ -5297,8 +5292,8 @@
             },
             {
               "name": "recipe",
-              "entityCount": 5,
-              "fileCount": 6
+              "entityCount": 3,
+              "fileCount": 4
             },
             {
               "name": "slot",
@@ -5325,12 +5320,12 @@
         },
         {
           "name": "type",
-          "fileCount": 6,
+          "fileCount": 5,
           "joints": [
             {
               "name": "object",
-              "entityCount": 4,
-              "fileCount": 5
+              "entityCount": 3,
+              "fileCount": 4
             }
           ]
         }
@@ -5885,9 +5880,9 @@
   ],
   "totals": {
     "domains": 52,
-    "files": 7631,
+    "files": 7617,
     "atoms": 301,
-    "molecules": 213,
+    "molecules": 211,
     "organisms": 272,
     "templates": 8,
     "pages": 14

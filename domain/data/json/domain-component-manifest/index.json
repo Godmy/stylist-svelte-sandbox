@@ -1169,9 +1169,7 @@
         "molecule": [
           "flat-tree",
           "tree-component",
-          "tree-composite",
-          "tree-node-item",
-          "tree-viewer"
+          "tree-composite"
         ],
         "organism": [
           "catalog"
