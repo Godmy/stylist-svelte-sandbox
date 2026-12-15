@@ -8,16 +8,16 @@
 	import SamoPlatformStack from '$stylist/domain/component/molecule/samo-platform-stack/index.svelte';
 	import SamoRiskBoard from '$stylist/domain/component/molecule/samo-risk-board/index.svelte';
 	import StylistMission from '$stylist/domain/component/molecule/stylist-mission/index.svelte';
-	import type { RecipeDomainHowItWorks } from '$stylist/domain/interface/recipe/domain-how-it-works';
+	import type { RecipeStylistGuide } from '$stylist/domain/interface/recipe/stylist-guide';
 
 	let {
 		onOpenLanding,
 		onBrowseComponents,
 		class: className = ''
-	}: RecipeDomainHowItWorks = $props();
+	}: RecipeStylistGuide = $props();
 </script>
 
-<section class={`c-domain-how-it-works ${className}`} aria-label="How Stylist works">
+<section class={`c-stylist-guide ${className}`} aria-label="How Stylist works">
 	<div class="dhw-flow">
 		<div class="dhw-shell">
 			<SamoGuideHero />
@@ -67,7 +67,7 @@
 </section>
 
 <style>
-	.c-domain-how-it-works {
+	.c-stylist-guide {
 		min-height: 100vh;
 		padding: clamp(1rem, 2vw, 1.75rem) clamp(1rem, 2vw, 2rem) clamp(3rem, 6vw, 5rem);
 		background:

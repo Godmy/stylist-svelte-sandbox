@@ -1,35 +1,34 @@
 # Domain component workspace
 
-The `domain` domain of the `sandbox` module (`modules/sandbox/domain`) is the component workspace of the umbrella app. `component/page/domain-playground` is the root shell used by the app route: it owns the screen state and keeps the domain menu, viewport controls and settings panel above the current screen.
+The `domain` domain of the `sandbox` module (`modules/sandbox/domain`) is the component workspace of the umbrella app. `component/page/stylist-playground` is the root shell used by the app route: it owns the screen state and keeps the domain menu, viewport controls and settings panel above the current screen.
 
 The domain workspace makes the component library readable before it becomes gigantic. It compresses the architecture into a navigable shape: modules describe repository ownership, domains describe subject areas, clusters describe language-level entity types, joints describe logical roles, and families keep related implementation files together.
 
 ## Screens
 
-`DOMAIN_SCREEN` (`const/object/domain-screen`) defines four screens; `domain-playground/state.svelte.ts` switches between them. Everything except the landing is loaded lazily.
+`DOMAIN_SCREEN` (`const/object/domain-screen`) defines four screens; `stylist-playground/state.svelte.ts` switches between them. Everything except the landing is loaded lazily.
 
-- **landing** — `page/domain-landing`, the front door to the system's structure. It is not a marketing wrapper around demos.
-- **components** — `page/stylist-preview`, the full-page component catalog opened by **Show components** and **Explore Components**.
+- **landing** — `page/stylist-library`, the front door to the system's structure. It is not a marketing wrapper around demos.
+- **components** — `page/stylist-components`, the full-page component catalog opened by **Show components** and **Explore Components**.
 - **domain** — `organism/domain-explorer`, the interactive component browser.
-- **how-it-works** — `page/domain-how-it-works`, a long-form guide to the methodology. It always opens scrolled to the top.
+- **how-it-works** — `page/stylist-guide`, a long-form guide to the methodology. It always opens scrolled to the top.
 
 The app maps `/` to landing, `/components` to the catalog, `/playground` to the explorer and `/about` to the guide. A selected catalog card opens `/playground?component=<logical-family-address>`. The host supplies `route` and `onNavigate` to the shell, using SvelteKit navigation and browser history; standalone stories retain local navigation. Back/Forward restore screens, and the retained catalog preserves search, filters and rendered cards so browser scroll restoration returns to the same position.
 
 The settings panel (`organism/domain-settings`) remains an overlay, addressed by `/settings`; closing it returns to the preceding screen, or landing for a direct visit. In dev, the menu also shows **Reload manifest**, which reloads the page after manifests have been regenerated.
 
 ```text
-component/page/domain-playground          - root shell and screen switcher
+component/page/stylist-playground          - root shell and screen switcher
 ├─ molecule/domain-menu                   - landing, components, playground, how it works, reload manifest, settings, theme mode
 ├─ molecule/device-viewport               - device/width/fullscreen control, shown on the domain screen
 ├─ molecule/workspace-hints               - immediate hover/focus hints for workspace controls
-├─ component/page/domain-landing          - landing screen
-│  └─ page/stylist-landing                - landing composition
+├─ component/page/stylist-library          - landing screen
 │     ├─ molecule/stylist-hero            - hero with domain and story counts
 │     ├─ molecule/cta-buttons             - components and playground entry points
 │     ├─ molecule/feature-grid            - "Why Stylist?"
 │     ├─ organism/samo-methodology        - SAMO chapters: overview, SOLID, assembly, nested methods, morphological box, governance, practice
 │     └─ molecule/stylist-mission         - "Our Mission"
-├─ component/page/domain-how-it-works     - guide screen
+├─ component/page/stylist-guide     - guide screen
 │  ├─ molecule/samo-guide-hero
 │  ├─ molecule/samo-change-flow
 │  ├─ molecule/samo-extension-walkthrough
@@ -59,7 +58,7 @@ component/page/domain-playground          - root shell and screen switcher
 
 Other families of this domain are not wired into the shell: `molecule/story-canvas` is the story surface of the `/preview` route, `organism/device-frame` is a standalone device mock-up, and `organism/domain-ai-agent` is a standalone component with its own story. Diagnostics are stories too (see [Diagnostics and manifests](#diagnostics-and-manifests)).
 
-`page/stylist-preview` is the component catalog formerly owned by `table/component/organism/component`. Its recipe, story types, view/sort tokens and localized messages live in this domain alongside it. The catalog uses the current manifest for its entries, shows category filters directly and exposes all available domain filters. Its colors follow the active site theme. Cards tile the full available width and show the logical entity address. The compact toolbar puts the filtered Found count beside search. During icon review, cards show the same family icon as the file tabs, print its registry key and open the live story on selection. Unmatched families are marked explicitly.
+`page/stylist-components` is the component catalog formerly owned by `table/component/organism/component`. Its recipe, story types, view/sort tokens and localized messages live in this domain alongside it. The catalog uses the current manifest for its entries, shows category filters directly and exposes all available domain filters. Its colors follow the active site theme. Cards tile the full available width and show the logical entity address. The compact toolbar puts the filtered Found count beside search. During icon review, cards show the same family icon as the file tabs, print its registry key and open the live story on selection. Unmatched families are marked explicitly.
 
 ## Navigation
 

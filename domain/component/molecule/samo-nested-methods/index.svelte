@@ -178,10 +178,10 @@
 					{
 						name: 'page',
 						description: 'Templates filled with real data and handlers.',
-						examples: ['domain-landing', 'domain-playground']
+						examples: ['stylist-library', 'stylist-playground']
 					}
 				],
-				code: 'domain/component/\n  page/domain-landing           ← this page\n  page/stylist-landing         ← the landing flow\n  organism/samo-methodology     ← this whole section\n  molecule/samo-nested-methods  ← you are here\n  molecule/stylist-hero   ← the hero above\nsvg/component/atom/icon         ← every icon on the page',
+				code: 'domain/component/\n  page/stylist-library          ← this page\n  page/stylist-playground       ← the workspace shell\n  organism/samo-methodology     ← this whole section\n  molecule/samo-nested-methods  ← you are here\n  molecule/stylist-hero   ← the hero above\nsvg/component/atom/icon         ← every icon on the page',
 				note: 'A self-analysis pass estimates component complexity, looks for duplicates and recommends moving a component up or down a level.'
 			},
 			{

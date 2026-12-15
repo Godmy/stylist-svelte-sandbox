@@ -1,7 +1,7 @@
 import { render, fireEvent, waitFor, cleanup } from '@testing-library/svelte';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import StylistPreview from '$stylist/domain/component/page/stylist-preview/index.svelte';
-import type { RecipeStylistPreview } from '$stylist/domain/interface/recipe/stylist-preview';
+import StylistComponents from '$stylist/domain/component/page/stylist-components/index.svelte';
+import type { RecipeStylistComponents } from '$stylist/domain/interface/recipe/stylist-components';
 import type { HTMLAttributes } from 'svelte/elements';
 
 afterEach(() => {
@@ -32,7 +32,7 @@ describe('local component feedback', () => {
 					: { catalog, selection: { components: [], kind: 'components', note: '' } }
 		}));
 		vi.stubGlobal('fetch', fetchMock);
-		const props: RecipeStylistPreview & HTMLAttributes<HTMLDivElement> = {
+		const props: RecipeStylistComponents & HTMLAttributes<HTMLDivElement> = {
 			stories: [
 				{ id: catalog[0].id, componentName: 'A', category: 'Atoms', subcategory: 'html' },
 				{ id: catalog[1].id, componentName: 'Button', category: 'Atoms', subcategory: 'button' }
@@ -56,7 +56,7 @@ describe('local component feedback', () => {
 			onClearFilters() {},
 			onOpenStory
 		};
-		const view = render(StylistPreview, props);
+		const view = render(StylistComponents, props);
 		const a = await view.findByRole(
 			'button',
 			{ name: 'Выбрать для доработки: A' },

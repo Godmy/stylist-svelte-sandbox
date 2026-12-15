@@ -2,7 +2,7 @@ import type { MessageCatalog } from '$stylist/localization/type/object/message-c
 
 /** Interface messages of the component catalog; story descriptions stay data. */
 export const DOMAIN_STYLIST_PREVIEW_MESSAGE = {
-	id: 'domain/component/page/stylist-preview',
+	id: 'domain/component/page/stylist-components',
 	role: {
 		iconMissing: 'value',
 		loadMore: 'action',

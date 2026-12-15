@@ -1,5 +1,5 @@
 import type { ComputeIntersectAll } from '$stylist/theme/type/compute/intersect-all';
-export interface RecipeDomainHowItWorks extends ComputeIntersectAll<
+export interface RecipeStylistGuide extends ComputeIntersectAll<
 	[
 		{
 			onOpenLanding?: () => void;

@@ -1,5 +1,5 @@
 import type { ComputeIntersectAll } from '$stylist/theme/type/compute/intersect-all';
-export interface RecipeStylistLanding extends ComputeIntersectAll<
+export interface RecipeStylistLibrary extends ComputeIntersectAll<
 	[
 		{
 			rootDomainCount?: number;

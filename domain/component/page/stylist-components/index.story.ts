@@ -1,5 +1,5 @@
-import StylistPreview from '$stylist/domain/component/page/stylist-preview/index.svelte';
-import type { RecipeStylistPreview } from '$stylist/domain/interface/recipe/stylist-preview';
+import StylistComponents from '$stylist/domain/component/page/stylist-components/index.svelte';
+import type { RecipeStylistComponents } from '$stylist/domain/interface/recipe/stylist-components';
 import type { ContractStory } from '$stylist/html/interface/contract/story';
 import { TOKEN_STYLIST_PREVIEW_VIEW_MODE } from '$stylist/domain/const/array/stylist-preview-view-mode';
 import { TOKEN_STYLIST_PREVIEW_SORT_BY } from '$stylist/domain/const/array/stylist-preview-sort-by';
@@ -13,8 +13,8 @@ const stories = [
 
 /** Component catalog; index.story.svelte supplies the selection sets and the required callbacks. */
 export default {
-	component: StylistPreview,
-	title: 'Stylist Preview',
+	component: StylistComponents,
+	title: 'Stylist Components',
 	description:
 		'Searchable sandbox catalog for browsing component stories by category, tags, and view mode.',
 	args: {
@@ -35,4 +35,4 @@ export default {
 		showFilters: { type: 'boolean' }
 	},
 	presets: { List: { viewMode: 'list' } }
-} satisfies ContractStory<RecipeStylistPreview>;
+} satisfies ContractStory<RecipeStylistComponents>;

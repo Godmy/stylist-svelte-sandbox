@@ -2,11 +2,11 @@ import { resolveFamilyIcon } from '$stylist/domain/function/resolve/family-icon'
 import { isIconName } from '$stylist/svg/function/check/icon-name';
 import type { StylistPreviewStory } from '$stylist/domain/type/object/stylist-preview-story';
 import type { HTMLAttributes } from 'svelte/elements';
-import type { RecipeStylistPreview } from '$stylist/domain/interface/recipe/stylist-preview';
+import type { RecipeStylistComponents } from '$stylist/domain/interface/recipe/stylist-components';
 import { createComponentFeedbackState } from '$stylist/domain/function/state/component-feedback/state.svelte';
 
-export function createStylistPreviewState(
-	getProps: () => RecipeStylistPreview & HTMLAttributes<HTMLDivElement>
+export function createStylistComponentsState(
+	getProps: () => RecipeStylistComponents & HTMLAttributes<HTMLDivElement>
 ) {
 	const debug = import.meta.env.DEV ? createComponentFeedbackState() : null;
 	let debugUi = $state<

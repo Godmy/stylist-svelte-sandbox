@@ -1,13 +1,13 @@
 <script lang="ts">
 	// Render of index.story.ts: the catalog needs Set selections and its required callbacks.
-	import StylistPreview from '$stylist/domain/component/page/stylist-preview/index.svelte';
-	import type { RecipeStylistPreview } from '$stylist/domain/interface/recipe/stylist-preview';
+	import StylistComponents from '$stylist/domain/component/page/stylist-components/index.svelte';
+	import type { RecipeStylistComponents } from '$stylist/domain/interface/recipe/stylist-components';
 
-	let args: Partial<RecipeStylistPreview> = $props();
+	let args: Partial<RecipeStylistComponents> = $props();
 	const noop = () => {};
 </script>
 
-<StylistPreview
+<StylistComponents
 	{...args}
 	stories={args.stories ?? []}
 	categories={args.categories ?? []}

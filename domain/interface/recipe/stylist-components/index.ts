@@ -5,7 +5,7 @@ import type { ComputeIntersectAll } from '$stylist/theme/type/compute/intersect-
 import type { StylistPreviewViewMode } from '$stylist/domain/type/alias/stylist-preview-view-mode';
 import type { StylistPreviewSortBy } from '$stylist/domain/type/alias/stylist-preview-sort-by';
 import type { StylistPreviewStory } from '$stylist/domain/type/object/stylist-preview-story';
-export interface RecipeStylistPreview extends ComputeIntersectAll<
+export interface RecipeStylistComponents extends ComputeIntersectAll<
 	[SlotThemeBorder, SlotTypography]
 > {
 	stories: StylistPreviewStory[];

@@ -1,15 +1,15 @@
 <script lang="ts">
 	import type { HTMLAttributes } from 'svelte/elements';
-	import type { RecipeStylistPreview } from '$stylist/domain/interface/recipe/stylist-preview';
+	import type { RecipeStylistComponents } from '$stylist/domain/interface/recipe/stylist-components';
 	import BaseIcon from '$stylist/svg/component/atom/icon/index.svelte';
-	import { createStylistPreviewState } from '$stylist/domain/component/page/stylist-preview/state.svelte';
+	import { createStylistComponentsState } from '$stylist/domain/component/page/stylist-components/state.svelte';
 	import type { StylistPreviewSortBy } from '$stylist/domain/type/alias/stylist-preview-sort-by';
 
 	import { DOMAIN_STYLIST_PREVIEW_MESSAGE } from '$stylist/domain/const/record/stylist-preview-message';
 	import { useMessage } from '$stylist/localization/function/hook/use-message';
 
-	let props: RecipeStylistPreview & HTMLAttributes<HTMLDivElement> = $props();
-	const state = createStylistPreviewState(() => props);
+	let props: RecipeStylistComponents & HTMLAttributes<HTMLDivElement> = $props();
+	const state = createStylistComponentsState(() => props);
 	const t = useMessage(DOMAIN_STYLIST_PREVIEW_MESSAGE);
 </script>
 

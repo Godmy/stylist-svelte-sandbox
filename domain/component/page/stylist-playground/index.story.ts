@@ -1,12 +1,12 @@
-import DomainPlayground from '$stylist/domain/component/page/domain-playground/index.svelte';
-import type { RecipeDomainPlayground } from '$stylist/domain/interface/recipe/domain-playground';
+import StylistPlayground from '$stylist/domain/component/page/stylist-playground/index.svelte';
+import type { RecipeStylistPlayground } from '$stylist/domain/interface/recipe/stylist-playground';
 import type { ContractStory } from '$stylist/html/interface/contract/story';
 import { DOMAIN_SCREEN } from '$stylist/domain/const/object/domain-screen';
 
 /** Root domain shell of the sandbox. */
 export default {
-	component: DomainPlayground,
-	title: 'DomainPlayground',
+	component: StylistPlayground,
+	title: 'StylistPlayground',
 	description:
 		'Root domain shell: switches between landing/components/playground/how-it-works screens and always shows DomainMenu on top.',
 	// The tree and initial screen seed the shell once; navigation is internal state.
@@ -52,4 +52,4 @@ export default {
 		initialScreen: DOMAIN_SCREEN.DOMAIN
 	},
 	layout: 'fullscreen'
-} satisfies ContractStory<RecipeDomainPlayground>;
+} satisfies ContractStory<RecipeStylistPlayground>;

@@ -2,7 +2,7 @@ import type { ComputeIntersectAll } from '$stylist/theme/type/compute/intersect-
 import type { TypeDomainScreen } from '$stylist/domain/type/alias/domain-screen';
 import type { TypeDomainTreeInput } from '$stylist/domain/type/alias/domain-tree-input';
 import type { Snippet } from 'svelte';
-export interface RecipeDomainPlayground extends ComputeIntersectAll<
+export interface RecipeStylistPlayground extends ComputeIntersectAll<
 	[
 		{
 			tree?: TypeDomainTreeInput;

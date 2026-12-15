@@ -2,7 +2,7 @@
 	import type { RecipeWorkspaceHints } from '$stylist/domain/interface/recipe/workspace-hints';
 	import createWorkspaceHintsComponentState from '$stylist/domain/component/molecule/workspace-hints/state.svelte';
 
-	let { root = '.c-domain-playground' }: RecipeWorkspaceHints = $props();
+	let { root = '.c-stylist-playground' }: RecipeWorkspaceHints = $props();
 	const id = $props.id();
 	const state = createWorkspaceHintsComponentState(() => ({ root: root, __id: id }));
 </script>

@@ -5,11 +5,11 @@
 	import DeviceViewport from '$stylist/domain/component/molecule/device-viewport/index.svelte';
 	import WorkspaceHints from '$stylist/domain/component/molecule/workspace-hints/index.svelte';
 
-	import DomainLanding from '$stylist/domain/component/page/domain-landing/index.svelte';
+	import StylistLibrary from '$stylist/domain/component/page/stylist-library/index.svelte';
 
-	import type { RecipeDomainPlayground } from '$stylist/domain/interface/recipe/domain-playground';
+	import type { RecipeStylistPlayground } from '$stylist/domain/interface/recipe/stylist-playground';
 
-	import createDomainPlaygroundState from '$stylist/domain/component/page/domain-playground/state.svelte';
+	import createStylistPlaygroundState from '$stylist/domain/component/page/stylist-playground/state.svelte';
 
 	let {
 		tree = {},
@@ -22,9 +22,9 @@
 		initialJoint,
 		initialPreviewMode,
 		class: className = ''
-	}: RecipeDomainPlayground = $props();
+	}: RecipeStylistPlayground = $props();
 
-	const state = createDomainPlaygroundState(() => ({
+	const state = createStylistPlaygroundState(() => ({
 		tree: tree,
 		initialScreen: initialScreen,
 		route: route,
@@ -63,10 +63,10 @@
 
 <div
 	inert={state.screenState.mobile && state.screenState.isSettingsOpen}
-	class="c-domain-playground {className}"
-	class:c-domain-playground--components={state.screenState.currentScreen ===
+	class="c-stylist-playground {className}"
+	class:c-stylist-playground--components={state.screenState.currentScreen ===
 		DOMAIN_SCREEN.COMPONENTS}
-	class:c-domain-playground--domain={state.screenState.currentScreen === DOMAIN_SCREEN.DOMAIN}
+	class:c-stylist-playground--domain={state.screenState.currentScreen === DOMAIN_SCREEN.DOMAIN}
 	class:fullscreen={state.screenState.fullscreen &&
 		state.screenState.currentScreen === DOMAIN_SCREEN.DOMAIN}
 	style:--domain-module-icon-size="{state.iconSizes.module}px"
@@ -97,15 +97,15 @@
 	{:else if state.screenState.currentScreen === DOMAIN_SCREEN.REPORTS && reports}
 		{@render reports()}
 	{:else if state.screenState.currentScreen === DOMAIN_SCREEN.HOW_IT_WORKS}
-		{#await state.loadDomainHowItWorks() then module}
-			{@const DomainHowItWorks = module.default}
-			<DomainHowItWorks
+		{#await state.loadStylistGuide() then module}
+			{@const StylistGuide = module.default}
+			<StylistGuide
 				onOpenLanding={state.screenState.handleLandingToggle}
 				onBrowseComponents={state.screenState.handleComponentsToggle}
 			/>
 		{/await}
 	{:else if state.screenState.currentScreen === DOMAIN_SCREEN.LANDING}
-		<DomainLanding
+		<StylistLibrary
 			rootDomainCount={Array.isArray(tree) ? tree.length : Object.keys(tree).length}
 			storyModuleCount={state.storyModuleCount}
 			onBrowseComponents={state.screenState.handleComponentsToggle}
@@ -120,11 +120,11 @@
 			class="components-screen"
 			hidden={state.screenState.currentScreen !== DOMAIN_SCREEN.COMPONENTS}
 		>
-			{#await state.loadStylistPreview() then module}
-				{@const StylistPreview = module.default}
-				<StylistPreview {...state.catalog} onOpenStory={state.screenState.openStory}>
+			{#await state.loadStylistComponents() then module}
+				{@const StylistComponents = module.default}
+				<StylistComponents {...state.catalog} onOpenStory={state.screenState.openStory}>
 					{#snippet menu()}{@render domainMenu()}{/snippet}
-				</StylistPreview>
+				</StylistComponents>
 			{/await}
 		</div>
 	{/if}
@@ -171,32 +171,32 @@
 {/if}
 
 <style>
-	.c-domain-playground {
+	.c-stylist-playground {
 		position: relative;
 		min-height: 100vh;
 	}
 
-	:global(html:has(.c-domain-playground)) {
+	:global(html:has(.c-stylist-playground)) {
 		scrollbar-gutter: stable;
 	}
 
-	:global(body:has(.c-domain-playground)) {
+	:global(body:has(.c-stylist-playground)) {
 		scrollbar-gutter: auto;
 	}
 
-	:global(html:has(.c-domain-playground--domain)),
-	:global(body:has(.c-domain-playground--domain)) {
+	:global(html:has(.c-stylist-playground--domain)),
+	:global(body:has(.c-stylist-playground--domain)) {
 		overflow: hidden;
 	}
 
-	.c-domain-playground--domain {
+	.c-stylist-playground--domain {
 		box-sizing: border-box;
 		height: 100dvh;
 		min-height: 0;
 		overflow: hidden;
 	}
 
-	.c-domain-playground.fullscreen {
+	.c-stylist-playground.fullscreen {
 		padding-top: 0;
 	}
 
@@ -219,18 +219,18 @@
 	}
 
 	@media (max-width: 840px) {
-		:global(html:has(.c-domain-playground--domain)) {
+		:global(html:has(.c-stylist-playground--domain)) {
 			scrollbar-gutter: auto;
 		}
-		.c-domain-playground {
+		.c-stylist-playground {
 			padding-top: calc(env(safe-area-inset-top, 0px) + 6rem);
 		}
 
-		.c-domain-playground--components,
-		.c-domain-playground--domain {
+		.c-stylist-playground--components,
+		.c-stylist-playground--domain {
 			padding-top: 0;
 		}
-		.c-domain-playground--domain .menu-shell {
+		.c-stylist-playground--domain .menu-shell {
 			display: none;
 		}
 		.components-screen {

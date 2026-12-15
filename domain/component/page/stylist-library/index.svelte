@@ -4,7 +4,7 @@
 	import SamoMethodology from '$stylist/domain/component/organism/samo-methodology/index.svelte';
 	import StylistHero from '$stylist/domain/component/molecule/stylist-hero/index.svelte';
 	import StylistMission from '$stylist/domain/component/molecule/stylist-mission/index.svelte';
-	import type { RecipeStylistLanding } from '$stylist/domain/interface/recipe/stylist-landing';
+	import type { RecipeStylistLibrary } from '$stylist/domain/interface/recipe/stylist-library';
 
 	let {
 		rootDomainCount = 0,
@@ -14,10 +14,10 @@
 		onOpenWorkspace,
 		onOpenGuide,
 		class: className = ''
-	}: RecipeStylistLanding = $props();
+	}: RecipeStylistLibrary = $props();
 </script>
 
-<section class={`c-stylist-landing ${className}`} aria-label="Stylist landing">
+<section class={`c-stylist-library ${className}`} aria-label="Stylist landing">
 	<div class="landing-flow">
 		<StylistHero {rootDomainCount} {storyModuleCount} />
 
@@ -52,7 +52,7 @@
 </section>
 
 <style>
-	.c-stylist-landing {
+	.c-stylist-library {
 		min-height: 100vh;
 		padding: clamp(1rem, 2vw, 1.75rem) clamp(1rem, 2vw, 2rem) clamp(3rem, 6vw, 5rem);
 		background:

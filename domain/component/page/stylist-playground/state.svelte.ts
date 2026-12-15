@@ -4,22 +4,22 @@ import { DOMAIN_SCREEN } from '$stylist/domain/const/object/domain-screen';
 import createStylistPreviewCatalogState from '$stylist/domain/function/state/stylist-preview-catalog/state.svelte';
 
 import type { DeviceFrameViewport } from '$stylist/domain/type/alias/device-frame-viewport';
-import type { RecipeDomainPlayground } from '$stylist/domain/interface/recipe/domain-playground';
+import type { RecipeStylistPlayground } from '$stylist/domain/interface/recipe/stylist-playground';
 import type { RecipeDomainSettings } from '$stylist/domain/interface/recipe/domain-settings';
 import { countDomainStories } from '$stylist/domain/function/count/stories';
 import { MediaQuery } from 'svelte/reactivity';
 import type { TypeDomainScreen } from '$stylist/domain/type/alias/domain-screen';
-/** Reactive behavior of domain-playground; props are read lazily when needed. */
-export function createDomainPlaygroundState(
+/** Reactive behavior of stylist-playground; props are read lazily when needed. */
+export function createStylistPlaygroundState(
 	getProps: () => Pick<
-		RecipeDomainPlayground,
+		RecipeStylistPlayground,
 		'tree' | 'initialScreen' | 'route' | 'onNavigate' | 'reports'
 	> & {
-		tree: Exclude<RecipeDomainPlayground['tree'], undefined>;
-		initialScreen: Exclude<RecipeDomainPlayground['initialScreen'], undefined>;
+		tree: Exclude<RecipeStylistPlayground['tree'], undefined>;
+		initialScreen: Exclude<RecipeStylistPlayground['initialScreen'], undefined>;
 	}
 ) {
-	function createDomainPlaygroundState(getProps: () => RecipeDomainPlayground) {
+	function createStylistPlaygroundState(getProps: () => RecipeStylistPlayground) {
 		const props = $derived(getProps());
 		const mobile = new MediaQuery('(max-width: 840px)');
 		let currentScreen = $state<TypeDomainScreen>(getProps().initialScreen ?? DOMAIN_SCREEN.LANDING);
@@ -142,7 +142,7 @@ export function createDomainPlaygroundState(
 		};
 	}
 	const props = $derived(getProps());
-	const screenState = createDomainPlaygroundState(() => ({
+	const screenState = createStylistPlaygroundState(() => ({
 		initialScreen: props['initialScreen'],
 		route: props['route'],
 		onNavigate: props['onNavigate'],
@@ -190,12 +190,12 @@ export function createDomainPlaygroundState(
 	});
 	let deviceViewportVisible = $state(false);
 	const storyModuleCount = $derived(countDomainStories(props['tree']));
-	const loadStylistPreview = () =>
-		import('$stylist/domain/component/page/stylist-preview/index.svelte');
+	const loadStylistComponents = () =>
+		import('$stylist/domain/component/page/stylist-components/index.svelte');
 	const loadDomainExplorer = () =>
 		import('$stylist/domain/component/organism/domain-explorer/index.svelte');
-	const loadDomainHowItWorks = () =>
-		import('$stylist/domain/component/page/domain-how-it-works/index.svelte');
+	const loadStylistGuide = () =>
+		import('$stylist/domain/component/page/stylist-guide/index.svelte');
 	const loadDomainSettings = () =>
 		import('$stylist/domain/component/organism/domain-settings/index.svelte');
 	return {
@@ -229,18 +229,18 @@ export function createDomainPlaygroundState(
 		get storyModuleCount(): typeof storyModuleCount {
 			return storyModuleCount;
 		},
-		get loadStylistPreview(): typeof loadStylistPreview {
-			return loadStylistPreview;
+		get loadStylistComponents(): typeof loadStylistComponents {
+			return loadStylistComponents;
 		},
 		get loadDomainExplorer(): typeof loadDomainExplorer {
 			return loadDomainExplorer;
 		},
-		get loadDomainHowItWorks(): typeof loadDomainHowItWorks {
-			return loadDomainHowItWorks;
+		get loadStylistGuide(): typeof loadStylistGuide {
+			return loadStylistGuide;
 		},
 		get loadDomainSettings(): typeof loadDomainSettings {
 			return loadDomainSettings;
 		}
 	};
 }
-export default createDomainPlaygroundState;
+export default createStylistPlaygroundState;
