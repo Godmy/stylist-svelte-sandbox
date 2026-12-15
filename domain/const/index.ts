@@ -3,6 +3,7 @@ export {
 	ARRAY_FILE,
 	DEVICE_FRAME_VIEWPORT,
 	DOMAIN_CLUSTER,
+	TOKEN_JOINT_TOOLBAR_ITEMS,
 	TOKEN_STYLIST_PREVIEW_SORT_BY,
 	TOKEN_STYLIST_PREVIEW_VIEW_MODE
 } from './array';
@@ -14,13 +15,12 @@ export {
 	DOMAIN_SCREEN,
 	PREVIEW_CONTROLS
 } from './object';
-export { PRESET_FILE } from './preset';
+export {
+	PRESET_FILE,
+	STYLIST_GRAPH_WORKSPACE_SEED
+} from './preset';
 export {
 	DOMAIN_STYLIST_PREVIEW_MESSAGE,
 	FAMILY_ICON
 } from './record';
-export {
-	DOMAIN_REGIME,
-	JOINT_TOOLBAR_ITEMS,
-	STYLIST_GRAPH_WORKSPACE_SEED
-} from './value';
+export { DOMAIN_REGIME } from './value';

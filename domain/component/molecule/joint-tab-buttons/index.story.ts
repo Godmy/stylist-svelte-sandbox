@@ -1,7 +1,7 @@
 import JointTabButtons from '$stylist/domain/component/molecule/joint-tab-buttons/index.svelte';
 import type { RecipeJointTabButtons } from '$stylist/domain/interface/recipe/joint-tab-buttons';
 import type { ContractStory } from '$stylist/html/interface/contract/story';
-import { JOINT_TOOLBAR_ITEMS } from '$stylist/domain/const/value/joint-toolbar-items';
+import { TOKEN_JOINT_TOOLBAR_ITEMS } from '$stylist/domain/const/array/joint-toolbar-items';
 
 const root = '/src/lib/dialog/component/organism/dialog';
 const files = [
@@ -31,7 +31,7 @@ export default {
 		// The preview mode and kind are component-specific unions; no token array matches them.
 		previewMode: { type: 'select', options: ['file', 'markdown', 'story', 'json-tree', 'di'] },
 		previewKind: { type: 'select', options: ['text', 'json', 'svg'] },
-		activeJoint: { type: 'select', options: JOINT_TOOLBAR_ITEMS.map((item) => item.name) },
+		activeJoint: { type: 'select', options: TOKEN_JOINT_TOOLBAR_ITEMS.map((item) => item.name) },
 		hasDependencyPreview: { type: 'boolean' }
 	},
 	presets: {
