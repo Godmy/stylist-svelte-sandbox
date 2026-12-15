@@ -56,9 +56,8 @@ export {
 	StoryRunner
 } from './organism';
 export {
-	DomainHowItWorks,
-	DomainLanding,
-	DomainPlayground,
-	StylistLanding,
-	StylistPreview
+	StylistComponents,
+	StylistGuide,
+	StylistLibrary,
+	StylistPlayground
 } from './page';

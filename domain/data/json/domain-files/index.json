@@ -1,6 +1,121 @@
 {
   "domains": [
     {
+      "name": "analytics",
+      "fileCount": 68,
+      "components": {
+        "atoms": 0,
+        "molecules": 0,
+        "organisms": 5,
+        "templates": 0,
+        "pages": 0
+      },
+      "clusters": [
+        {
+          "name": "component",
+          "fileCount": 18,
+          "joints": [
+            {
+              "name": "organism",
+              "entityCount": 5,
+              "fileCount": 17
+            }
+          ]
+        },
+        {
+          "name": "const",
+          "fileCount": 14,
+          "joints": [
+            {
+              "name": "array",
+              "entityCount": 2,
+              "fileCount": 3
+            },
+            {
+              "name": "preset",
+              "entityCount": 2,
+              "fileCount": 3
+            },
+            {
+              "name": "record",
+              "entityCount": 6,
+              "fileCount": 7
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "fileCount": 12,
+          "joints": [
+            {
+              "name": "json",
+              "entityCount": 4,
+              "fileCount": 4
+            },
+            {
+              "name": "md",
+              "entityCount": 8,
+              "fileCount": 8
+            }
+          ]
+        },
+        {
+          "name": "function",
+          "fileCount": 7,
+          "joints": [
+            {
+              "name": "count",
+              "entityCount": 2,
+              "fileCount": 3
+            },
+            {
+              "name": "create",
+              "entityCount": 2,
+              "fileCount": 3
+            }
+          ]
+        },
+        {
+          "name": "interface",
+          "fileCount": 7,
+          "joints": [
+            {
+              "name": "recipe",
+              "entityCount": 5,
+              "fileCount": 6
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "fileCount": 4,
+          "joints": [
+            {
+              "name": "render",
+              "entityCount": 2,
+              "fileCount": 2
+            },
+            {
+              "name": "unit",
+              "entityCount": 2,
+              "fileCount": 2
+            }
+          ]
+        },
+        {
+          "name": "type",
+          "fileCount": 5,
+          "joints": [
+            {
+              "name": "object",
+              "entityCount": 3,
+              "fileCount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "animation",
       "fileCount": 229,
       "components": {
@@ -277,6 +392,89 @@
       ]
     },
     {
+      "name": "brand-management",
+      "fileCount": 94,
+      "components": {
+        "atoms": 0,
+        "molecules": 0,
+        "organisms": 9,
+        "templates": 0,
+        "pages": 0
+      },
+      "clusters": [
+        {
+          "name": "component",
+          "fileCount": 29,
+          "joints": [
+            {
+              "name": "organism",
+              "entityCount": 9,
+              "fileCount": 28
+            }
+          ]
+        },
+        {
+          "name": "const",
+          "fileCount": 23,
+          "joints": [
+            {
+              "name": "array",
+              "entityCount": 9,
+              "fileCount": 10
+            },
+            {
+              "name": "record",
+              "entityCount": 11,
+              "fileCount": 12
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "fileCount": 27,
+          "joints": [
+            {
+              "name": "json",
+              "entityCount": 9,
+              "fileCount": 9
+            },
+            {
+              "name": "md",
+              "entityCount": 18,
+              "fileCount": 18
+            }
+          ]
+        },
+        {
+          "name": "interface",
+          "fileCount": 11,
+          "joints": [
+            {
+              "name": "recipe",
+              "entityCount": 9,
+              "fileCount": 10
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "fileCount": 3,
+          "joints": [
+            {
+              "name": "render",
+              "entityCount": 2,
+              "fileCount": 2
+            },
+            {
+              "name": "unit",
+              "entityCount": 1,
+              "fileCount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "button",
       "fileCount": 112,
       "components": {
@@ -485,7 +683,7 @@
     },
     {
       "name": "canvas",
-      "fileCount": 133,
+      "fileCount": 134,
       "components": {
         "atoms": 0,
         "molecules": 5,
@@ -523,7 +721,7 @@
         },
         {
           "name": "const",
-          "fileCount": 31,
+          "fileCount": 32,
           "joints": [
             {
               "name": "array",
@@ -532,8 +730,13 @@
             },
             {
               "name": "map",
-              "entityCount": 4,
-              "fileCount": 5
+              "entityCount": 5,
+              "fileCount": 6
+            },
+            {
+              "name": "preset",
+              "entityCount": 1,
+              "fileCount": 2
             },
             {
               "name": "record",
@@ -542,8 +745,8 @@
             },
             {
               "name": "value",
-              "entityCount": 2,
-              "fileCount": 3
+              "entityCount": 0,
+              "fileCount": 1
             }
           ]
         },
@@ -740,7 +943,7 @@
     },
     {
       "name": "chemistry",
-      "fileCount": 88,
+      "fileCount": 99,
       "components": {
         "atoms": 4,
         "molecules": 5,
@@ -772,7 +975,7 @@
         },
         {
           "name": "const",
-          "fileCount": 17,
+          "fileCount": 18,
           "joints": [
             {
               "name": "array",
@@ -781,8 +984,24 @@
             },
             {
               "name": "record",
-              "entityCount": 13,
-              "fileCount": 14
+              "entityCount": 14,
+              "fileCount": 15
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "fileCount": 9,
+          "joints": [
+            {
+              "name": "json",
+              "entityCount": 3,
+              "fileCount": 3
+            },
+            {
+              "name": "md",
+              "entityCount": 6,
+              "fileCount": 6
             }
           ]
         },
@@ -799,10 +1018,15 @@
         },
         {
           "name": "test",
-          "fileCount": 1,
+          "fileCount": 2,
           "joints": [
             {
               "name": "render",
+              "entityCount": 1,
+              "fileCount": 1
+            },
+            {
+              "name": "unit",
               "entityCount": 1,
               "fileCount": 1
             }
@@ -946,6 +1170,100 @@
       ]
     },
     {
+      "name": "content-management",
+      "fileCount": 115,
+      "components": {
+        "atoms": 0,
+        "molecules": 0,
+        "organisms": 11,
+        "templates": 0,
+        "pages": 0
+      },
+      "clusters": [
+        {
+          "name": "component",
+          "fileCount": 35,
+          "joints": [
+            {
+              "name": "organism",
+              "entityCount": 11,
+              "fileCount": 34
+            }
+          ]
+        },
+        {
+          "name": "const",
+          "fileCount": 25,
+          "joints": [
+            {
+              "name": "array",
+              "entityCount": 9,
+              "fileCount": 10
+            },
+            {
+              "name": "record",
+              "entityCount": 13,
+              "fileCount": 14
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "fileCount": 33,
+          "joints": [
+            {
+              "name": "json",
+              "entityCount": 11,
+              "fileCount": 11
+            },
+            {
+              "name": "md",
+              "entityCount": 22,
+              "fileCount": 22
+            }
+          ]
+        },
+        {
+          "name": "interface",
+          "fileCount": 13,
+          "joints": [
+            {
+              "name": "recipe",
+              "entityCount": 11,
+              "fileCount": 12
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "fileCount": 3,
+          "joints": [
+            {
+              "name": "render",
+              "entityCount": 2,
+              "fileCount": 2
+            },
+            {
+              "name": "unit",
+              "entityCount": 1,
+              "fileCount": 1
+            }
+          ]
+        },
+        {
+          "name": "type",
+          "fileCount": 5,
+          "joints": [
+            {
+              "name": "object",
+              "entityCount": 3,
+              "fileCount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "control",
       "fileCount": 159,
       "components": {
@@ -1043,6 +1361,89 @@
               "name": "struct",
               "entityCount": 2,
               "fileCount": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "copywriting",
+      "fileCount": 137,
+      "components": {
+        "atoms": 0,
+        "molecules": 0,
+        "organisms": 13,
+        "templates": 0,
+        "pages": 0
+      },
+      "clusters": [
+        {
+          "name": "component",
+          "fileCount": 41,
+          "joints": [
+            {
+              "name": "organism",
+              "entityCount": 13,
+              "fileCount": 40
+            }
+          ]
+        },
+        {
+          "name": "const",
+          "fileCount": 38,
+          "joints": [
+            {
+              "name": "array",
+              "entityCount": 13,
+              "fileCount": 14
+            },
+            {
+              "name": "record",
+              "entityCount": 22,
+              "fileCount": 23
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "fileCount": 39,
+          "joints": [
+            {
+              "name": "json",
+              "entityCount": 13,
+              "fileCount": 13
+            },
+            {
+              "name": "md",
+              "entityCount": 26,
+              "fileCount": 26
+            }
+          ]
+        },
+        {
+          "name": "interface",
+          "fileCount": 15,
+          "joints": [
+            {
+              "name": "recipe",
+              "entityCount": 13,
+              "fileCount": 14
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "fileCount": 3,
+          "joints": [
+            {
+              "name": "render",
+              "entityCount": 2,
+              "fileCount": 2
+            },
+            {
+              "name": "unit",
+              "entityCount": 1,
+              "fileCount": 1
             }
           ]
         }
@@ -1366,18 +1767,18 @@
     },
     {
       "name": "domain",
-      "fileCount": 455,
+      "fileCount": 452,
       "components": {
         "atoms": 3,
         "molecules": 34,
         "organisms": 13,
         "templates": 0,
-        "pages": 5
+        "pages": 4
       },
       "clusters": [
         {
           "name": "component",
-          "fileCount": 220,
+          "fileCount": 217,
           "joints": [
             {
               "name": "atom",
@@ -1396,8 +1797,8 @@
             },
             {
               "name": "page",
-              "entityCount": 5,
-              "fileCount": 19
+              "entityCount": 4,
+              "fileCount": 16
             }
           ]
         },
@@ -1407,8 +1808,8 @@
           "joints": [
             {
               "name": "array",
-              "entityCount": 5,
-              "fileCount": 6
+              "entityCount": 6,
+              "fileCount": 7
             },
             {
               "name": "map",
@@ -1422,8 +1823,8 @@
             },
             {
               "name": "preset",
-              "entityCount": 1,
-              "fileCount": 2
+              "entityCount": 2,
+              "fileCount": 3
             },
             {
               "name": "record",
@@ -1432,19 +1833,19 @@
             },
             {
               "name": "value",
-              "entityCount": 3,
-              "fileCount": 4
+              "entityCount": 1,
+              "fileCount": 2
             }
           ]
         },
         {
           "name": "data",
-          "fileCount": 38,
+          "fileCount": 39,
           "joints": [
             {
               "name": "icon",
               "entityCount": 1,
-              "fileCount": 37
+              "fileCount": 38
             },
             {
               "name": "md",
@@ -1506,7 +1907,7 @@
         },
         {
           "name": "interface",
-          "fileCount": 61,
+          "fileCount": 60,
           "joints": [
             {
               "name": "contract",
@@ -1515,8 +1916,8 @@
             },
             {
               "name": "recipe",
-              "entityCount": 55,
-              "fileCount": 56
+              "entityCount": 54,
+              "fileCount": 55
             },
             {
               "name": "slot",
@@ -1554,6 +1955,89 @@
               "name": "object",
               "entityCount": 43,
               "fileCount": 44
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "education",
+      "fileCount": 64,
+      "components": {
+        "atoms": 0,
+        "molecules": 0,
+        "organisms": 6,
+        "templates": 0,
+        "pages": 0
+      },
+      "clusters": [
+        {
+          "name": "component",
+          "fileCount": 20,
+          "joints": [
+            {
+              "name": "organism",
+              "entityCount": 6,
+              "fileCount": 19
+            }
+          ]
+        },
+        {
+          "name": "const",
+          "fileCount": 15,
+          "joints": [
+            {
+              "name": "array",
+              "entityCount": 5,
+              "fileCount": 6
+            },
+            {
+              "name": "record",
+              "entityCount": 7,
+              "fileCount": 8
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "fileCount": 18,
+          "joints": [
+            {
+              "name": "json",
+              "entityCount": 6,
+              "fileCount": 6
+            },
+            {
+              "name": "md",
+              "entityCount": 12,
+              "fileCount": 12
+            }
+          ]
+        },
+        {
+          "name": "interface",
+          "fileCount": 8,
+          "joints": [
+            {
+              "name": "recipe",
+              "entityCount": 6,
+              "fileCount": 7
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "fileCount": 2,
+          "joints": [
+            {
+              "name": "render",
+              "entityCount": 1,
+              "fileCount": 1
+            },
+            {
+              "name": "unit",
+              "entityCount": 1,
+              "fileCount": 1
             }
           ]
         }
@@ -1967,7 +2451,7 @@
     },
     {
       "name": "graph",
-      "fileCount": 158,
+      "fileCount": 159,
       "components": {
         "atoms": 5,
         "molecules": 7,
@@ -2010,12 +2494,17 @@
         },
         {
           "name": "const",
-          "fileCount": 19,
+          "fileCount": 20,
           "joints": [
             {
               "name": "array",
               "entityCount": 5,
               "fileCount": 6
+            },
+            {
+              "name": "preset",
+              "entityCount": 1,
+              "fileCount": 2
             },
             {
               "name": "record",
@@ -2024,8 +2513,8 @@
             },
             {
               "name": "value",
-              "entityCount": 2,
-              "fileCount": 3
+              "entityCount": 1,
+              "fileCount": 2
             }
           ]
         },
@@ -2929,11 +3418,11 @@
     },
     {
       "name": "marketing",
-      "fileCount": 182,
+      "fileCount": 283,
       "components": {
         "atoms": 2,
         "molecules": 4,
-        "organisms": 17,
+        "organisms": 18,
         "templates": 0,
         "pages": 0
       },
@@ -2951,7 +3440,7 @@
         },
         {
           "name": "component",
-          "fileCount": 86,
+          "fileCount": 90,
           "joints": [
             {
               "name": "atom",
@@ -2965,19 +3454,24 @@
             },
             {
               "name": "organism",
-              "entityCount": 17,
-              "fileCount": 56
+              "entityCount": 18,
+              "fileCount": 60
             }
           ]
         },
         {
           "name": "const",
-          "fileCount": 39,
+          "fileCount": 47,
           "joints": [
             {
               "name": "array",
-              "entityCount": 15,
-              "fileCount": 16
+              "entityCount": 19,
+              "fileCount": 20
+            },
+            {
+              "name": "map",
+              "entityCount": 1,
+              "fileCount": 2
             },
             {
               "name": "object",
@@ -2986,27 +3480,58 @@
             },
             {
               "name": "record",
-              "entityCount": 19,
-              "fileCount": 20
+              "entityCount": 21,
+              "fileCount": 22
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "fileCount": 51,
+          "joints": [
+            {
+              "name": "json",
+              "entityCount": 17,
+              "fileCount": 17
+            },
+            {
+              "name": "md",
+              "entityCount": 34,
+              "fileCount": 34
             }
           ]
         },
         {
           "name": "function",
-          "fileCount": 10,
+          "fileCount": 27,
           "joints": [
             {
-              "name": "create",
-              "entityCount": 4,
-              "fileCount": 5
-            },
-            {
-              "name": "merge",
+              "name": "async",
               "entityCount": 1,
               "fileCount": 2
             },
             {
+              "name": "check",
+              "entityCount": 1,
+              "fileCount": 2
+            },
+            {
+              "name": "create",
+              "entityCount": 12,
+              "fileCount": 13
+            },
+            {
+              "name": "merge",
+              "entityCount": 2,
+              "fileCount": 3
+            },
+            {
               "name": "resolve",
+              "entityCount": 3,
+              "fileCount": 4
+            },
+            {
+              "name": "transform",
               "entityCount": 1,
               "fileCount": 2
             }
@@ -3014,47 +3539,57 @@
         },
         {
           "name": "interface",
-          "fileCount": 33,
+          "fileCount": 37,
           "joints": [
             {
               "name": "recipe",
-              "entityCount": 23,
-              "fileCount": 24
+              "entityCount": 24,
+              "fileCount": 25
             },
             {
               "name": "slot",
-              "entityCount": 7,
-              "fileCount": 8
+              "entityCount": 10,
+              "fileCount": 11
             }
           ]
         },
         {
           "name": "test",
-          "fileCount": 3,
+          "fileCount": 7,
           "joints": [
             {
               "name": "render",
-              "entityCount": 2,
-              "fileCount": 2
+              "entityCount": 3,
+              "fileCount": 3
             },
             {
               "name": "unit",
-              "entityCount": 1,
-              "fileCount": 1
+              "entityCount": 4,
+              "fileCount": 4
             }
           ]
         },
         {
           "name": "type",
-          "fileCount": 7,
+          "fileCount": 20,
           "joints": [
             {
+              "name": "alias",
+              "entityCount": 4,
+              "fileCount": 5
+            },
+            {
               "name": "object",
-              "entityCount": 3,
-              "fileCount": 4
+              "entityCount": 9,
+              "fileCount": 10
             },
             {
               "name": "record",
+              "entityCount": 1,
+              "fileCount": 2
+            },
+            {
+              "name": "struct",
               "entityCount": 1,
               "fileCount": 2
             }
@@ -3180,6 +3715,105 @@
             {
               "name": "struct",
               "entityCount": 1,
+              "fileCount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "media-planning",
+      "fileCount": 107,
+      "components": {
+        "atoms": 0,
+        "molecules": 0,
+        "organisms": 10,
+        "templates": 0,
+        "pages": 0
+      },
+      "clusters": [
+        {
+          "name": "component",
+          "fileCount": 32,
+          "joints": [
+            {
+              "name": "organism",
+              "entityCount": 10,
+              "fileCount": 31
+            }
+          ]
+        },
+        {
+          "name": "const",
+          "fileCount": 23,
+          "joints": [
+            {
+              "name": "array",
+              "entityCount": 3,
+              "fileCount": 4
+            },
+            {
+              "name": "preset",
+              "entityCount": 4,
+              "fileCount": 5
+            },
+            {
+              "name": "record",
+              "entityCount": 12,
+              "fileCount": 13
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "fileCount": 30,
+          "joints": [
+            {
+              "name": "json",
+              "entityCount": 10,
+              "fileCount": 10
+            },
+            {
+              "name": "md",
+              "entityCount": 20,
+              "fileCount": 20
+            }
+          ]
+        },
+        {
+          "name": "function",
+          "fileCount": 6,
+          "joints": [
+            {
+              "name": "count",
+              "entityCount": 4,
+              "fileCount": 5
+            }
+          ]
+        },
+        {
+          "name": "interface",
+          "fileCount": 12,
+          "joints": [
+            {
+              "name": "recipe",
+              "entityCount": 10,
+              "fileCount": 11
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "fileCount": 3,
+          "joints": [
+            {
+              "name": "render",
+              "entityCount": 1,
+              "fileCount": 1
+            },
+            {
+              "name": "unit",
+              "entityCount": 2,
               "fileCount": 2
             }
           ]
@@ -3613,6 +4247,105 @@
       ]
     },
     {
+      "name": "sales-funnels",
+      "fileCount": 93,
+      "components": {
+        "atoms": 0,
+        "molecules": 0,
+        "organisms": 9,
+        "templates": 0,
+        "pages": 0
+      },
+      "clusters": [
+        {
+          "name": "component",
+          "fileCount": 29,
+          "joints": [
+            {
+              "name": "organism",
+              "entityCount": 9,
+              "fileCount": 28
+            }
+          ]
+        },
+        {
+          "name": "const",
+          "fileCount": 19,
+          "joints": [
+            {
+              "name": "array",
+              "entityCount": 4,
+              "fileCount": 5
+            },
+            {
+              "name": "preset",
+              "entityCount": 1,
+              "fileCount": 2
+            },
+            {
+              "name": "record",
+              "entityCount": 10,
+              "fileCount": 11
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "fileCount": 27,
+          "joints": [
+            {
+              "name": "json",
+              "entityCount": 9,
+              "fileCount": 9
+            },
+            {
+              "name": "md",
+              "entityCount": 18,
+              "fileCount": 18
+            }
+          ]
+        },
+        {
+          "name": "function",
+          "fileCount": 3,
+          "joints": [
+            {
+              "name": "count",
+              "entityCount": 1,
+              "fileCount": 2
+            }
+          ]
+        },
+        {
+          "name": "interface",
+          "fileCount": 11,
+          "joints": [
+            {
+              "name": "recipe",
+              "entityCount": 9,
+              "fileCount": 10
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "fileCount": 3,
+          "joints": [
+            {
+              "name": "render",
+              "entityCount": 1,
+              "fileCount": 1
+            },
+            {
+              "name": "unit",
+              "entityCount": 2,
+              "fileCount": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "search",
       "fileCount": 74,
       "components": {
@@ -3728,6 +4461,89 @@
       ]
     },
     {
+      "name": "semiotics",
+      "fileCount": 29,
+      "components": {
+        "atoms": 0,
+        "molecules": 0,
+        "organisms": 2,
+        "templates": 0,
+        "pages": 0
+      },
+      "clusters": [
+        {
+          "name": "component",
+          "fileCount": 8,
+          "joints": [
+            {
+              "name": "organism",
+              "entityCount": 2,
+              "fileCount": 7
+            }
+          ]
+        },
+        {
+          "name": "const",
+          "fileCount": 8,
+          "joints": [
+            {
+              "name": "array",
+              "entityCount": 2,
+              "fileCount": 3
+            },
+            {
+              "name": "record",
+              "entityCount": 3,
+              "fileCount": 4
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "fileCount": 6,
+          "joints": [
+            {
+              "name": "json",
+              "entityCount": 2,
+              "fileCount": 2
+            },
+            {
+              "name": "md",
+              "entityCount": 4,
+              "fileCount": 4
+            }
+          ]
+        },
+        {
+          "name": "interface",
+          "fileCount": 4,
+          "joints": [
+            {
+              "name": "recipe",
+              "entityCount": 2,
+              "fileCount": 3
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "fileCount": 2,
+          "joints": [
+            {
+              "name": "render",
+              "entityCount": 1,
+              "fileCount": 1
+            },
+            {
+              "name": "unit",
+              "entityCount": 1,
+              "fileCount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "server",
       "fileCount": 32,
       "components": {
@@ -3790,8 +4606,91 @@
       ]
     },
     {
+      "name": "storytelling",
+      "fileCount": 37,
+      "components": {
+        "atoms": 0,
+        "molecules": 0,
+        "organisms": 3,
+        "templates": 0,
+        "pages": 0
+      },
+      "clusters": [
+        {
+          "name": "component",
+          "fileCount": 11,
+          "joints": [
+            {
+              "name": "organism",
+              "entityCount": 3,
+              "fileCount": 10
+            }
+          ]
+        },
+        {
+          "name": "const",
+          "fileCount": 9,
+          "joints": [
+            {
+              "name": "array",
+              "entityCount": 2,
+              "fileCount": 3
+            },
+            {
+              "name": "record",
+              "entityCount": 4,
+              "fileCount": 5
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "fileCount": 9,
+          "joints": [
+            {
+              "name": "json",
+              "entityCount": 3,
+              "fileCount": 3
+            },
+            {
+              "name": "md",
+              "entityCount": 6,
+              "fileCount": 6
+            }
+          ]
+        },
+        {
+          "name": "interface",
+          "fileCount": 5,
+          "joints": [
+            {
+              "name": "recipe",
+              "entityCount": 3,
+              "fileCount": 4
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "fileCount": 2,
+          "joints": [
+            {
+              "name": "render",
+              "entityCount": 1,
+              "fileCount": 1
+            },
+            {
+              "name": "unit",
+              "entityCount": 1,
+              "fileCount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "svg",
-      "fileCount": 984,
+      "fileCount": 996,
       "components": {
         "atoms": 11,
         "molecules": 2,
@@ -3834,7 +4733,7 @@
         },
         {
           "name": "data",
-          "fileCount": 875,
+          "fileCount": 887,
           "joints": [
             {
               "name": "flag",
@@ -3843,8 +4742,8 @@
             },
             {
               "name": "icon",
-              "entityCount": 865,
-              "fileCount": 865
+              "entityCount": 877,
+              "fileCount": 877
             }
           ]
         },
@@ -4521,6 +5420,89 @@
       ]
     },
     {
+      "name": "ux",
+      "fileCount": 29,
+      "components": {
+        "atoms": 0,
+        "molecules": 0,
+        "organisms": 2,
+        "templates": 0,
+        "pages": 0
+      },
+      "clusters": [
+        {
+          "name": "component",
+          "fileCount": 8,
+          "joints": [
+            {
+              "name": "organism",
+              "entityCount": 2,
+              "fileCount": 7
+            }
+          ]
+        },
+        {
+          "name": "const",
+          "fileCount": 8,
+          "joints": [
+            {
+              "name": "array",
+              "entityCount": 2,
+              "fileCount": 3
+            },
+            {
+              "name": "record",
+              "entityCount": 3,
+              "fileCount": 4
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "fileCount": 6,
+          "joints": [
+            {
+              "name": "json",
+              "entityCount": 2,
+              "fileCount": 2
+            },
+            {
+              "name": "md",
+              "entityCount": 4,
+              "fileCount": 4
+            }
+          ]
+        },
+        {
+          "name": "interface",
+          "fileCount": 4,
+          "joints": [
+            {
+              "name": "recipe",
+              "entityCount": 2,
+              "fileCount": 3
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "fileCount": 2,
+          "joints": [
+            {
+              "name": "render",
+              "entityCount": 1,
+              "fileCount": 1
+            },
+            {
+              "name": "unit",
+              "entityCount": 1,
+              "fileCount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "video",
       "fileCount": 22,
       "components": {
@@ -4583,6 +5565,105 @@
               "name": "render",
               "entityCount": 1,
               "fileCount": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "visual-design",
+      "fileCount": 53,
+      "components": {
+        "atoms": 0,
+        "molecules": 0,
+        "organisms": 4,
+        "templates": 0,
+        "pages": 0
+      },
+      "clusters": [
+        {
+          "name": "component",
+          "fileCount": 14,
+          "joints": [
+            {
+              "name": "organism",
+              "entityCount": 4,
+              "fileCount": 13
+            }
+          ]
+        },
+        {
+          "name": "const",
+          "fileCount": 13,
+          "joints": [
+            {
+              "name": "array",
+              "entityCount": 2,
+              "fileCount": 3
+            },
+            {
+              "name": "preset",
+              "entityCount": 2,
+              "fileCount": 3
+            },
+            {
+              "name": "record",
+              "entityCount": 5,
+              "fileCount": 6
+            }
+          ]
+        },
+        {
+          "name": "data",
+          "fileCount": 12,
+          "joints": [
+            {
+              "name": "json",
+              "entityCount": 4,
+              "fileCount": 4
+            },
+            {
+              "name": "md",
+              "entityCount": 8,
+              "fileCount": 8
+            }
+          ]
+        },
+        {
+          "name": "function",
+          "fileCount": 4,
+          "joints": [
+            {
+              "name": "count",
+              "entityCount": 2,
+              "fileCount": 3
+            }
+          ]
+        },
+        {
+          "name": "interface",
+          "fileCount": 6,
+          "joints": [
+            {
+              "name": "recipe",
+              "entityCount": 4,
+              "fileCount": 5
+            }
+          ]
+        },
+        {
+          "name": "test",
+          "fileCount": 3,
+          "joints": [
+            {
+              "name": "render",
+              "entityCount": 1,
+              "fileCount": 1
+            },
+            {
+              "name": "unit",
+              "entityCount": 2,
+              "fileCount": 2
             }
           ]
         }
@@ -4803,12 +5884,12 @@
     }
   ],
   "totals": {
-    "domains": 41,
-    "files": 6682,
+    "domains": 52,
+    "files": 7631,
     "atoms": 301,
     "molecules": 213,
-    "organisms": 197,
+    "organisms": 272,
     "templates": 8,
-    "pages": 15
+    "pages": 14
   }
 }

@@ -1,2 +1,2 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
-export { default as DomainPlayground } from './index.svelte';
+export { default as StylistPlayground } from './index.svelte';

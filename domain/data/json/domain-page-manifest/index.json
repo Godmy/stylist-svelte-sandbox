@@ -1,5 +1,88 @@
 {
   "tree": {
+    "analytics": {
+      "component": {
+        "organism": {
+          "aarrr-metrics": "DEFINED_STORY_COMPONENT",
+          "ab-test-plan": "DEFINED_STORY_COMPONENT",
+          "metric-calculator": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "north-star-metric": "DEFINED_STORY_COMPONENT",
+          "unit-economics": "DEFINED_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "aarrr-metrics-zone": "INDEXED_CONST",
+          "north-star-metric-zone": "INDEXED_CONST"
+        },
+        "preset": {
+          "ab-test-plan-metric": "INDEXED_CONST",
+          "unit-economics-metric": "INDEXED_CONST"
+        },
+        "record": {
+          "aarrr-metrics-message": "INDEXED_CONST",
+          "ab-test-plan-message": "INDEXED_CONST",
+          "analytics-content": "INDEXED_CONST",
+          "metric-calculator-message": "INDEXED_CONST",
+          "north-star-metric-message": "INDEXED_CONST",
+          "unit-economics-message": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "aarrr-metrics-content": "INDEX_JSON",
+          "ab-test-plan-content": "INDEX_JSON",
+          "north-star-metric-content": "INDEX_JSON",
+          "unit-economics-content": "INDEX_JSON"
+        },
+        "md": {
+          "aarrr-metrics-content-en": "DATA_MARKDOWN",
+          "aarrr-metrics-content-ru": "DATA_MARKDOWN",
+          "ab-test-plan-content-en": "DATA_MARKDOWN",
+          "ab-test-plan-content-ru": "DATA_MARKDOWN",
+          "north-star-metric-content-en": "DATA_MARKDOWN",
+          "north-star-metric-content-ru": "DATA_MARKDOWN",
+          "unit-economics-content-en": "DATA_MARKDOWN",
+          "unit-economics-content-ru": "DATA_MARKDOWN"
+        }
+      },
+      "function": {
+        "count": {
+          "ab-test-plan": "INDEXED_FUNCTION",
+          "unit-economics": "INDEXED_FUNCTION"
+        },
+        "create": {
+          "metric-fields": "INDEXED_FUNCTION",
+          "metric-results": "INDEXED_FUNCTION"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "aarrr-metrics": "INDEXED_INTERFACE",
+          "ab-test-plan": "INDEXED_INTERFACE",
+          "metric-calculator": "INDEXED_INTERFACE",
+          "north-star-metric": "INDEXED_INTERFACE",
+          "unit-economics": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "metric-calculator": "FUNCTION_TEST",
+          "story": "FUNCTION_TEST"
+        },
+        "unit": {
+          "analytics-content": "FUNCTION_TEST",
+          "metric": "FUNCTION_TEST"
+        }
+      },
+      "type": {
+        "object": {
+          "metric-field": "INDEXED_TYPE",
+          "metric-preset": "INDEXED_TYPE",
+          "metric-result": "INDEXED_TYPE"
+        }
+      }
+    },
     "animation": {
       "class": {
         "manager": {
@@ -225,6 +308,102 @@
       "type": {
         "alias": {
           "transcriber-status": "INDEXED_TYPE"
+        }
+      }
+    },
+    "brand-management": {
+      "component": {
+        "organism": {
+          "brand-archetypes": "DEFINED_STORY_COMPONENT",
+          "brand-platform": "DEFINED_STORY_COMPONENT",
+          "brand-wheel": "DEFINED_STORY_COMPONENT",
+          "brandbook": "DEFINED_STORY_COMPONENT",
+          "gad-4d-branding": "DEFINED_STORY_COMPONENT",
+          "gad-brand-code": "DEFINED_STORY_COMPONENT",
+          "kapferer-identity-prism": "DEFINED_STORY_COMPONENT",
+          "keller-brand-pyramid": "DEFINED_STORY_COMPONENT",
+          "tone-of-voice": "DEFINED_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "brand-archetypes-zone": "INDEXED_CONST",
+          "brand-platform-zone": "INDEXED_CONST",
+          "brand-wheel-zone": "INDEXED_CONST",
+          "brandbook-zone": "INDEXED_CONST",
+          "gad-4d-branding-zone": "INDEXED_CONST",
+          "gad-brand-code-zone": "INDEXED_CONST",
+          "kapferer-identity-prism-zone": "INDEXED_CONST",
+          "keller-brand-pyramid-zone": "INDEXED_CONST",
+          "tone-of-voice-zone": "INDEXED_CONST"
+        },
+        "record": {
+          "brand-archetypes-message": "INDEXED_CONST",
+          "brand-management-content": "INDEXED_CONST",
+          "brand-platform-message": "INDEXED_CONST",
+          "brand-platform-rule": "INDEXED_CONST",
+          "brand-wheel-message": "INDEXED_CONST",
+          "brandbook-message": "INDEXED_CONST",
+          "gad-4d-branding-message": "INDEXED_CONST",
+          "gad-brand-code-message": "INDEXED_CONST",
+          "kapferer-identity-prism-message": "INDEXED_CONST",
+          "keller-brand-pyramid-message": "INDEXED_CONST",
+          "tone-of-voice-message": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "brand-archetypes-content": "INDEX_JSON",
+          "brand-platform-content": "INDEX_JSON",
+          "brand-wheel-content": "INDEX_JSON",
+          "brandbook-content": "INDEX_JSON",
+          "gad-4d-branding-content": "INDEX_JSON",
+          "gad-brand-code-content": "INDEX_JSON",
+          "kapferer-identity-prism-content": "INDEX_JSON",
+          "keller-brand-pyramid-content": "INDEX_JSON",
+          "tone-of-voice-content": "INDEX_JSON"
+        },
+        "md": {
+          "brand-archetypes-content-en": "DATA_MARKDOWN",
+          "brand-archetypes-content-ru": "DATA_MARKDOWN",
+          "brand-platform-content-en": "DATA_MARKDOWN",
+          "brand-platform-content-ru": "DATA_MARKDOWN",
+          "brand-wheel-content-en": "DATA_MARKDOWN",
+          "brand-wheel-content-ru": "DATA_MARKDOWN",
+          "brandbook-content-en": "DATA_MARKDOWN",
+          "brandbook-content-ru": "DATA_MARKDOWN",
+          "gad-4d-branding-content-en": "DATA_MARKDOWN",
+          "gad-4d-branding-content-ru": "DATA_MARKDOWN",
+          "gad-brand-code-content-en": "DATA_MARKDOWN",
+          "gad-brand-code-content-ru": "DATA_MARKDOWN",
+          "kapferer-identity-prism-content-en": "DATA_MARKDOWN",
+          "kapferer-identity-prism-content-ru": "DATA_MARKDOWN",
+          "keller-brand-pyramid-content-en": "DATA_MARKDOWN",
+          "keller-brand-pyramid-content-ru": "DATA_MARKDOWN",
+          "tone-of-voice-content-en": "DATA_MARKDOWN",
+          "tone-of-voice-content-ru": "DATA_MARKDOWN"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "brand-archetypes": "INDEXED_INTERFACE",
+          "brand-platform": "INDEXED_INTERFACE",
+          "brand-wheel": "INDEXED_INTERFACE",
+          "brandbook": "INDEXED_INTERFACE",
+          "gad-4d-branding": "INDEXED_INTERFACE",
+          "gad-brand-code": "INDEXED_INTERFACE",
+          "kapferer-identity-prism": "INDEXED_INTERFACE",
+          "keller-brand-pyramid": "INDEXED_INTERFACE",
+          "tone-of-voice": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "brand-framework": "FUNCTION_TEST",
+          "story": "FUNCTION_TEST"
+        },
+        "unit": {
+          "brand-management-content": "FUNCTION_TEST"
         }
       }
     },
@@ -457,7 +636,11 @@
           "canvas-action-icons": "INDEXED_CONST",
           "canvas-board-glyph": "INDEXED_CONST",
           "canvas-font-family": "INDEXED_CONST",
-          "canvas-zoom-limits": "INDEXED_CONST"
+          "canvas-zoom-limits": "INDEXED_CONST",
+          "foundation-depth-range": "INDEXED_CONST"
+        },
+        "preset": {
+          "default-foundation-camera": "INDEXED_CONST"
         },
         "record": {
           "canvas-tool-definitions": "INDEXED_CONST",
@@ -472,10 +655,6 @@
           "semantic-zoom-shape": "INDEXED_CONST",
           "semantic-zoom-size": "INDEXED_CONST",
           "shared-canvas-message": "INDEXED_CONST"
-        },
-        "value": {
-          "default-foundation-camera": "INDEXED_CONST",
-          "foundation-depth-range": "INDEXED_CONST"
         }
       },
       "function": {
@@ -748,6 +927,7 @@
         },
         "record": {
           "absorption-spectrum-band-message": "INDEXED_CONST",
+          "chemistry-content": "INDEXED_CONST",
           "element-absorption-spectral-lines": "INDEXED_CONST",
           "periodic-element-absorption-spectrum-message": "INDEXED_CONST",
           "periodic-element-category-accent": "INDEXED_CONST",
@@ -760,6 +940,21 @@
           "periodic-element-table-message": "INDEXED_CONST",
           "periodic-element-type-message": "INDEXED_CONST",
           "spectral-absorption-line-message": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "periodic-element-absorption-spectrum-content": "INDEX_JSON",
+          "periodic-element-detail-card-content": "INDEX_JSON",
+          "periodic-element-table-content": "INDEX_JSON"
+        },
+        "md": {
+          "periodic-element-absorption-spectrum-content-en": "DATA_MARKDOWN",
+          "periodic-element-absorption-spectrum-content-ru": "DATA_MARKDOWN",
+          "periodic-element-detail-card-content-en": "DATA_MARKDOWN",
+          "periodic-element-detail-card-content-ru": "DATA_MARKDOWN",
+          "periodic-element-table-content-en": "DATA_MARKDOWN",
+          "periodic-element-table-content-ru": "DATA_MARKDOWN"
         }
       },
       "interface": {
@@ -781,6 +976,9 @@
       "test": {
         "render": {
           "localization": "FUNCTION_TEST"
+        },
+        "unit": {
+          "chemistry-content": "FUNCTION_TEST"
         }
       },
       "type": {
@@ -851,6 +1049,121 @@
         },
         "struct": {
           "article-document": "INDEXED_TYPE"
+        }
+      }
+    },
+    "content-management": {
+      "component": {
+        "organism": {
+          "content-audit": "DEFINED_STORY_COMPONENT",
+          "content-calendar": "DEFINED_STORY_COMPONENT",
+          "content-matrix": "DEFINED_STORY_COMPONENT",
+          "content-model": "DEFINED_STORY_COMPONENT",
+          "content-plan": "DEFINED_STORY_COMPONENT",
+          "content-rubricator": "DEFINED_STORY_COMPONENT",
+          "content-strategy-quad": "DEFINED_STORY_COMPONENT",
+          "content-taxonomy": "DEFINED_STORY_COMPONENT",
+          "content-workflow": "DEFINED_STORY_COMPONENT",
+          "editorial-policy": "DEFINED_STORY_COMPONENT",
+          "hero-hub-help": "DEFINED_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "content-audit-zone": "INDEXED_CONST",
+          "content-matrix-zone": "INDEXED_CONST",
+          "content-model-field": "INDEXED_CONST",
+          "content-rubricator-field": "INDEXED_CONST",
+          "content-strategy-quad-zone": "INDEXED_CONST",
+          "content-taxonomy-field": "INDEXED_CONST",
+          "content-workflow-zone": "INDEXED_CONST",
+          "editorial-policy-zone": "INDEXED_CONST",
+          "hero-hub-help-zone": "INDEXED_CONST"
+        },
+        "record": {
+          "content-audit-message": "INDEXED_CONST",
+          "content-calendar-message": "INDEXED_CONST",
+          "content-management-content": "INDEXED_CONST",
+          "content-matrix-message": "INDEXED_CONST",
+          "content-model-message": "INDEXED_CONST",
+          "content-plan-message": "INDEXED_CONST",
+          "content-rubricator-message": "INDEXED_CONST",
+          "content-strategy-quad-message": "INDEXED_CONST",
+          "content-taxonomy-message": "INDEXED_CONST",
+          "content-workflow-message": "INDEXED_CONST",
+          "editorial-policy-message": "INDEXED_CONST",
+          "editorial-policy-rule": "INDEXED_CONST",
+          "hero-hub-help-message": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "content-audit-content": "INDEX_JSON",
+          "content-calendar-content": "INDEX_JSON",
+          "content-matrix-content": "INDEX_JSON",
+          "content-model-content": "INDEX_JSON",
+          "content-plan-content": "INDEX_JSON",
+          "content-rubricator-content": "INDEX_JSON",
+          "content-strategy-quad-content": "INDEX_JSON",
+          "content-taxonomy-content": "INDEX_JSON",
+          "content-workflow-content": "INDEX_JSON",
+          "editorial-policy-content": "INDEX_JSON",
+          "hero-hub-help-content": "INDEX_JSON"
+        },
+        "md": {
+          "content-audit-content-en": "DATA_MARKDOWN",
+          "content-audit-content-ru": "DATA_MARKDOWN",
+          "content-calendar-content-en": "DATA_MARKDOWN",
+          "content-calendar-content-ru": "DATA_MARKDOWN",
+          "content-matrix-content-en": "DATA_MARKDOWN",
+          "content-matrix-content-ru": "DATA_MARKDOWN",
+          "content-model-content-en": "DATA_MARKDOWN",
+          "content-model-content-ru": "DATA_MARKDOWN",
+          "content-plan-content-en": "DATA_MARKDOWN",
+          "content-plan-content-ru": "DATA_MARKDOWN",
+          "content-rubricator-content-en": "DATA_MARKDOWN",
+          "content-rubricator-content-ru": "DATA_MARKDOWN",
+          "content-strategy-quad-content-en": "DATA_MARKDOWN",
+          "content-strategy-quad-content-ru": "DATA_MARKDOWN",
+          "content-taxonomy-content-en": "DATA_MARKDOWN",
+          "content-taxonomy-content-ru": "DATA_MARKDOWN",
+          "content-workflow-content-en": "DATA_MARKDOWN",
+          "content-workflow-content-ru": "DATA_MARKDOWN",
+          "editorial-policy-content-en": "DATA_MARKDOWN",
+          "editorial-policy-content-ru": "DATA_MARKDOWN",
+          "hero-hub-help-content-en": "DATA_MARKDOWN",
+          "hero-hub-help-content-ru": "DATA_MARKDOWN"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "content-audit": "INDEXED_INTERFACE",
+          "content-calendar": "INDEXED_INTERFACE",
+          "content-matrix": "INDEXED_INTERFACE",
+          "content-model": "INDEXED_INTERFACE",
+          "content-plan": "INDEXED_INTERFACE",
+          "content-rubricator": "INDEXED_INTERFACE",
+          "content-strategy-quad": "INDEXED_INTERFACE",
+          "content-taxonomy": "INDEXED_INTERFACE",
+          "content-workflow": "INDEXED_INTERFACE",
+          "editorial-policy": "INDEXED_INTERFACE",
+          "hero-hub-help": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "content-framework": "FUNCTION_TEST",
+          "story": "FUNCTION_TEST"
+        },
+        "unit": {
+          "content-management-content": "FUNCTION_TEST"
+        }
+      },
+      "type": {
+        "object": {
+          "content-model-item": "INDEXED_TYPE",
+          "content-rubricator-item": "INDEXED_TYPE",
+          "content-taxonomy-item": "INDEXED_TYPE"
         }
       }
     },
@@ -959,6 +1272,137 @@
         "struct": {
           "zoom": "INDEX_BARREL",
           "zoom-step": "INDEXED_TYPE"
+        }
+      }
+    },
+    "copywriting": {
+      "component": {
+        "organism": {
+          "aida-formula": "DEFINED_STORY_COMPONENT",
+          "bab-formula": "DEFINED_STORY_COMPONENT",
+          "copywriting-brief": "DEFINED_STORY_COMPONENT",
+          "fab-formula": "DEFINED_STORY_COMPONENT",
+          "headline-4u": "DEFINED_STORY_COMPONENT",
+          "info-style-checker": "DEFINED_STORY_COMPONENT",
+          "lead-types": "DEFINED_STORY_COMPONENT",
+          "odc-formula": "DEFINED_STORY_COMPONENT",
+          "offer-builder": "DEFINED_STORY_COMPONENT",
+          "pas-formula": "DEFINED_STORY_COMPONENT",
+          "sales-page-structure": "DEFINED_STORY_COMPONENT",
+          "schwartz-awareness-levels": "DEFINED_STORY_COMPONENT",
+          "unique-selling-proposition": "DEFINED_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "aida-formula-zone": "INDEXED_CONST",
+          "bab-formula-zone": "INDEXED_CONST",
+          "copywriting-brief-zone": "INDEXED_CONST",
+          "fab-formula-zone": "INDEXED_CONST",
+          "headline-4u-zone": "INDEXED_CONST",
+          "info-style-checker-zone": "INDEXED_CONST",
+          "lead-types-zone": "INDEXED_CONST",
+          "odc-formula-zone": "INDEXED_CONST",
+          "offer-builder-zone": "INDEXED_CONST",
+          "pas-formula-zone": "INDEXED_CONST",
+          "sales-page-structure-zone": "INDEXED_CONST",
+          "schwartz-awareness-levels-zone": "INDEXED_CONST",
+          "unique-selling-proposition-zone": "INDEXED_CONST"
+        },
+        "record": {
+          "aida-formula-message": "INDEXED_CONST",
+          "aida-formula-rule": "INDEXED_CONST",
+          "bab-formula-message": "INDEXED_CONST",
+          "bab-formula-rule": "INDEXED_CONST",
+          "copywriting-brief-message": "INDEXED_CONST",
+          "copywriting-brief-rule": "INDEXED_CONST",
+          "copywriting-content": "INDEXED_CONST",
+          "fab-formula-message": "INDEXED_CONST",
+          "fab-formula-rule": "INDEXED_CONST",
+          "headline-4u-message": "INDEXED_CONST",
+          "info-style-checker-message": "INDEXED_CONST",
+          "info-style-checker-rule": "INDEXED_CONST",
+          "lead-types-message": "INDEXED_CONST",
+          "odc-formula-message": "INDEXED_CONST",
+          "odc-formula-rule": "INDEXED_CONST",
+          "offer-builder-message": "INDEXED_CONST",
+          "pas-formula-message": "INDEXED_CONST",
+          "pas-formula-rule": "INDEXED_CONST",
+          "sales-page-structure-message": "INDEXED_CONST",
+          "schwartz-awareness-levels-message": "INDEXED_CONST",
+          "unique-selling-proposition-message": "INDEXED_CONST",
+          "unique-selling-proposition-rule": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "aida-formula-content": "INDEX_JSON",
+          "bab-formula-content": "INDEX_JSON",
+          "copywriting-brief-content": "INDEX_JSON",
+          "fab-formula-content": "INDEX_JSON",
+          "headline-4u-content": "INDEX_JSON",
+          "info-style-checker-content": "INDEX_JSON",
+          "lead-types-content": "INDEX_JSON",
+          "odc-formula-content": "INDEX_JSON",
+          "offer-builder-content": "INDEX_JSON",
+          "pas-formula-content": "INDEX_JSON",
+          "sales-page-structure-content": "INDEX_JSON",
+          "schwartz-awareness-levels-content": "INDEX_JSON",
+          "unique-selling-proposition-content": "INDEX_JSON"
+        },
+        "md": {
+          "aida-formula-content-en": "DATA_MARKDOWN",
+          "aida-formula-content-ru": "DATA_MARKDOWN",
+          "bab-formula-content-en": "DATA_MARKDOWN",
+          "bab-formula-content-ru": "DATA_MARKDOWN",
+          "copywriting-brief-content-en": "DATA_MARKDOWN",
+          "copywriting-brief-content-ru": "DATA_MARKDOWN",
+          "fab-formula-content-en": "DATA_MARKDOWN",
+          "fab-formula-content-ru": "DATA_MARKDOWN",
+          "headline-4u-content-en": "DATA_MARKDOWN",
+          "headline-4u-content-ru": "DATA_MARKDOWN",
+          "info-style-checker-content-en": "DATA_MARKDOWN",
+          "info-style-checker-content-ru": "DATA_MARKDOWN",
+          "lead-types-content-en": "DATA_MARKDOWN",
+          "lead-types-content-ru": "DATA_MARKDOWN",
+          "odc-formula-content-en": "DATA_MARKDOWN",
+          "odc-formula-content-ru": "DATA_MARKDOWN",
+          "offer-builder-content-en": "DATA_MARKDOWN",
+          "offer-builder-content-ru": "DATA_MARKDOWN",
+          "pas-formula-content-en": "DATA_MARKDOWN",
+          "pas-formula-content-ru": "DATA_MARKDOWN",
+          "sales-page-structure-content-en": "DATA_MARKDOWN",
+          "sales-page-structure-content-ru": "DATA_MARKDOWN",
+          "schwartz-awareness-levels-content-en": "DATA_MARKDOWN",
+          "schwartz-awareness-levels-content-ru": "DATA_MARKDOWN",
+          "unique-selling-proposition-content-en": "DATA_MARKDOWN",
+          "unique-selling-proposition-content-ru": "DATA_MARKDOWN"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "aida-formula": "INDEXED_INTERFACE",
+          "bab-formula": "INDEXED_INTERFACE",
+          "copywriting-brief": "INDEXED_INTERFACE",
+          "fab-formula": "INDEXED_INTERFACE",
+          "headline-4u": "INDEXED_INTERFACE",
+          "info-style-checker": "INDEXED_INTERFACE",
+          "lead-types": "INDEXED_INTERFACE",
+          "odc-formula": "INDEXED_INTERFACE",
+          "offer-builder": "INDEXED_INTERFACE",
+          "pas-formula": "INDEXED_INTERFACE",
+          "sales-page-structure": "INDEXED_INTERFACE",
+          "schwartz-awareness-levels": "INDEXED_INTERFACE",
+          "unique-selling-proposition": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "info-style-checker": "FUNCTION_TEST",
+          "story": "FUNCTION_TEST"
+        },
+        "unit": {
+          "copywriting-content": "FUNCTION_TEST"
         }
       }
     },
@@ -1329,11 +1773,10 @@
           "story-runner": "DEFINED_REACTIVE_STORY_COMPONENT"
         },
         "page": {
-          "domain-how-it-works": "DEFINED_STORY_COMPONENT",
-          "domain-landing": "DEFINED_STORY_COMPONENT",
-          "domain-playground": "DEFINED_REACTIVE_STORY_COMPONENT",
-          "stylist-landing": "DEFINED_STORY_COMPONENT",
-          "stylist-preview": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT"
+          "stylist-components": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
+          "stylist-guide": "DEFINED_STORY_COMPONENT",
+          "stylist-library": "DEFINED_STORY_COMPONENT",
+          "stylist-playground": "DEFINED_REACTIVE_STORY_COMPONENT"
         }
       },
       "const": {
@@ -1341,6 +1784,7 @@
           "device-frame-viewport": "INDEXED_CONST",
           "domain-cluster": "INDEXED_CONST",
           "file": "INDEXED_CONST",
+          "joint-toolbar-items": "INDEXED_CONST",
           "stylist-preview-sort-by": "INDEXED_CONST",
           "stylist-preview-view-mode": "INDEXED_CONST"
         },
@@ -1354,16 +1798,15 @@
           "preview-controls": "INDEXED_CONST"
         },
         "preset": {
-          "file": "INDEXED_CONST"
+          "file": "INDEXED_CONST",
+          "stylist-graph-workspace-seed": "INDEXED_CONST"
         },
         "record": {
           "family-icon": "INDEXED_CONST",
           "stylist-preview-message": "INDEXED_CONST"
         },
         "value": {
-          "domain-regime": "INDEXED_CONST",
-          "joint-toolbar-items": "INDEXED_CONST",
-          "stylist-graph-workspace-seed": "INDEXED_CONST"
+          "domain-regime": "INDEXED_CONST"
         }
       },
       "data": {
@@ -1429,12 +1872,9 @@
           "domain-explorer": "INDEXED_INTERFACE",
           "domain-file-domain-grid": "INDEXED_INTERFACE",
           "domain-file-preview": "INDEXED_INTERFACE",
-          "domain-how-it-works": "INDEXED_INTERFACE",
-          "domain-landing": "INDEXED_INTERFACE",
           "domain-list": "INDEXED_INTERFACE",
           "domain-list-header": "INDEXED_INTERFACE",
           "domain-menu": "INDEXED_INTERFACE",
-          "domain-playground": "INDEXED_INTERFACE",
           "domain-search": "INDEXED_INTERFACE",
           "domain-settings": "INDEXED_INTERFACE",
           "domain-sidebar": "INDEXED_INTERFACE",
@@ -1466,10 +1906,12 @@
           "story-control": "INDEXED_INTERFACE",
           "story-controls": "INDEXED_INTERFACE",
           "story-runner": "INDEXED_INTERFACE",
+          "stylist-components": "INDEXED_INTERFACE",
+          "stylist-guide": "INDEXED_INTERFACE",
           "stylist-hero": "INDEXED_INTERFACE",
-          "stylist-landing": "INDEXED_INTERFACE",
+          "stylist-library": "INDEXED_INTERFACE",
           "stylist-mission": "INDEXED_INTERFACE",
-          "stylist-preview": "INDEXED_INTERFACE",
+          "stylist-playground": "INDEXED_INTERFACE",
           "taxonomy-breadcrumbs": "INDEXED_INTERFACE",
           "workspace-hints": "INDEXED_INTERFACE"
         },
@@ -1563,6 +2005,78 @@
           "samo-token-load": "INDEXED_TYPE",
           "stylist-preview-story": "INDEXED_TYPE",
           "tab-file": "INDEXED_TYPE"
+        }
+      }
+    },
+    "education": {
+      "component": {
+        "organism": {
+          "addie-model": "DEFINED_STORY_COMPONENT",
+          "bloom-taxonomy": "DEFINED_STORY_COMPONENT",
+          "competency-map": "DEFINED_STORY_COMPONENT",
+          "gagne-nine-events": "DEFINED_STORY_COMPONENT",
+          "kirkpatrick-model": "DEFINED_STORY_COMPONENT",
+          "sam-model": "DEFINED_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "addie-model-zone": "INDEXED_CONST",
+          "bloom-taxonomy-zone": "INDEXED_CONST",
+          "gagne-nine-events-zone": "INDEXED_CONST",
+          "kirkpatrick-model-zone": "INDEXED_CONST",
+          "sam-model-zone": "INDEXED_CONST"
+        },
+        "record": {
+          "addie-model-message": "INDEXED_CONST",
+          "bloom-taxonomy-message": "INDEXED_CONST",
+          "competency-map-message": "INDEXED_CONST",
+          "education-content": "INDEXED_CONST",
+          "gagne-nine-events-message": "INDEXED_CONST",
+          "kirkpatrick-model-message": "INDEXED_CONST",
+          "sam-model-message": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "addie-model-content": "INDEX_JSON",
+          "bloom-taxonomy-content": "INDEX_JSON",
+          "competency-map-content": "INDEX_JSON",
+          "gagne-nine-events-content": "INDEX_JSON",
+          "kirkpatrick-model-content": "INDEX_JSON",
+          "sam-model-content": "INDEX_JSON"
+        },
+        "md": {
+          "addie-model-content-en": "DATA_MARKDOWN",
+          "addie-model-content-ru": "DATA_MARKDOWN",
+          "bloom-taxonomy-content-en": "DATA_MARKDOWN",
+          "bloom-taxonomy-content-ru": "DATA_MARKDOWN",
+          "competency-map-content-en": "DATA_MARKDOWN",
+          "competency-map-content-ru": "DATA_MARKDOWN",
+          "gagne-nine-events-content-en": "DATA_MARKDOWN",
+          "gagne-nine-events-content-ru": "DATA_MARKDOWN",
+          "kirkpatrick-model-content-en": "DATA_MARKDOWN",
+          "kirkpatrick-model-content-ru": "DATA_MARKDOWN",
+          "sam-model-content-en": "DATA_MARKDOWN",
+          "sam-model-content-ru": "DATA_MARKDOWN"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "addie-model": "INDEXED_INTERFACE",
+          "bloom-taxonomy": "INDEXED_INTERFACE",
+          "competency-map": "INDEXED_INTERFACE",
+          "gagne-nine-events": "INDEXED_INTERFACE",
+          "kirkpatrick-model": "INDEXED_INTERFACE",
+          "sam-model": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "story": "FUNCTION_TEST"
+        },
+        "unit": {
+          "education-content": "FUNCTION_TEST"
         }
       }
     },
@@ -1941,6 +2455,9 @@
           "scene-camera-preset": "INDEXED_CONST",
           "zwicky-cluster-order": "INDEXED_CONST"
         },
+        "preset": {
+          "zwicky-layout-scale": "INDEXED_CONST"
+        },
         "record": {
           "graph-cluster-filter-message": "INDEXED_CONST",
           "graph-tooltip-message": "INDEXED_CONST",
@@ -1952,8 +2469,7 @@
           "zwicky-scene-message": "INDEXED_CONST"
         },
         "value": {
-          "instanced-max-count": "INDEXED_CONST",
-          "zwicky-layout-scale": "INDEXED_CONST"
+          "instanced-max-count": "INDEXED_CONST"
         }
       },
       "data": {
@@ -3053,6 +3569,7 @@
           "bcg-matrix": "DEFINED_STORY_COMPONENT",
           "business-model-canvas": "DEFINED_STORY_COMPONENT",
           "buyer-persona": "DEFINED_STORY_COMPONENT",
+          "framework-guide": "DEFINED_REACTIVE_STORY_COMPONENT",
           "jobs-to-be-done": "DEFINED_STORY_COMPONENT",
           "lean-canvas": "DEFINED_STORY_COMPONENT",
           "marketing-mix-4p": "DEFINED_STORY_COMPONENT",
@@ -3073,6 +3590,10 @@
           "bcg-zone": "INDEXED_CONST",
           "business-model-area": "INDEXED_CONST",
           "business-model-zone": "INDEXED_CONST",
+          "framework-content-kind": "INDEXED_CONST",
+          "framework-content-level": "INDEXED_CONST",
+          "framework-content-section": "INDEXED_CONST",
+          "framework-content-status": "INDEXED_CONST",
           "lean-canvas-area": "INDEXED_CONST",
           "lean-canvas-zone": "INDEXED_CONST",
           "marketing-mix-4p-zone": "INDEXED_CONST",
@@ -3085,6 +3606,9 @@
           "value-proposition-area": "INDEXED_CONST",
           "value-proposition-zone": "INDEXED_CONST"
         },
+        "map": {
+          "framework-content-section-kind": "INDEXED_CONST"
+        },
         "object": {
           "token-setting": "INDEXED_CONST"
         },
@@ -3095,8 +3619,10 @@
           "business-model-canvas-message": "INDEXED_CONST",
           "buyer-persona-message": "INDEXED_CONST",
           "conversion-funnel-message": "INDEXED_CONST",
+          "framework-guide-message": "INDEXED_CONST",
           "jobs-to-be-done-message": "INDEXED_CONST",
           "lean-canvas-message": "INDEXED_CONST",
+          "marketing-content": "INDEXED_CONST",
           "marketing-mix-4p-message": "INDEXED_CONST",
           "marketing-mix-7p-message": "INDEXED_CONST",
           "pestle-analysis-message": "INDEXED_CONST",
@@ -3110,18 +3636,95 @@
           "value-proposition-canvas-message": "INDEXED_CONST"
         }
       },
+      "data": {
+        "json": {
+          "abtest-configurator-content": "INDEX_JSON",
+          "ansoff-matrix-content": "INDEX_JSON",
+          "bcg-matrix-content": "INDEX_JSON",
+          "business-model-canvas-content": "INDEX_JSON",
+          "buyer-persona-content": "INDEX_JSON",
+          "jobs-to-be-done-content": "INDEX_JSON",
+          "lean-canvas-content": "INDEX_JSON",
+          "marketing-mix-4p-content": "INDEX_JSON",
+          "marketing-mix-7p-content": "INDEX_JSON",
+          "pestle-analysis-content": "INDEX_JSON",
+          "porter-five-forces-content": "INDEX_JSON",
+          "stp-segmentation-content": "INDEX_JSON",
+          "swot-analysis-content": "INDEX_JSON",
+          "test-results-viewer-content": "INDEX_JSON",
+          "traffic-analytics-content": "INDEX_JSON",
+          "user-behavior-metrics-content": "INDEX_JSON",
+          "value-proposition-canvas-content": "INDEX_JSON"
+        },
+        "md": {
+          "abtest-configurator-content-en": "DATA_MARKDOWN",
+          "abtest-configurator-content-ru": "DATA_MARKDOWN",
+          "ansoff-matrix-content-en": "DATA_MARKDOWN",
+          "ansoff-matrix-content-ru": "DATA_MARKDOWN",
+          "bcg-matrix-content-en": "DATA_MARKDOWN",
+          "bcg-matrix-content-ru": "DATA_MARKDOWN",
+          "business-model-canvas-content-en": "DATA_MARKDOWN",
+          "business-model-canvas-content-ru": "DATA_MARKDOWN",
+          "buyer-persona-content-en": "DATA_MARKDOWN",
+          "buyer-persona-content-ru": "DATA_MARKDOWN",
+          "jobs-to-be-done-content-en": "DATA_MARKDOWN",
+          "jobs-to-be-done-content-ru": "DATA_MARKDOWN",
+          "lean-canvas-content-en": "DATA_MARKDOWN",
+          "lean-canvas-content-ru": "DATA_MARKDOWN",
+          "marketing-mix-4p-content-en": "DATA_MARKDOWN",
+          "marketing-mix-4p-content-ru": "DATA_MARKDOWN",
+          "marketing-mix-7p-content-en": "DATA_MARKDOWN",
+          "marketing-mix-7p-content-ru": "DATA_MARKDOWN",
+          "pestle-analysis-content-en": "DATA_MARKDOWN",
+          "pestle-analysis-content-ru": "DATA_MARKDOWN",
+          "porter-five-forces-content-en": "DATA_MARKDOWN",
+          "porter-five-forces-content-ru": "DATA_MARKDOWN",
+          "stp-segmentation-content-en": "DATA_MARKDOWN",
+          "stp-segmentation-content-ru": "DATA_MARKDOWN",
+          "swot-analysis-content-en": "DATA_MARKDOWN",
+          "swot-analysis-content-ru": "DATA_MARKDOWN",
+          "test-results-viewer-content-en": "DATA_MARKDOWN",
+          "test-results-viewer-content-ru": "DATA_MARKDOWN",
+          "traffic-analytics-content-en": "DATA_MARKDOWN",
+          "traffic-analytics-content-ru": "DATA_MARKDOWN",
+          "user-behavior-metrics-content-en": "DATA_MARKDOWN",
+          "user-behavior-metrics-content-ru": "DATA_MARKDOWN",
+          "value-proposition-canvas-content-en": "DATA_MARKDOWN",
+          "value-proposition-canvas-content-ru": "DATA_MARKDOWN"
+        }
+      },
       "function": {
+        "async": {
+          "framework-content": "INDEXED_FUNCTION"
+        },
+        "check": {
+          "framework-content": "INDEXED_FUNCTION"
+        },
         "create": {
           "buyer-persona-cards": "INDEXED_FUNCTION",
           "framework-blocks": "INDEXED_FUNCTION",
+          "framework-cards": "INDEXED_FUNCTION",
+          "framework-content-index": "INDEXED_FUNCTION",
+          "framework-content-library": "INDEXED_FUNCTION",
+          "framework-label-record": "INDEXED_FUNCTION",
+          "framework-labels": "INDEXED_FUNCTION",
+          "framework-scores": "INDEXED_FUNCTION",
+          "framework-text-blocks": "INDEXED_FUNCTION",
           "job-story-cards": "INDEXED_FUNCTION",
-          "porter-force-scores": "INDEXED_FUNCTION"
+          "porter-force-scores": "INDEXED_FUNCTION",
+          "selection-tones": "INDEXED_FUNCTION"
         },
         "merge": {
-          "bcg-entries": "INDEXED_FUNCTION"
+          "bcg-entries": "INDEXED_FUNCTION",
+          "framework-block-values": "INDEXED_FUNCTION"
         },
         "resolve": {
-          "bcg-quadrant": "INDEXED_FUNCTION"
+          "bcg-quadrant": "INDEXED_FUNCTION",
+          "framework-content-locale": "INDEXED_FUNCTION",
+          "framework-content-status": "INDEXED_FUNCTION"
+        },
+        "transform": {
+          "framework-content-markdown": "INDEXED_FUNCTION"
         }
       },
       "interface": {
@@ -3134,6 +3737,7 @@
           "buyer-persona": "INDEXED_INTERFACE",
           "conversion-funnel": "INDEXED_INTERFACE",
           "cta-banner": "INDEXED_INTERFACE",
+          "framework-guide": "INDEXED_INTERFACE",
           "framework-panel": "INDEXED_INTERFACE",
           "hero": "INDEXED_INTERFACE",
           "jobs-to-be-done": "INDEXED_INTERFACE",
@@ -3155,6 +3759,9 @@
           "ab-test-configurator": "INDEXED_INTERFACE",
           "ab-test-variant": "INDEXED_INTERFACE",
           "framework-entries": "INDEXED_INTERFACE",
+          "framework-guide": "INDEXED_INTERFACE",
+          "framework-scores": "INDEXED_INTERFACE",
+          "framework-text": "INDEXED_INTERFACE",
           "funnel-step": "INDEXED_INTERFACE",
           "hero-cta": "INDEXED_INTERFACE",
           "test-result": "INDEXED_INTERFACE"
@@ -3163,20 +3770,39 @@
       "test": {
         "render": {
           "framework": "FUNCTION_TEST",
+          "framework-guide": "FUNCTION_TEST",
           "localization": "FUNCTION_TEST"
         },
         "unit": {
-          "framework": "FUNCTION_TEST"
+          "framework": "FUNCTION_TEST",
+          "framework-content": "FUNCTION_TEST",
+          "framework-content-markdown": "FUNCTION_TEST",
+          "marketing-content": "FUNCTION_TEST"
         }
       },
       "type": {
+        "alias": {
+          "framework-content-kind": "INDEXED_TYPE",
+          "framework-content-level": "INDEXED_TYPE",
+          "framework-content-section": "INDEXED_TYPE",
+          "framework-content-status": "INDEXED_TYPE"
+        },
         "object": {
           "bcg-product": "INDEXED_TYPE",
           "buyer-persona": "INDEXED_TYPE",
+          "framework-content": "INDEXED_TYPE",
+          "framework-content-document": "INDEXED_TYPE",
+          "framework-content-entry": "INDEXED_TYPE",
+          "framework-content-meta": "INDEXED_TYPE",
+          "framework-content-section": "INDEXED_TYPE",
+          "framework-content-source": "INDEXED_TYPE",
           "job-story": "INDEXED_TYPE"
         },
         "record": {
           "test": "INDEXED_TYPE"
+        },
+        "struct": {
+          "framework-content-library": "INDEXED_TYPE"
         }
       }
     },
@@ -3303,6 +3929,116 @@
         },
         "struct": {
           "mathml-element-node": "INDEXED_TYPE"
+        }
+      }
+    },
+    "media-planning": {
+      "component": {
+        "organism": {
+          "cost-metrics-calculator": "DEFINED_STORY_COMPONENT",
+          "media-brief": "DEFINED_STORY_COMPONENT",
+          "media-flowchart": "DEFINED_STORY_COMPONENT",
+          "media-mix": "DEFINED_STORY_COMPONENT",
+          "peso-model": "DEFINED_STORY_COMPONENT",
+          "post-campaign-analysis": "DEFINED_STORY_COMPONENT",
+          "ratings-calculator": "DEFINED_STORY_COMPONENT",
+          "reach-frequency-calculator": "DEFINED_STORY_COMPONENT",
+          "scheduling-strategy": "DEFINED_STORY_COMPONENT",
+          "share-of-voice": "DEFINED_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "media-brief-zone": "INDEXED_CONST",
+          "peso-model-zone": "INDEXED_CONST",
+          "scheduling-strategy-zone": "INDEXED_CONST"
+        },
+        "preset": {
+          "cost-metrics-calculator-metric": "INDEXED_CONST",
+          "ratings-calculator-metric": "INDEXED_CONST",
+          "reach-frequency-calculator-metric": "INDEXED_CONST",
+          "share-of-voice-metric": "INDEXED_CONST"
+        },
+        "record": {
+          "cost-metrics-calculator-message": "INDEXED_CONST",
+          "media-brief-message": "INDEXED_CONST",
+          "media-brief-rule": "INDEXED_CONST",
+          "media-flowchart-message": "INDEXED_CONST",
+          "media-mix-message": "INDEXED_CONST",
+          "media-planning-content": "INDEXED_CONST",
+          "peso-model-message": "INDEXED_CONST",
+          "post-campaign-analysis-message": "INDEXED_CONST",
+          "ratings-calculator-message": "INDEXED_CONST",
+          "reach-frequency-calculator-message": "INDEXED_CONST",
+          "scheduling-strategy-message": "INDEXED_CONST",
+          "share-of-voice-message": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "cost-metrics-calculator-content": "INDEX_JSON",
+          "media-brief-content": "INDEX_JSON",
+          "media-flowchart-content": "INDEX_JSON",
+          "media-mix-content": "INDEX_JSON",
+          "peso-model-content": "INDEX_JSON",
+          "post-campaign-analysis-content": "INDEX_JSON",
+          "ratings-calculator-content": "INDEX_JSON",
+          "reach-frequency-calculator-content": "INDEX_JSON",
+          "scheduling-strategy-content": "INDEX_JSON",
+          "share-of-voice-content": "INDEX_JSON"
+        },
+        "md": {
+          "cost-metrics-calculator-content-en": "DATA_MARKDOWN",
+          "cost-metrics-calculator-content-ru": "DATA_MARKDOWN",
+          "media-brief-content-en": "DATA_MARKDOWN",
+          "media-brief-content-ru": "DATA_MARKDOWN",
+          "media-flowchart-content-en": "DATA_MARKDOWN",
+          "media-flowchart-content-ru": "DATA_MARKDOWN",
+          "media-mix-content-en": "DATA_MARKDOWN",
+          "media-mix-content-ru": "DATA_MARKDOWN",
+          "peso-model-content-en": "DATA_MARKDOWN",
+          "peso-model-content-ru": "DATA_MARKDOWN",
+          "post-campaign-analysis-content-en": "DATA_MARKDOWN",
+          "post-campaign-analysis-content-ru": "DATA_MARKDOWN",
+          "ratings-calculator-content-en": "DATA_MARKDOWN",
+          "ratings-calculator-content-ru": "DATA_MARKDOWN",
+          "reach-frequency-calculator-content-en": "DATA_MARKDOWN",
+          "reach-frequency-calculator-content-ru": "DATA_MARKDOWN",
+          "scheduling-strategy-content-en": "DATA_MARKDOWN",
+          "scheduling-strategy-content-ru": "DATA_MARKDOWN",
+          "share-of-voice-content-en": "DATA_MARKDOWN",
+          "share-of-voice-content-ru": "DATA_MARKDOWN"
+        }
+      },
+      "function": {
+        "count": {
+          "cost-metrics": "INDEXED_FUNCTION",
+          "ratings": "INDEXED_FUNCTION",
+          "reach-frequency": "INDEXED_FUNCTION",
+          "share-of-voice": "INDEXED_FUNCTION"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "cost-metrics-calculator": "INDEXED_INTERFACE",
+          "media-brief": "INDEXED_INTERFACE",
+          "media-flowchart": "INDEXED_INTERFACE",
+          "media-mix": "INDEXED_INTERFACE",
+          "peso-model": "INDEXED_INTERFACE",
+          "post-campaign-analysis": "INDEXED_INTERFACE",
+          "ratings-calculator": "INDEXED_INTERFACE",
+          "reach-frequency-calculator": "INDEXED_INTERFACE",
+          "scheduling-strategy": "INDEXED_INTERFACE",
+          "share-of-voice": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "story": "FUNCTION_TEST"
+        },
+        "unit": {
+          "media-metric": "FUNCTION_TEST",
+          "media-planning-content": "FUNCTION_TEST"
         }
       }
     },
@@ -3605,6 +4341,104 @@
         }
       }
     },
+    "sales-funnels": {
+      "component": {
+        "organism": {
+          "chatbot-scenario": "DEFINED_STORY_COMPONENT",
+          "email-sequence": "DEFINED_STORY_COMPONENT",
+          "funnel-map": "DEFINED_STORY_COMPONENT",
+          "funnel-unit-economics": "DEFINED_STORY_COMPONENT",
+          "messenger-sequence": "DEFINED_STORY_COMPONENT",
+          "product-ladder": "DEFINED_STORY_COMPONENT",
+          "product-launch-formula": "DEFINED_STORY_COMPONENT",
+          "value-ladder": "DEFINED_STORY_COMPONENT",
+          "warm-up-scenario": "DEFINED_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "funnel-map-zone": "INDEXED_CONST",
+          "product-ladder-zone": "INDEXED_CONST",
+          "product-launch-formula-zone": "INDEXED_CONST",
+          "value-ladder-zone": "INDEXED_CONST"
+        },
+        "preset": {
+          "funnel-unit-economics-metric": "INDEXED_CONST"
+        },
+        "record": {
+          "chatbot-scenario-message": "INDEXED_CONST",
+          "email-sequence-message": "INDEXED_CONST",
+          "funnel-map-message": "INDEXED_CONST",
+          "funnel-unit-economics-message": "INDEXED_CONST",
+          "messenger-sequence-message": "INDEXED_CONST",
+          "product-ladder-message": "INDEXED_CONST",
+          "product-launch-formula-message": "INDEXED_CONST",
+          "sales-funnels-content": "INDEXED_CONST",
+          "value-ladder-message": "INDEXED_CONST",
+          "warm-up-scenario-message": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "chatbot-scenario-content": "INDEX_JSON",
+          "email-sequence-content": "INDEX_JSON",
+          "funnel-map-content": "INDEX_JSON",
+          "funnel-unit-economics-content": "INDEX_JSON",
+          "messenger-sequence-content": "INDEX_JSON",
+          "product-ladder-content": "INDEX_JSON",
+          "product-launch-formula-content": "INDEX_JSON",
+          "value-ladder-content": "INDEX_JSON",
+          "warm-up-scenario-content": "INDEX_JSON"
+        },
+        "md": {
+          "chatbot-scenario-content-en": "DATA_MARKDOWN",
+          "chatbot-scenario-content-ru": "DATA_MARKDOWN",
+          "email-sequence-content-en": "DATA_MARKDOWN",
+          "email-sequence-content-ru": "DATA_MARKDOWN",
+          "funnel-map-content-en": "DATA_MARKDOWN",
+          "funnel-map-content-ru": "DATA_MARKDOWN",
+          "funnel-unit-economics-content-en": "DATA_MARKDOWN",
+          "funnel-unit-economics-content-ru": "DATA_MARKDOWN",
+          "messenger-sequence-content-en": "DATA_MARKDOWN",
+          "messenger-sequence-content-ru": "DATA_MARKDOWN",
+          "product-ladder-content-en": "DATA_MARKDOWN",
+          "product-ladder-content-ru": "DATA_MARKDOWN",
+          "product-launch-formula-content-en": "DATA_MARKDOWN",
+          "product-launch-formula-content-ru": "DATA_MARKDOWN",
+          "value-ladder-content-en": "DATA_MARKDOWN",
+          "value-ladder-content-ru": "DATA_MARKDOWN",
+          "warm-up-scenario-content-en": "DATA_MARKDOWN",
+          "warm-up-scenario-content-ru": "DATA_MARKDOWN"
+        }
+      },
+      "function": {
+        "count": {
+          "funnel-unit-economics": "INDEXED_FUNCTION"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "chatbot-scenario": "INDEXED_INTERFACE",
+          "email-sequence": "INDEXED_INTERFACE",
+          "funnel-map": "INDEXED_INTERFACE",
+          "funnel-unit-economics": "INDEXED_INTERFACE",
+          "messenger-sequence": "INDEXED_INTERFACE",
+          "product-ladder": "INDEXED_INTERFACE",
+          "product-launch-formula": "INDEXED_INTERFACE",
+          "value-ladder": "INDEXED_INTERFACE",
+          "warm-up-scenario": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "story": "FUNCTION_TEST"
+        },
+        "unit": {
+          "funnel-unit-economics": "FUNCTION_TEST",
+          "sales-funnels-content": "FUNCTION_TEST"
+        }
+      }
+    },
     "search": {
       "class": {
         "manager": {
@@ -3673,6 +4507,51 @@
         }
       }
     },
+    "semiotics": {
+      "component": {
+        "organism": {
+          "greimas-semiotic-square": "DEFINED_STORY_COMPONENT",
+          "peirce-sign-analysis": "DEFINED_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "greimas-semiotic-square-zone": "INDEXED_CONST",
+          "peirce-sign-analysis-zone": "INDEXED_CONST"
+        },
+        "record": {
+          "greimas-semiotic-square-message": "INDEXED_CONST",
+          "peirce-sign-analysis-message": "INDEXED_CONST",
+          "semiotics-content": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "greimas-semiotic-square-content": "INDEX_JSON",
+          "peirce-sign-analysis-content": "INDEX_JSON"
+        },
+        "md": {
+          "greimas-semiotic-square-content-en": "DATA_MARKDOWN",
+          "greimas-semiotic-square-content-ru": "DATA_MARKDOWN",
+          "peirce-sign-analysis-content-en": "DATA_MARKDOWN",
+          "peirce-sign-analysis-content-ru": "DATA_MARKDOWN"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "greimas-semiotic-square": "INDEXED_INTERFACE",
+          "peirce-sign-analysis": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "story": "FUNCTION_TEST"
+        },
+        "unit": {
+          "semiotics-content": "FUNCTION_TEST"
+        }
+      }
+    },
     "server": {
       "class": {
         "manager": {
@@ -3712,6 +4591,57 @@
         "struct": {
           "backlog-document": "INDEXED_TYPE",
           "issue-message": "INDEXED_TYPE"
+        }
+      }
+    },
+    "storytelling": {
+      "component": {
+        "organism": {
+          "argument-map": "DEFINED_STORY_COMPONENT",
+          "heros-journey": "DEFINED_STORY_COMPONENT",
+          "story-brand": "DEFINED_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "heros-journey-zone": "INDEXED_CONST",
+          "story-brand-zone": "INDEXED_CONST"
+        },
+        "record": {
+          "argument-map-message": "INDEXED_CONST",
+          "heros-journey-message": "INDEXED_CONST",
+          "story-brand-message": "INDEXED_CONST",
+          "storytelling-content": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "argument-map-content": "INDEX_JSON",
+          "heros-journey-content": "INDEX_JSON",
+          "story-brand-content": "INDEX_JSON"
+        },
+        "md": {
+          "argument-map-content-en": "DATA_MARKDOWN",
+          "argument-map-content-ru": "DATA_MARKDOWN",
+          "heros-journey-content-en": "DATA_MARKDOWN",
+          "heros-journey-content-ru": "DATA_MARKDOWN",
+          "story-brand-content-en": "DATA_MARKDOWN",
+          "story-brand-content-ru": "DATA_MARKDOWN"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "argument-map": "INDEXED_INTERFACE",
+          "heros-journey": "INDEXED_INTERFACE",
+          "story-brand": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "story": "FUNCTION_TEST"
+        },
+        "unit": {
+          "storytelling-content": "FUNCTION_TEST"
         }
       }
     },
@@ -3787,6 +4717,7 @@
           "align-left": "INDEX_SVG",
           "align-right": "INDEX_SVG",
           "alignments": "INDEX_SVG",
+          "analytics": "INDEX_SVG",
           "analytics-chart": "INDEX_SVG",
           "anchor": "INDEX_SVG",
           "animated-background": "INDEX_SVG",
@@ -3851,6 +4782,7 @@
           "box": "INDEX_SVG",
           "box-sizing": "INDEX_SVG",
           "brand-field": "INDEX_SVG",
+          "brand-management": "INDEX_SVG",
           "breadcrumb": "INDEX_SVG",
           "breadcrumb-link": "INDEX_SVG",
           "breadcrumb-separator": "INDEX_SVG",
@@ -3943,6 +4875,7 @@
           "check-check": "INDEX_SVG",
           "check-circle": "INDEX_SVG",
           "checkout-form": "INDEX_SVG",
+          "chemistry": "INDEX_SVG",
           "chevron-down": "INDEX_SVG",
           "chevron-left": "INDEX_SVG",
           "chevron-right": "INDEX_SVG",
@@ -4005,6 +4938,7 @@
           "content": "INDEX_SVG",
           "content-editor": "INDEX_SVG",
           "content-factory": "INDEX_SVG",
+          "content-management": "INDEX_SVG",
           "contract": "INDEX_SVG",
           "contracts": "INDEX_SVG",
           "control": "INDEX_SVG",
@@ -4014,6 +4948,7 @@
           "conversion-funnel": "INDEX_SVG",
           "copy": "INDEX_SVG",
           "copyable-code-block": "INDEX_SVG",
+          "copywriting": "INDEX_SVG",
           "count": "INDEX_SVG",
           "country-flag": "INDEX_SVG",
           "create": "INDEX_SVG",
@@ -4065,6 +5000,7 @@
           "edit": "INDEX_SVG",
           "edit-3": "INDEX_SVG",
           "editors": "INDEX_SVG",
+          "education": "INDEX_SVG",
           "elephant": "INDEX_SVG",
           "empty": "INDEX_SVG",
           "enum": "INDEX_SVG",
@@ -4244,6 +5180,7 @@
           "md": "INDEX_SVG",
           "media": "INDEX_SVG",
           "media-library": "INDEX_SVG",
+          "media-planning": "INDEX_SVG",
           "meh": "INDEX_SVG",
           "menu": "INDEX_SVG",
           "menus": "INDEX_SVG",
@@ -4404,6 +5341,7 @@
           "rsm-request": "INDEX_SVG",
           "ruins": "INDEX_SVG",
           "sakartvelo": "INDEX_SVG",
+          "sales-funnels": "INDEX_SVG",
           "save": "INDEX_SVG",
           "scale": "INDEX_SVG",
           "scatter-plot": "INDEX_SVG",
@@ -4420,6 +5358,7 @@
           "selector": "INDEX_SVG",
           "selectors": "INDEX_SVG",
           "selectors-molecule": "INDEX_SVG",
+          "semiotics": "INDEX_SVG",
           "send": "INDEX_SVG",
           "serialize": "INDEX_SVG",
           "server": "INDEX_SVG",
@@ -4474,6 +5413,7 @@
           "stepper": "INDEX_SVG",
           "store-locator": "INDEX_SVG",
           "story": "INDEX_SVG",
+          "storytelling": "INDEX_SVG",
           "struct": "INDEX_SVG",
           "stuff": "INDEX_SVG",
           "stupa": "INDEX_SVG",
@@ -4592,6 +5532,7 @@
           "user-plus": "INDEX_SVG",
           "user-round-plus": "INDEX_SVG",
           "user-status": "INDEX_SVG",
+          "ux": "INDEX_SVG",
           "validation": "INDEX_SVG",
           "value": "INDEX_SVG",
           "variables-editor": "INDEX_SVG",
@@ -4602,6 +5543,7 @@
           "video": "INDEX_SVG",
           "video-player": "INDEX_SVG",
           "viewport": "INDEX_SVG",
+          "visual-design": "INDEX_SVG",
           "volume-2": "INDEX_SVG",
           "volume-x": "INDEX_SVG",
           "warning": "INDEX_SVG",
@@ -5208,6 +6150,51 @@
         }
       }
     },
+    "ux": {
+      "component": {
+        "organism": {
+          "nielsen-heuristics-audit": "DEFINED_STORY_COMPONENT",
+          "wcag-accessibility-audit": "DEFINED_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "nielsen-heuristics-audit-zone": "INDEXED_CONST",
+          "wcag-accessibility-audit-zone": "INDEXED_CONST"
+        },
+        "record": {
+          "nielsen-heuristics-audit-message": "INDEXED_CONST",
+          "ux-content": "INDEXED_CONST",
+          "wcag-accessibility-audit-message": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "nielsen-heuristics-audit-content": "INDEX_JSON",
+          "wcag-accessibility-audit-content": "INDEX_JSON"
+        },
+        "md": {
+          "nielsen-heuristics-audit-content-en": "DATA_MARKDOWN",
+          "nielsen-heuristics-audit-content-ru": "DATA_MARKDOWN",
+          "wcag-accessibility-audit-content-en": "DATA_MARKDOWN",
+          "wcag-accessibility-audit-content-ru": "DATA_MARKDOWN"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "nielsen-heuristics-audit": "INDEXED_INTERFACE",
+          "wcag-accessibility-audit": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "story": "FUNCTION_TEST"
+        },
+        "unit": {
+          "ux-content": "FUNCTION_TEST"
+        }
+      }
+    },
     "video": {
       "component": {
         "molecule": {
@@ -5235,6 +6222,74 @@
       "test": {
         "render": {
           "localization": "FUNCTION_TEST"
+        }
+      }
+    },
+    "visual-design": {
+      "component": {
+        "organism": {
+          "layout-grid": "DEFINED_STORY_COMPONENT",
+          "moodboard": "DEFINED_STORY_COMPONENT",
+          "type-scale": "DEFINED_STORY_COMPONENT",
+          "visual-hierarchy-audit": "DEFINED_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "moodboard-zone": "INDEXED_CONST",
+          "visual-hierarchy-audit-zone": "INDEXED_CONST"
+        },
+        "preset": {
+          "layout-grid-metric": "INDEXED_CONST",
+          "type-scale-metric": "INDEXED_CONST"
+        },
+        "record": {
+          "layout-grid-message": "INDEXED_CONST",
+          "moodboard-message": "INDEXED_CONST",
+          "type-scale-message": "INDEXED_CONST",
+          "visual-design-content": "INDEXED_CONST",
+          "visual-hierarchy-audit-message": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "layout-grid-content": "INDEX_JSON",
+          "moodboard-content": "INDEX_JSON",
+          "type-scale-content": "INDEX_JSON",
+          "visual-hierarchy-audit-content": "INDEX_JSON"
+        },
+        "md": {
+          "layout-grid-content-en": "DATA_MARKDOWN",
+          "layout-grid-content-ru": "DATA_MARKDOWN",
+          "moodboard-content-en": "DATA_MARKDOWN",
+          "moodboard-content-ru": "DATA_MARKDOWN",
+          "type-scale-content-en": "DATA_MARKDOWN",
+          "type-scale-content-ru": "DATA_MARKDOWN",
+          "visual-hierarchy-audit-content-en": "DATA_MARKDOWN",
+          "visual-hierarchy-audit-content-ru": "DATA_MARKDOWN"
+        }
+      },
+      "function": {
+        "count": {
+          "layout-grid": "INDEXED_FUNCTION",
+          "type-scale": "INDEXED_FUNCTION"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "layout-grid": "INDEXED_INTERFACE",
+          "moodboard": "INDEXED_INTERFACE",
+          "type-scale": "INDEXED_INTERFACE",
+          "visual-hierarchy-audit": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "story": "FUNCTION_TEST"
+        },
+        "unit": {
+          "visual-design-content": "FUNCTION_TEST",
+          "visual-metric": "FUNCTION_TEST"
         }
       }
     },

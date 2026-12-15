@@ -1,2 +1,2 @@
 /** AREA: STYLIST CODER MODEL -> AUTO-GENERATED */
-export { default as StylistLanding } from './index.svelte';
+export { default as StylistLibrary } from './index.svelte';
