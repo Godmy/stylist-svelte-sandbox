@@ -460,6 +460,9 @@
           "schema-text",
           "schema-tool",
           "schema-view"
+        ],
+        "page": [
+          "stylist-schema"
         ]
       }
     },
@@ -1030,6 +1033,18 @@
         ]
       }
     },
+    "publishing": {
+      "component": {
+        "organism": [
+          "content-plan",
+          "media-plan",
+          "publication",
+          "publishing-cadence",
+          "publishing-chain",
+          "topic-queue"
+        ]
+      }
+    },
     "sales-funnels": {
       "component": {
         "organism": [
@@ -1126,6 +1141,12 @@
           "data-table",
           "data-table-shell",
           "table-list-panel"
+        ],
+        "template": [
+          "database-explorer"
+        ],
+        "page": [
+          "database-tables"
         ]
       }
     },
@@ -1184,7 +1205,7 @@
     "tree": {
       "component": {
         "molecule": [
-          "flat-tree",
+          "concept",
           "tree-component",
           "tree-composite"
         ],

@@ -9,6 +9,7 @@ export {
 	resolveFamilyIcon,
 	resolveFilePreset,
 	resolveModuleGroup,
+	resolvePlaygroundEntity,
 	resolvePreviewSkin,
 	resolvePreviewVariables,
 	resolveStoryControls,

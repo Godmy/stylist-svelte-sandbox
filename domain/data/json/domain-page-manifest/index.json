@@ -1928,6 +1928,7 @@
         "object": {
           "controller-type": "INDEXED_CONST",
           "domain-screen": "INDEXED_CONST",
+          "playground-defaults": "INDEXED_CONST",
           "preview-controls": "INDEXED_CONST"
         },
         "preset": {
@@ -1966,6 +1967,7 @@
           "family-icon": "INDEXED_FUNCTION",
           "file-preset": "INDEXED_FUNCTION",
           "module-group": "INDEXED_FUNCTION",
+          "playground-entity": "INDEXED_FUNCTION",
           "preview-skin": "INDEXED_FUNCTION",
           "preview-variables": "INDEXED_FUNCTION",
           "story-controls": "INDEXED_FUNCTION",
@@ -2230,6 +2232,9 @@
           "schema-text": "DEFINED_STORY_COMPONENT",
           "schema-tool": "DEFINED_STORY_COMPONENT",
           "schema-view": "DEFINED_REACTIVE_STORY_COMPONENT"
+        },
+        "page": {
+          "stylist-schema": "DEFINED_REACTIVE_STORY_COMPONENT"
         }
       },
       "const": {
@@ -2280,10 +2285,12 @@
           "schema-header": "INDEXED_INTERFACE",
           "schema-text": "INDEXED_INTERFACE",
           "schema-tool": "INDEXED_INTERFACE",
-          "schema-view": "INDEXED_INTERFACE"
+          "schema-view": "INDEXED_INTERFACE",
+          "stylist-schema": "INDEXED_INTERFACE"
         },
         "slot": {
-          "erd-settings": "INDEXED_INTERFACE"
+          "erd-settings": "INDEXED_INTERFACE",
+          "stylist-schema": "INDEXED_INTERFACE"
         }
       },
       "test": {
@@ -4474,6 +4481,137 @@
         }
       }
     },
+    "publishing": {
+      "component": {
+        "organism": {
+          "content-plan": "DEFINED_STORY_COMPONENT",
+          "media-plan": "DEFINED_STORY_COMPONENT",
+          "publication": "DEFINED_STORY_COMPONENT",
+          "publishing-cadence": "DEFINED_STORY_COMPONENT",
+          "publishing-chain": "DEFINED_STORY_COMPONENT",
+          "topic-queue": "DEFINED_STORY_COMPONENT"
+        }
+      },
+      "const": {
+        "array": {
+          "publishing-chain-zone": "INDEXED_CONST",
+          "publishing-channel-kind": "INDEXED_CONST",
+          "publishing-format": "INDEXED_CONST",
+          "publishing-media-kind": "INDEXED_CONST",
+          "publishing-period": "INDEXED_CONST",
+          "publishing-placement-status": "INDEXED_CONST",
+          "publishing-priority": "INDEXED_CONST",
+          "publishing-question": "INDEXED_CONST",
+          "publishing-status": "INDEXED_CONST",
+          "publishing-topic": "INDEXED_CONST",
+          "publishing-type": "INDEXED_CONST"
+        },
+        "record": {
+          "content-plan-message": "INDEXED_CONST",
+          "media-plan-message": "INDEXED_CONST",
+          "publication-message": "INDEXED_CONST",
+          "publishing-cadence-message": "INDEXED_CONST",
+          "publishing-chain-message": "INDEXED_CONST",
+          "publishing-content": "INDEXED_CONST",
+          "publishing-sample": "INDEXED_CONST",
+          "topic-queue-message": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "content-plan-content": "INDEX_JSON",
+          "media-plan-content": "INDEX_JSON",
+          "publication-content": "INDEX_JSON",
+          "publishing-cadence-content": "INDEX_JSON",
+          "publishing-chain-content": "INDEX_JSON",
+          "topic-queue-content": "INDEX_JSON"
+        },
+        "md": {
+          "content-plan-content-en": "DATA_MARKDOWN",
+          "content-plan-content-ru": "DATA_MARKDOWN",
+          "media-plan-content-en": "DATA_MARKDOWN",
+          "media-plan-content-ru": "DATA_MARKDOWN",
+          "publication-content-en": "DATA_MARKDOWN",
+          "publication-content-ru": "DATA_MARKDOWN",
+          "publishing-cadence-content-en": "DATA_MARKDOWN",
+          "publishing-cadence-content-ru": "DATA_MARKDOWN",
+          "publishing-chain-content-en": "DATA_MARKDOWN",
+          "publishing-chain-content-ru": "DATA_MARKDOWN",
+          "topic-queue-content-en": "DATA_MARKDOWN",
+          "topic-queue-content-ru": "DATA_MARKDOWN"
+        }
+      },
+      "function": {
+        "check": {
+          "publishing-plan-item": "INDEXED_FUNCTION"
+        },
+        "count": {
+          "publishing-cadence": "INDEXED_FUNCTION"
+        },
+        "create": {
+          "publishing-cadence-scores": "INDEXED_FUNCTION",
+          "publishing-chain-blocks": "INDEXED_FUNCTION",
+          "publishing-key": "INDEXED_FUNCTION",
+          "publishing-media-plan-cards": "INDEXED_FUNCTION",
+          "publishing-plan-rows": "INDEXED_FUNCTION",
+          "publishing-queue": "INDEXED_FUNCTION"
+        },
+        "resolve": {
+          "publishing-title": "INDEXED_FUNCTION"
+        }
+      },
+      "interface": {
+        "recipe": {
+          "content-plan": "INDEXED_INTERFACE",
+          "media-plan": "INDEXED_INTERFACE",
+          "publication": "INDEXED_INTERFACE",
+          "publishing-cadence": "INDEXED_INTERFACE",
+          "publishing-chain": "INDEXED_INTERFACE",
+          "topic-queue": "INDEXED_INTERFACE"
+        }
+      },
+      "test": {
+        "render": {
+          "story": "FUNCTION_TEST"
+        },
+        "unit": {
+          "publishing-content": "FUNCTION_TEST",
+          "publishing-model": "FUNCTION_TEST"
+        }
+      },
+      "type": {
+        "alias": {
+          "channel-kind": "INDEXED_TYPE",
+          "format": "INDEXED_TYPE",
+          "media-kind": "INDEXED_TYPE",
+          "period": "INDEXED_TYPE",
+          "placement-status": "INDEXED_TYPE",
+          "priority": "INDEXED_TYPE",
+          "question": "INDEXED_TYPE",
+          "status": "INDEXED_TYPE",
+          "topic": "INDEXED_TYPE",
+          "type": "INDEXED_TYPE"
+        },
+        "object": {
+          "audience": "INDEXED_TYPE",
+          "cadence": "INDEXED_TYPE",
+          "channel": "INDEXED_TYPE",
+          "content-plan": "INDEXED_TYPE",
+          "frequency": "INDEXED_TYPE",
+          "goal": "INDEXED_TYPE",
+          "idea": "INDEXED_TYPE",
+          "media": "INDEXED_TYPE",
+          "media-plan": "INDEXED_TYPE",
+          "placement": "INDEXED_TYPE",
+          "plan-item": "INDEXED_TYPE",
+          "plan-row": "INDEXED_TYPE",
+          "publication": "INDEXED_TYPE",
+          "rubric": "INDEXED_TYPE",
+          "source": "INDEXED_TYPE",
+          "topic": "INDEXED_TYPE"
+        }
+      }
+    },
     "sales-funnels": {
       "component": {
         "organism": {
@@ -4876,6 +5014,7 @@
           "atomic-principles-showcase": "INDEX_SVG",
           "attachment": "INDEX_SVG",
           "attachment-preview": "INDEX_SVG",
+          "audience": "INDEX_SVG",
           "audio": "INDEX_SVG",
           "audio-player": "INDEX_SVG",
           "audio-slider": "INDEX_SVG",
@@ -5440,6 +5579,7 @@
           "promo-banner": "INDEX_SVG",
           "props-editor": "INDEX_SVG",
           "prototype-shop": "INDEX_SVG",
+          "publishing": "INDEX_SVG",
           "quote-request": "INDEX_SVG",
           "radio-group": "INDEX_SVG",
           "radius": "INDEX_SVG",
@@ -5484,6 +5624,7 @@
           "science": "INDEX_SVG",
           "scratch": "INDEX_SVG",
           "script": "INDEX_SVG",
+          "scrum": "INDEX_SVG",
           "search": "INDEX_SVG",
           "search-bar": "INDEX_SVG",
           "search-suggestion": "INDEX_SVG",
@@ -5803,11 +5944,20 @@
           "data-table": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
           "data-table-shell": "DEFINED_REACTIVE_STORY_COMPONENT",
           "table-list-panel": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT"
+        },
+        "page": {
+          "database-tables": "DEFINED_STORY_COMPONENT"
+        },
+        "template": {
+          "database-explorer": "DOCUMENTED_DEFINED_REACTIVE_STORY_COMPONENT"
         }
       },
       "const": {
         "array": {
           "sort-direction": "INDEXED_CONST"
+        },
+        "object": {
+          "database-example": "INDEXED_CONST"
         },
         "preset": {
           "cell-header": "INDEX_BARREL"
@@ -5817,6 +5967,7 @@
           "comparison-table-message": "INDEXED_CONST",
           "data-table-message": "INDEXED_CONST",
           "data-table-shell-message": "INDEXED_CONST",
+          "database-explorer-message": "INDEXED_CONST",
           "filter-text-message": "INDEXED_CONST",
           "row-expandable-message": "INDEXED_CONST",
           "table-alignment-classes": "INDEXED_CONST",
@@ -5845,6 +5996,8 @@
           "comparison-table": "INDEXED_INTERFACE",
           "data-table": "INDEXED_INTERFACE",
           "data-table-shell": "INDEXED_INTERFACE",
+          "database-explorer": "INDEXED_INTERFACE",
+          "database-tables": "INDEXED_INTERFACE",
           "filter-bar": "INDEXED_INTERFACE",
           "filter-pills": "INDEXED_INTERFACE",
           "filter-text": "INDEXED_INTERFACE",
@@ -5863,6 +6016,7 @@
       "test": {
         "render": {
           "data-table-shell": "FUNCTION_TEST",
+          "database-explorer": "FUNCTION_TEST",
           "localization": "FUNCTION_TEST",
           "table-list-panel": "FUNCTION_TEST"
         },
@@ -5880,6 +6034,7 @@
           "comparison-card-item": "INDEXED_TYPE",
           "comparison-table-feature": "INDEXED_TYPE",
           "comparison-table-product": "INDEXED_TYPE",
+          "database-table": "INDEXED_TYPE",
           "filter": "INDEX_BARREL",
           "table": "INDEX_BARREL"
         },
@@ -6153,7 +6308,7 @@
     "tree": {
       "component": {
         "molecule": {
-          "flat-tree": "DEFINED_STORY_COMPONENT",
+          "concept": "DEFINED_REACTIVE_STORY_COMPONENT",
           "tree-component": "DEFINED_STORY_COMPONENT",
           "tree-composite": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT"
         },
@@ -6192,6 +6347,7 @@
         },
         "recipe": {
           "catalog": "INDEXED_INTERFACE",
+          "concept": "INDEXED_INTERFACE",
           "tree": "INDEXED_INTERFACE",
           "tree-component": "INDEXED_INTERFACE"
         },
@@ -6204,7 +6360,9 @@
         "render": {
           "catalog": "FUNCTION_TEST",
           "composition": "FUNCTION_TEST",
-          "localization": "FUNCTION_TEST"
+          "concept": "FUNCTION_TEST",
+          "localization": "FUNCTION_TEST",
+          "tree-composite": "FUNCTION_TEST"
         },
         "script": {
           "catalog-tree": "FUNCTION_TEST"
@@ -6214,7 +6372,13 @@
         "object": {
           "catalog-field": "INDEXED_TYPE",
           "catalog-tree-node": "INDEXED_TYPE",
+          "concept-definition": "INDEXED_TYPE",
+          "concept-property": "INDEXED_TYPE",
+          "concept-record": "INDEXED_TYPE",
           "tree-node": "INDEXED_TYPE"
+        },
+        "record": {
+          "concept-text": "INDEXED_TYPE"
         }
       }
     },

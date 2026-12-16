@@ -13,6 +13,7 @@ export {
 } from './map';
 export {
 	DOMAIN_SCREEN,
+	PLAYGROUND_DEFAULTS,
 	PREVIEW_CONTROLS
 } from './object';
 export {
