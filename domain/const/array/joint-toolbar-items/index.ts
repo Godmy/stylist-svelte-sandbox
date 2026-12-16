@@ -1,4 +1,4 @@
-export const JOINT_TOOLBAR_ITEMS = [
+export const TOKEN_JOINT_TOOLBAR_ITEMS = [
 	{ name: 'json' },
 	{ name: 'shader' },
 	{ name: 'svg' },

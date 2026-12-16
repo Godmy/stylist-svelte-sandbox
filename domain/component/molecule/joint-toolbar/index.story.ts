@@ -2,7 +2,7 @@ import JointToolbar from '$stylist/domain/component/molecule/joint-toolbar/index
 import type { RecipeJointToolbar } from '$stylist/domain/interface/recipe/joint-toolbar';
 import type { ContractStory } from '$stylist/html/interface/contract/story';
 import { TOKEN_ORIENTATION } from '$stylist/layout/const/array/orientation';
-import { JOINT_TOOLBAR_ITEMS } from '$stylist/domain/const/value/joint-toolbar-items';
+import { TOKEN_JOINT_TOOLBAR_ITEMS } from '$stylist/domain/const/array/joint-toolbar-items';
 
 const availableJoints = ['atom', 'molecule', 'organism'];
 
@@ -13,7 +13,7 @@ export default {
 	description: 'Joint-level selector filtered by the currently active cluster.',
 	args: { availableJoints, active: 'atom', orientation: TOKEN_ORIENTATION[0], showLabel: true },
 	controls: {
-		active: { type: 'select', options: JOINT_TOOLBAR_ITEMS.map((item) => item.name) },
+		active: { type: 'select', options: TOKEN_JOINT_TOOLBAR_ITEMS.map((item) => item.name) },
 		orientation: { type: 'select', options: TOKEN_ORIENTATION },
 		showLabel: { type: 'boolean' }
 	},

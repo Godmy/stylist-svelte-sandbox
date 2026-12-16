@@ -1,4 +1,4 @@
-import { JOINT_TOOLBAR_ITEMS } from '$stylist/domain/const/value/joint-toolbar-items';
+import { TOKEN_JOINT_TOOLBAR_ITEMS } from '$stylist/domain/const/array/joint-toolbar-items';
 
 import type { RecipeJointToolbar } from '$stylist/domain/interface/recipe/joint-toolbar';
 /** Reactive behavior of joint-toolbar; props are read lazily when needed. */
@@ -9,7 +9,7 @@ export function createJointToolbarComponentState(
 	const items = $derived(
 		props['availableJoints']
 			? props['availableJoints'].map((name) => ({ name }))
-			: JOINT_TOOLBAR_ITEMS
+			: TOKEN_JOINT_TOOLBAR_ITEMS
 	);
 	return {
 		get items(): typeof items {

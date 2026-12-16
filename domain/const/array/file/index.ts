@@ -20,7 +20,6 @@ export const ARRAY_FILE = [
 	'treejs.svg',
 	'weather.svg',
 	'yoga.svg',
-
 	'+layout.svelte',
 	'+page.server.ts',
 	'+page.svelte',

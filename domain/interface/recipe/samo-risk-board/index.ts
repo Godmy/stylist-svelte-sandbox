@@ -1,9 +1,14 @@
+import type { ComputeIntersectAll } from '$stylist/theme/type/compute/intersect-all';
 import type { SamoRisk } from '$stylist/domain/type/object/samo-risk';
 
-export interface RecipeSamoRiskBoard {
-	eyebrow?: string;
-	title?: string;
-	description?: string;
-	risks?: SamoRisk[];
-	class?: string;
-}
+export interface RecipeSamoRiskBoard extends ComputeIntersectAll<
+	[
+		{
+			eyebrow?: string;
+			title?: string;
+			description?: string;
+			risks?: SamoRisk[];
+			class?: string;
+		}
+	]
+> {}

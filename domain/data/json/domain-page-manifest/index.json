@@ -1273,6 +1273,7 @@
           "device-frame-viewport": "INDEXED_CONST",
           "domain-cluster": "INDEXED_CONST",
           "file": "INDEXED_CONST",
+          "joint-toolbar-items": "INDEXED_CONST",
           "stylist-preview-sort-by": "INDEXED_CONST",
           "stylist-preview-view-mode": "INDEXED_CONST"
         },
@@ -1286,16 +1287,15 @@
           "preview-controls": "INDEXED_CONST"
         },
         "preset": {
-          "file": "INDEXED_CONST"
+          "file": "INDEXED_CONST",
+          "stylist-graph-workspace-seed": "INDEXED_CONST"
         },
         "record": {
           "family-icon": "INDEXED_CONST",
           "stylist-preview-message": "INDEXED_CONST"
         },
         "value": {
-          "domain-regime": "INDEXED_CONST",
-          "joint-toolbar-items": "INDEXED_CONST",
-          "stylist-graph-workspace-seed": "INDEXED_CONST"
+          "domain-regime": "INDEXED_CONST"
         }
       },
       "data": {

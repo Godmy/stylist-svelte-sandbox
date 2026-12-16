@@ -15,6 +15,7 @@ describe('preview environment', () => {
 			environment: { mode: 'dark', fontFamily: 'serif', fontSize: '6', density: 'compact' }
 		});
 		const root = container.querySelector<HTMLDivElement>('[data-html-skin]')!;
+		expect(root.style.colorScheme).toBe('dark');
 		expect(root.style.getPropertyValue('--typography-font-family')).toBe(TOKEN_FONT_FAMILY.serif);
 		expect(root.style.getPropertyValue('--font-size-4')).toBe('1.5rem');
 		expect(root.style.getPropertyValue('--density-block')).toBe('0.25rem');

@@ -134,6 +134,7 @@
 				{#if state.s.activeEntity}
 					<JointTabButtons
 						files={state.s.activeEntity.files}
+						recipeFile={state.s.recipeFile}
 						markdownFile={state.s.markdownFile}
 						storyFile={state.s.storyFile}
 						selectedEntityName={state.s.activeFamily}

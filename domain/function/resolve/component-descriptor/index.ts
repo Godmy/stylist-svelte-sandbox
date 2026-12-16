@@ -1,6 +1,7 @@
 import { expandComponentTree } from '$stylist/domain/function/transform/expand-component-tree';
 import type { TypeDomainTreeInput } from '$stylist/domain/type/alias/domain-tree-input';
 import type { TypeDomainComponentDescriptor } from '$stylist/domain/type/object/domain-component-descriptor';
+import importDiagnostics from '$stylist/domain/data/json/domain-component-import-diagnostics/index.json';
 
 export function resolveComponentDescriptor(
 	tree: TypeDomainTreeInput,
@@ -31,7 +32,22 @@ export function resolveComponentDescriptor(
 	);
 	const existing = (path: string) => (paths.has(path) ? path : undefined);
 	const family = entity.name;
-	const recipeTypePath = existing(`${domain.name}/interface/recipe/${family}/index.ts`);
+	const recipeImports =
+		importDiagnostics.rows.find((row) => row.path === `${entity.path}/index.svelte`)
+			?.recipeImports ?? [];
+	const recipeTypePath =
+		recipeImports
+			.map((specifier) => {
+				const path = specifier.replace(/^\$stylist\//, '');
+				return existing(
+					path.endsWith('/index.ts')
+						? path
+						: path.endsWith('/index')
+							? `${path}.ts`
+							: `${path}/index.ts`
+				);
+			})
+			.find(Boolean) ?? existing(`${domain.name}/interface/recipe/${family}/index.ts`);
 	const componentStatePath = existing(`${entity.path}/state.svelte.ts`);
 	const stateFunctionPath =
 		componentStatePath ??

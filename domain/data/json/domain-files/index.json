@@ -1324,8 +1324,8 @@
           "joints": [
             {
               "name": "array",
-              "entityCount": 5,
-              "fileCount": 6
+              "entityCount": 6,
+              "fileCount": 7
             },
             {
               "name": "map",
@@ -1339,8 +1339,8 @@
             },
             {
               "name": "preset",
-              "entityCount": 1,
-              "fileCount": 2
+              "entityCount": 2,
+              "fileCount": 3
             },
             {
               "name": "record",
@@ -1349,8 +1349,8 @@
             },
             {
               "name": "value",
-              "entityCount": 3,
-              "fileCount": 4
+              "entityCount": 1,
+              "fileCount": 2
             }
           ]
         },

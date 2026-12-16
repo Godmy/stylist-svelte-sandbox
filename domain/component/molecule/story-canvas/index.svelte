@@ -42,6 +42,7 @@
 <div
 	bind:this={state.root}
 	class="c-story-canvas {className}"
+	style:color-scheme={environment?.mode}
 	data-layout={story.layout ?? 'padded'}
 	data-html-skin={state.skin || undefined}
 >
@@ -61,7 +62,7 @@
 <style>
 	.c-story-canvas {
 		box-sizing: border-box;
-		min-height: 100%;
+		min-height: 100vh;
 		padding: 1.5rem;
 		background: var(--color-background-primary);
 		/* Previewed components can react to the iframe width with @container. */
