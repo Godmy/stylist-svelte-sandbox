@@ -1974,8 +1974,25 @@
         "$stylist/tree/interface/recipe/tree"
       ],
       "otherImports": [
-        "$stylist/tree/type/object/tree-node",
-        "$stylist/tree/function/state/tree-expansion/state.svelte"
+        "$stylist/tree/component/molecule/tree-composite/index.svelte",
+        "$stylist/tree/function/state/tree/state.svelte"
+      ]
+    },
+    {
+      "path": "tree/component/molecule/tree-composite/index.svelte",
+      "domain": "tree",
+      "joint": "molecule",
+      "family": "tree-composite",
+      "status": "missing-recipe",
+      "expectedRecipe": "RecipeTreeComposite",
+      "importCount": 4,
+      "recipeImports": [
+        "$stylist/tree/interface/recipe/tree-component"
+      ],
+      "otherImports": [
+        "$stylist/tree/component/molecule/tree-component/index.svelte",
+        "$stylist/tree/component/molecule/tree-composite/index.svelte",
+        "$stylist/tree/function/state/tree-node/state.svelte"
       ]
     },
     {
@@ -1996,10 +2013,10 @@
     }
   ],
   "summary": {
-    "total": 150,
+    "total": 151,
     "none": 0,
-    "missingRecipe": 150,
-    "valid": 532,
-    "scanned": 682
+    "missingRecipe": 151,
+    "valid": 537,
+    "scanned": 688
   }
 }

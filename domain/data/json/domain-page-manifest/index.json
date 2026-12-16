@@ -87,6 +87,7 @@
           "sticky-scroll-progress": "REACTIVE_BARREL"
         },
         "transform": {
+          "beach-water-vertical": "INDEXED_FUNCTION",
           "duration-ms": "INDEXED_FUNCTION",
           "pointer-position": "INDEXED_FUNCTION",
           "tilt-rotation": "INDEXED_FUNCTION",
@@ -146,6 +147,7 @@
           "animated-digit": "FUNCTION_TEST"
         },
         "unit": {
+          "beach-water-vertical": "FUNCTION_TEST",
           "carousel-index": "FUNCTION_TEST",
           "pointer-position": "FUNCTION_TEST",
           "tilt-sample": "FUNCTION_TEST"
@@ -1504,7 +1506,7 @@
           "schema-table-header": "DEFINED_STORY_COMPONENT"
         },
         "molecule": {
-          "schema-gravity": "DEFINED_STORY_COMPONENT",
+          "schema-gravity": "DEFINED_RENDERED_STORY_COMPONENT",
           "schema-table": "DEFINED_STORY_COMPONENT"
         },
         "organism": {
@@ -1535,6 +1537,7 @@
       },
       "function": {
         "create": {
+          "schema-dependency-route-steps": "INDEXED_FUNCTION",
           "schema-dependency-routes": "INDEXED_FUNCTION"
         },
         "merge": {
@@ -1544,6 +1547,7 @@
           "schema-route-path": "INDEXED_FUNCTION"
         },
         "transform": {
+          "bundle-schema-dependency-route-steps": "INDEXED_FUNCTION",
           "bundle-schema-dependency-routes": "INDEXED_FUNCTION",
           "order-domains-by-connection": "INDEXED_FUNCTION",
           "schema-document-to-text": "INDEXED_FUNCTION",
@@ -2798,6 +2802,7 @@
           "locale-required": "INDEXED_CONST",
           "locale-rtl": "INDEXED_CONST",
           "plural-category": "INDEXED_CONST",
+          "text-role": "INDEXED_CONST",
           "translation": "INDEXED_CONST",
           "translation-editor-icon": "INDEXED_CONST"
         },
@@ -2811,6 +2816,11 @@
         "value": {
           "locale-context": "INDEXED_CONST",
           "locale-fallback": "INDEXED_CONST"
+        }
+      },
+      "data": {
+        "json": {
+          "translation-seed": "INDEX_JSON"
         }
       },
       "function": {
@@ -2868,7 +2878,8 @@
           "format-usd": "FUNCTION_TEST",
           "message": "FUNCTION_TEST",
           "message-catalog": "FUNCTION_TEST",
-          "style-layer": "FUNCTION_TEST"
+          "style-layer": "FUNCTION_TEST",
+          "translation-seed": "FUNCTION_TEST"
         }
       },
       "type": {
@@ -2877,6 +2888,7 @@
           "message-value": "INDEXED_TYPE",
           "plural-category": "INDEXED_TYPE",
           "text-direction": "INDEXED_TYPE",
+          "text-role": "INDEXED_TYPE",
           "translation": "INDEXED_TYPE"
         },
         "object": {
@@ -2923,7 +2935,7 @@
           "mathml-semantics": "DEFINED_RENDERED_STORY_COMPONENT"
         },
         "molecule": {
-          "mathml-formula": "DEFINED_REACTIVE_STORY_COMPONENT"
+          "mathml-formula": "DEFINED_STORY_COMPONENT"
         },
         "organism": {
           "mathml-matrix": "DEFINED_STORY_COMPONENT"
@@ -3038,7 +3050,13 @@
           "app-header": "DEFINED_RENDERED_STORY_COMPONENT",
           "drawer": "DEFINED_RENDERED_STORY_COMPONENT",
           "mega-menu": "DEFINED_RENDERED_STORY_COMPONENT",
+          "mobile-menu-content": "COMPONENT_ONLY",
+          "mobile-menu-footer": "COMPONENT_ONLY",
+          "mobile-menu-header": "REACTIVE_DEFINED_STORY_COMPONENT_ONLY",
           "site-menu": "DEFINED_REACTIVE_STORY_COMPONENT"
+        },
+        "template": {
+          "mobile-menu": "REACTIVE_RENDERED_DEFINED_STORY_COMPONENT_ONLY"
         }
       },
       "const": {
@@ -3084,6 +3102,10 @@
           "mega-menu-panel": "INDEXED_INTERFACE",
           "mega-menu-trigger": "INDEXED_INTERFACE",
           "menu-item": "INDEXED_INTERFACE",
+          "mobile-menu": "INDEXED_INTERFACE",
+          "mobile-menu-content": "INDEXED_INTERFACE",
+          "mobile-menu-footer": "INDEXED_INTERFACE",
+          "mobile-menu-header": "INDEXED_INTERFACE",
           "site-menu": "INDEXED_INTERFACE"
         },
         "slot": {
@@ -3094,6 +3116,9 @@
         }
       },
       "test": {
+        "render": {
+          "mobile-menu": "FUNCTION_TEST"
+        },
         "unit": {
           "site-menu-group": "FUNCTION_TEST",
           "site-menu-search": "FUNCTION_TEST"
@@ -3700,6 +3725,7 @@
           "container": "INDEX_SVG",
           "content": "INDEX_SVG",
           "content-editor": "INDEX_SVG",
+          "content-factory": "INDEX_SVG",
           "contract": "INDEX_SVG",
           "contracts": "INDEX_SVG",
           "control": "INDEX_SVG",
@@ -3784,6 +3810,7 @@
           "field-highlighter": "INDEX_SVG",
           "file": "INDEX_SVG",
           "file-browser": "INDEX_SVG",
+          "file-check": "INDEX_SVG",
           "file-code": "INDEX_SVG",
           "file-input": "INDEX_SVG",
           "file-list-item": "INDEX_SVG",
@@ -3973,6 +4000,7 @@
           "national-park": "INDEX_SVG",
           "navigation": "INDEX_SVG",
           "navigation-organism": "INDEX_SVG",
+          "network": "INDEX_SVG",
           "node-icon": "INDEX_SVG",
           "node-property": "INDEX_SVG",
           "notification": "INDEX_SVG",
@@ -4143,6 +4171,7 @@
           "social-activity-feed": "INDEX_SVG",
           "social-feed": "INDEX_SVG",
           "social-login": "INDEX_SVG",
+          "social-network": "INDEX_SVG",
           "social-share": "INDEX_SVG",
           "spacer": "INDEX_SVG",
           "spacing": "INDEX_SVG",
@@ -4771,6 +4800,8 @@
       "component": {
         "molecule": {
           "flat-tree": "DEFINED_STORY_COMPONENT",
+          "tree-component": "DEFINED_STORY_COMPONENT",
+          "tree-composite": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
           "tree-node-item": "DEFINED_REACTIVE_STORY_COMPONENT",
           "tree-viewer": "DEFINED_REACTIVE_STORY_COMPONENT"
         },
@@ -4785,27 +4816,48 @@
         }
       },
       "function": {
+        "check": {
+          "tree-interaction": "INDEXED_FUNCTION"
+        },
+        "resolve": {
+          "tree-viewer-node": "INDEXED_FUNCTION"
+        },
         "script": {
           "build-catalog-tree": "INDEXED_FUNCTION",
           "filter-catalog-tree": "INDEXED_FUNCTION",
           "normalize-tree-viewer-node": "INDEXED_FUNCTION",
-          "pretty-json": "INDEXED_FUNCTION"
+          "pretty-json": "INDEXED_FUNCTION",
+          "tree-keydown": "INDEXED_FUNCTION"
         },
         "state": {
-          "tree-expansion": "REACTIVE_BARREL"
+          "tree": "REACTIVE_BARREL",
+          "tree-expansion": "REACTIVE_BARREL",
+          "tree-node": "REACTIVE_BARREL"
         }
       },
       "interface": {
+        "behavior": {
+          "tree-node": "INDEXED_INTERFACE"
+        },
+        "contract": {
+          "tree-controller": "INDEXED_INTERFACE"
+        },
         "recipe": {
           "catalog": "INDEXED_INTERFACE",
           "tree": "INDEXED_INTERFACE",
+          "tree-component": "INDEXED_INTERFACE",
           "tree-node-item": "INDEXED_INTERFACE",
           "tree-viewer": "INDEXED_INTERFACE"
+        },
+        "slot": {
+          "tree-content": "INDEXED_INTERFACE",
+          "tree-node": "INDEXED_INTERFACE"
         }
       },
       "test": {
         "render": {
           "catalog": "FUNCTION_TEST",
+          "composition": "FUNCTION_TEST",
           "localization": "FUNCTION_TEST"
         },
         "script": {
