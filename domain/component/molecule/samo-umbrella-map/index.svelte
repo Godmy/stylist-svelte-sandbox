@@ -47,7 +47,7 @@
 				name: 'architecture',
 				path: 'modules/architecture',
 				visibility: 'public',
-				domains: ['graph', 'erd', 'idef-zero', 'workspace', 'canvas', 'webgl'],
+				domains: ['graph', 'erd', 'idef', 'workspace', 'canvas', 'webgl'],
 				nested: [],
 				note: 'Diagrams, canvases and modelling surfaces.'
 			},

@@ -3,7 +3,7 @@
  * Checked before every name-based rule of `resolveFamilyIcon`; values are icon registry names.
  */
 export const FAMILY_ICON: Record<string, string> = {
-	idef0: 'idef-zero',
+	idef: 'idef',
 	'turtle-crawl': 'travel',
 	// HTML elements use their visual or semantic role rather than their tag spelling.
 	a: 'link',

@@ -3084,35 +3084,35 @@
         }
       }
     },
-    "idef-zero": {
+    "idef": {
       "component": {
         "atom": {
-          "idef0-connector": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
-          "idef0-function-box": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
-          "idef0-port-label": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT"
+          "idef-connector": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
+          "idef-function-box": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
+          "idef-port-label": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT"
         },
         "molecule": {
-          "idef0-black-box": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
-          "idef0-inputs": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
-          "idef0-outputs": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT"
+          "idef-black-box": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
+          "idef-inputs": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT",
+          "idef-outputs": "DEFINED_RENDERED_REACTIVE_STORY_COMPONENT"
         },
         "organism": {
-          "idef0-decomposition": "DEFINED_REACTIVE_STORY_COMPONENT",
-          "idef0-diagram": "DEFINED_REACTIVE_STORY_COMPONENT"
+          "idef-decomposition": "DEFINED_REACTIVE_STORY_COMPONENT",
+          "idef-diagram": "DEFINED_REACTIVE_STORY_COMPONENT"
         }
       },
       "interface": {
         "recipe": {
-          "idef0-black-box": "INDEXED_INTERFACE",
-          "idef0-connector": "INDEXED_INTERFACE",
-          "idef0-decomposition": "INDEXED_INTERFACE",
-          "idef0-diagram": "INDEXED_INTERFACE",
-          "idef0-function-box": "INDEXED_INTERFACE",
-          "idef0-io": "INDEXED_INTERFACE",
-          "idef0-port-label": "INDEXED_INTERFACE"
+          "idef-black-box": "INDEXED_INTERFACE",
+          "idef-connector": "INDEXED_INTERFACE",
+          "idef-decomposition": "INDEXED_INTERFACE",
+          "idef-diagram": "INDEXED_INTERFACE",
+          "idef-function-box": "INDEXED_INTERFACE",
+          "idef-io": "INDEXED_INTERFACE",
+          "idef-port-label": "INDEXED_INTERFACE"
         },
         "slot": {
-          "idef0": "INDEXED_INTERFACE"
+          "idef": "INDEXED_INTERFACE"
         }
       }
     },
@@ -5228,7 +5228,7 @@
           "html": "INDEX_SVG",
           "icon": "INDEX_SVG",
           "icons": "INDEX_SVG",
-          "idef-zero": "INDEX_SVG",
+          "idef": "INDEX_SVG",
           "image": "INDEX_SVG",
           "image-gallery": "INDEX_SVG",
           "image-with-caption": "INDEX_SVG",

@@ -63,7 +63,7 @@
 			{
 				name: 'architecture',
 				description: 'Diagrams, canvases and modelling surfaces.',
-				examples: ['graph', 'erd', 'idef-zero', 'workspace', 'canvas', 'webgl']
+				examples: ['graph', 'erd', 'idef', 'workspace', 'canvas', 'webgl']
 			},
 			{
 				name: 'sandbox',

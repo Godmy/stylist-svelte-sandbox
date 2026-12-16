@@ -4,11 +4,11 @@ import { FAMILY_ICON } from '$stylist/domain/const/record/family-icon';
 import { isIconName } from '$stylist/svg/function/check/icon-name';
 
 describe('resolveFamilyIcon', () => {
-	const icons = new Set(['button', 'input', 'file-item', 'card', 'idef-zero', 'html', 'type']);
+	const icons = new Set(['button', 'input', 'file-item', 'card', 'idef', 'html', 'type']);
 	const hasIcon = (name: string) => icons.has(name);
 
 	it('prefers the hand-picked table, then the exact name', () => {
-		expect(resolveFamilyIcon('idef0', hasIcon)).toBe('idef-zero');
+		expect(resolveFamilyIcon('idef', hasIcon)).toBe('idef');
 		expect(resolveFamilyIcon('button', hasIcon)).toBe('button');
 		expect(resolveFamilyIcon('SplitButton', hasIcon)).toBe('button');
 	});
@@ -22,7 +22,7 @@ describe('resolveFamilyIcon', () => {
 	it('finds meaningful leading and interior phrases', () => {
 		expect(resolveFamilyIcon('button-composed', hasIcon)).toBe('button');
 		expect(resolveFamilyIcon('compact-file-item-toolbar', hasIcon)).toBe('file-item');
-		expect(resolveFamilyIcon('idef0-decomposition', hasIcon)).toBe('idef-zero');
+		expect(resolveFamilyIcon('idef-decomposition', hasIcon)).toBe('idef');
 		expect(resolveFamilyIcon('button-state-options', hasIcon)).toBe('button');
 	});
 
@@ -54,7 +54,7 @@ describe('resolveFamilyIcon', () => {
 		['file-explorer', 'file-browser'],
 		['chart-legend-band', 'legend-item'],
 		['date-time-range-picker', 'calendar'],
-		['idef0-decomposition', 'idef-zero'],
+		['idef-decomposition', 'idef'],
 		['tea-cart-items', 'cart-summary'],
 		['mathml-mfrac', 'mathml']
 	])('resolves %s to an existing SVG (%s)', (family, icon) => {

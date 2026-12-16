@@ -74,7 +74,7 @@ export function createDomainBuilderComponentState(
 		'../../../../../information/notification/component/**/index.svelte',
 		'../../../../../architecture/graph/component/**/index.svelte',
 		'../../../../../architecture/erd/component/**/index.svelte',
-		'../../../../../architecture/idef-zero/component/**/index.svelte',
+		'../../../../../architecture/idef/component/**/index.svelte',
 		'../../../../../architecture/workspace/component/**/index.svelte',
 		'../../../../../architecture/canvas/component/**/index.svelte',
 		'../../../../../architecture/webgl/component/**/index.svelte',

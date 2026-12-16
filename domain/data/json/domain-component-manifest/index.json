@@ -699,21 +699,21 @@
         ]
       }
     },
-    "idef-zero": {
+    "idef": {
       "component": {
         "atom": [
-          "idef0-connector",
-          "idef0-function-box",
-          "idef0-port-label"
+          "idef-connector",
+          "idef-function-box",
+          "idef-port-label"
         ],
         "molecule": [
-          "idef0-black-box",
-          "idef0-inputs",
-          "idef0-outputs"
+          "idef-black-box",
+          "idef-inputs",
+          "idef-outputs"
         ],
         "organism": [
-          "idef0-decomposition",
-          "idef0-diagram"
+          "idef-decomposition",
+          "idef-diagram"
         ]
       }
     },

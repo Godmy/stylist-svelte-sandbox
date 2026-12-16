@@ -1929,37 +1929,37 @@
       ]
     },
     {
-      "path": "idef-zero/component/molecule/idef0-inputs/index.svelte",
-      "domain": "idef-zero",
+      "path": "idef/component/molecule/idef-inputs/index.svelte",
+      "domain": "idef",
       "joint": "molecule",
-      "family": "idef0-inputs",
+      "family": "idef-inputs",
       "status": "missing-recipe",
-      "expectedRecipe": "RecipeIdef0Inputs",
+      "expectedRecipe": "RecipeIdefInputs",
       "importCount": 4,
       "recipeImports": [
-        "$stylist/idef-zero/interface/recipe/idef0-io"
+        "$stylist/idef/interface/recipe/idef-io"
       ],
       "otherImports": [
         "svelte/elements",
-        "$stylist/idef-zero/component/molecule/idef0-inputs/state.svelte",
-        "$stylist/idef-zero/component/atom/idef0-connector/index.svelte"
+        "$stylist/idef/component/molecule/idef-inputs/state.svelte",
+        "$stylist/idef/component/atom/idef-connector/index.svelte"
       ]
     },
     {
-      "path": "idef-zero/component/molecule/idef0-outputs/index.svelte",
-      "domain": "idef-zero",
+      "path": "idef/component/molecule/idef-outputs/index.svelte",
+      "domain": "idef",
       "joint": "molecule",
-      "family": "idef0-outputs",
+      "family": "idef-outputs",
       "status": "missing-recipe",
-      "expectedRecipe": "RecipeIdef0Outputs",
+      "expectedRecipe": "RecipeIdefOutputs",
       "importCount": 4,
       "recipeImports": [
-        "$stylist/idef-zero/interface/recipe/idef0-io"
+        "$stylist/idef/interface/recipe/idef-io"
       ],
       "otherImports": [
         "svelte/elements",
-        "$stylist/idef-zero/component/molecule/idef0-outputs/state.svelte",
-        "$stylist/idef-zero/component/atom/idef0-connector/index.svelte"
+        "$stylist/idef/component/molecule/idef-outputs/state.svelte",
+        "$stylist/idef/component/atom/idef-connector/index.svelte"
       ]
     },
     {
