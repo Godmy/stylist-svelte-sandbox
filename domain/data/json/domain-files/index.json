@@ -1887,7 +1887,7 @@
     },
     {
       "name": "domain",
-      "fileCount": 457,
+      "fileCount": 458,
       "components": {
         "atoms": 3,
         "molecules": 34,
@@ -1976,7 +1976,7 @@
         },
         {
           "name": "function",
-          "fileCount": 35,
+          "fileCount": 36,
           "joints": [
             {
               "name": "capture",
@@ -1986,7 +1986,7 @@
             {
               "name": "check",
               "entityCount": 1,
-              "fileCount": 1
+              "fileCount": 2
             },
             {
               "name": "clone",
@@ -6155,7 +6155,7 @@
   ],
   "totals": {
     "domains": 54,
-    "files": 7901,
+    "files": 7902,
     "atoms": 301,
     "molecules": 211,
     "organisms": 289,
