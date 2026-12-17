@@ -6,13 +6,15 @@
 	import createDomainSettingsState from '$stylist/domain/component/organism/domain-settings/state.svelte';
 	import { createSwipeDismiss } from '$stylist/domain/function/create/swipe-dismiss';
 	import TopAppBar from '$stylist/navigation/component/organism/top-app-bar/index.svelte';
+	import { PLAYGROUND_DEFAULTS } from '$stylist/domain/const/object/playground-defaults';
 
 	let {
 		open = false,
 		modal = false,
 		navigation,
 		displaySettings,
-		iconSizes = $bindable({ module: 32, domain: 32, cluster: 24, joint: 24, search: 24 }),
+		iconSizes = $bindable({ ...PLAYGROUND_DEFAULTS.iconSizes }),
+		componentMode = $bindable(PLAYGROUND_DEFAULTS.componentMode),
 		onClose,
 		class: className = ''
 	}: RecipeDomainSettings = $props();
@@ -94,6 +96,14 @@
 			{#if navigation || displaySettings}
 				<h2 class="domain-settings-heading">Domain settings</h2>
 			{/if}
+			<section class="icon-settings" aria-labelledby="{id}-navigator">
+				<h3 id="{id}-navigator">Navigator</h3>
+				<label class="mode-control" for="{id}-component-mode">
+					<input id="{id}-component-mode" type="checkbox" bind:checked={componentMode} />
+					<span>Component mode</span>
+				</label>
+				<p>Hides the cluster and joint panels and lists component joints from page to atom.</p>
+			</section>
 			<section class="icon-settings" aria-labelledby="{id}-icons">
 				<h3 id="{id}-icons">Panel icon sizes</h3>
 				<p>Adjust each navigation panel independently.</p>
@@ -119,8 +129,7 @@
 				<button
 					type="button"
 					class="reset-icons"
-					onclick={() =>
-						(iconSizes = { module: 32, domain: 32, cluster: 24, joint: 24, search: 24 })}
+					onclick={() => (iconSizes = { ...PLAYGROUND_DEFAULTS.iconSizes })}
 				>
 					Reset icon sizes
 				</button>
@@ -242,6 +251,19 @@
 
 	.icon-size-control span {
 		text-transform: capitalize;
+	}
+
+	.mode-control {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		font-size: 0.82rem;
+		cursor: pointer;
+	}
+
+	.mode-control input {
+		margin: 0;
+		accent-color: var(--color-primary-500);
 	}
 
 	.icon-size-control input {

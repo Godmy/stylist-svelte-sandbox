@@ -75,6 +75,7 @@ export {
 } from './const';
 export {
 	captureElementImage,
+	checkLoopbackHost,
 	cloneStyledElement,
 	countDomainStories,
 	createClusterToolbarItems,

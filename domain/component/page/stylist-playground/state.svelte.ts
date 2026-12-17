@@ -9,11 +9,14 @@ import type { RecipeDomainSettings } from '$stylist/domain/interface/recipe/doma
 import { countDomainStories } from '$stylist/domain/function/count/stories';
 import { MediaQuery } from 'svelte/reactivity';
 import type { TypeDomainScreen } from '$stylist/domain/type/alias/domain-screen';
+import { PLAYGROUND_DEFAULTS } from '$stylist/domain/const/object/playground-defaults';
+import { expandComponentTree } from '$stylist/domain/function/transform/expand-component-tree';
+import { resolvePlaygroundEntity } from '$stylist/domain/function/resolve/playground-entity';
 /** Reactive behavior of stylist-playground; props are read lazily when needed. */
 export function createStylistPlaygroundState(
 	getProps: () => Pick<
 		RecipeStylistPlayground,
-		'tree' | 'initialScreen' | 'route' | 'onNavigate' | 'reports'
+		'tree' | 'initialScreen' | 'route' | 'onNavigate' | 'reports' | 'startEntity'
 	> & {
 		tree: Exclude<RecipeStylistPlayground['tree'], undefined>;
 		initialScreen: Exclude<RecipeStylistPlayground['initialScreen'], undefined>;
@@ -21,6 +24,7 @@ export function createStylistPlaygroundState(
 ) {
 	function createStylistPlaygroundState(getProps: () => RecipeStylistPlayground) {
 		const props = $derived(getProps());
+		const expandedTree = $derived(expandComponentTree(props.tree ?? {}));
 		const mobile = new MediaQuery('(max-width: 840px)');
 		let currentScreen = $state<TypeDomainScreen>(getProps().initialScreen ?? DOMAIN_SCREEN.LANDING);
 		let storyDevice = $state<DeviceFrameViewport>('desktop');
@@ -34,39 +38,88 @@ export function createStylistPlaygroundState(
 		let selectedStoryPath = $state('');
 		let catalogVisited = $state(getProps().initialScreen === DOMAIN_SCREEN.COMPONENTS);
 		let settingsReturnRoute = '/';
+		// The explorer is rebuilt only when the address comes from outside it (link, history, search).
+		let explorerKey = $state(0);
+		let explorerPath = '';
+		let lastPlaygroundPath = '';
+		let appliedRoute = '';
+		// Canonical address to put in place of the current one once the host router is ready.
+		let pendingReplace = $state('');
+		const base = PLAYGROUND_DEFAULTS.route;
+
+		function toRoute(entityPath: string) {
+			return entityPath ? `${base}/${entityPath}` : base;
+		}
 
 		function applyRoute(route: string) {
+			if (route === appliedRoute) return;
+			appliedRoute = route;
 			const url = new URL(route, 'https://stylist.invalid');
 			const path = url.pathname.replace(/\/$/, '') || '/';
 			isSettingsOpen = path === '/settings';
 			if (isSettingsOpen) return;
 			settingsReturnRoute = route;
+			const playground = path === base || path.startsWith(`${base}/`);
 			currentScreen =
 				path === '/components'
 					? DOMAIN_SCREEN.COMPONENTS
-					: path === '/playground'
+					: playground
 						? DOMAIN_SCREEN.DOMAIN
 						: path === '/about'
 							? DOMAIN_SCREEN.HOW_IT_WORKS
 							: path === '/reports' && props.reports
 								? DOMAIN_SCREEN.REPORTS
 								: DOMAIN_SCREEN.LANDING;
-			selectedStoryPath =
-				path === '/playground' ? url.searchParams.get('component') || 'html/component/atom/h1' : '';
 			if (currentScreen === DOMAIN_SCREEN.COMPONENTS) catalogVisited = true;
+			if (!playground) {
+				selectedStoryPath = '';
+				return;
+			}
+			// `/playground/<domain>/<cluster>/<joint>/<family>`; `?component=` is the former form.
+			const requested =
+				decodeURIComponent(path.slice(base.length).replace(/^\/+/, '')) ||
+				url.searchParams.get('component') ||
+				props.startEntity ||
+				PLAYGROUND_DEFAULTS.startEntity;
+			const canonical =
+				resolvePlaygroundEntity(expandedTree, { address: requested }) ??
+				resolvePlaygroundEntity(expandedTree, { address: PLAYGROUND_DEFAULTS.startEntity }) ??
+				requested;
+			if (canonical !== explorerPath) explorerKey += 1;
+			selectedStoryPath = canonical;
+			lastPlaygroundPath = canonical;
+			// Bare, former or misspelled addresses are replaced by the canonical one in place.
+			pendingReplace = path !== toRoute(canonical) || url.search ? toRoute(canonical) : '';
 		}
 
 		if (getProps().route) applyRoute(getProps().route!);
 		$effect(() => {
 			if (props.route) applyRoute(props.route);
 		});
+		$effect(() => {
+			if (!pendingReplace) return;
+			const route = pendingReplace;
+			pendingReplace = '';
+			navigate(route, true);
+		});
 
-		function navigate(route: string) {
+		function navigate(route: string, replace = false) {
 			if (props.onNavigate) {
-				if (route !== props.route) props.onNavigate(route);
+				if (route !== props.route) props.onNavigate(route, { replace });
 			} else {
 				applyRoute(route);
-				if (typeof window !== 'undefined') window.scrollTo({ top: 0 });
+				if (typeof window !== 'undefined' && !replace) window.scrollTo({ top: 0 });
+			}
+		}
+
+		/** The explorer reports every selection; the address follows it as a new history entry. */
+		function handleExplorerSelection(entityPath: string) {
+			if (!entityPath || currentScreen !== DOMAIN_SCREEN.DOMAIN || isSettingsOpen) return;
+			explorerPath = entityPath;
+			lastPlaygroundPath = entityPath;
+			if (entityPath !== selectedStoryPath) {
+				selectedStoryPath = entityPath;
+				navigate(toRoute(entityPath));
 			}
 		}
 
@@ -74,10 +127,10 @@ export function createStylistPlaygroundState(
 			navigate('/components');
 		}
 		function openStory(path: string) {
-			navigate('/playground?component=' + encodeURIComponent(path));
+			navigate(toRoute(path));
 		}
 		function handleDomainToggle() {
-			navigate('/playground');
+			navigate(toRoute(lastPlaygroundPath));
 		}
 		function handleLandingToggle() {
 			navigate('/');
@@ -130,6 +183,10 @@ export function createStylistPlaygroundState(
 			get selectedStoryPath(): typeof selectedStoryPath {
 				return selectedStoryPath;
 			},
+			get explorerKey(): typeof explorerKey {
+				return explorerKey;
+			},
+			handleExplorerSelection,
 			handleComponentsToggle,
 			openStory,
 			handleDomainToggle,
@@ -143,50 +200,51 @@ export function createStylistPlaygroundState(
 	}
 	const props = $derived(getProps());
 	const screenState = createStylistPlaygroundState(() => ({
+		tree: props['tree'],
 		initialScreen: props['initialScreen'],
 		route: props['route'],
 		onNavigate: props['onNavigate'],
-		reports: props['reports']
+		reports: props['reports'],
+		startEntity: props['startEntity']
 	}));
 	const catalog = createStylistPreviewCatalogState(() => props['tree']);
 	const selectedStory = $derived(screenState.selectedStoryPath.split('/'));
 	let iconSizes = $state<NonNullable<RecipeDomainSettings['iconSizes']>>({
-		module: 32,
-		domain: 32,
-		cluster: 24,
-		joint: 24,
-		search: 24
+		...PLAYGROUND_DEFAULTS.iconSizes
 	});
-	let iconSizesLoaded = $state(false);
+	let componentMode = $state<boolean>(PLAYGROUND_DEFAULTS.componentMode);
+	let settingsLoaded = $state(false);
+	const storage = PLAYGROUND_DEFAULTS.storage;
 	onMount(() => {
 		if (window.matchMedia('(max-width: 840px)').matches) storyWidths.mobile = window.innerWidth;
 		try {
-			const saved = JSON.parse(localStorage.getItem('stylist-domain-icon-sizes') ?? 'null');
+			const saved = JSON.parse(localStorage.getItem(storage.iconSizes) ?? 'null');
 			for (const key of ['module', 'domain', 'cluster', 'joint', 'search'] as const) {
 				const size = saved?.[key];
 				if (typeof size === 'number' && Number.isInteger(size) && size >= 12 && size <= 32) {
 					iconSizes[key] = size;
 				}
 			}
+			const mode = localStorage.getItem(storage.componentMode);
+			if (mode === 'true' || mode === 'false') componentMode = mode === 'true';
 		} catch {
 			// Storage can be unavailable or contain an outdated value.
 		}
-		iconSizesLoaded = true;
+		settingsLoaded = true;
 	});
 	$effect(() => {
-		if (!iconSizesLoaded) return;
-		const saved = JSON.stringify(iconSizes);
+		if (!settingsLoaded) return;
+		const savedSizes = JSON.stringify(iconSizes);
+		const savedMode = String(componentMode);
 		try {
-			localStorage.setItem('stylist-domain-icon-sizes', saved);
+			localStorage.setItem(storage.iconSizes, savedSizes);
+			localStorage.setItem(storage.componentMode, savedMode);
 		} catch {
-			// Resizing still works when browser storage is unavailable.
+			// Settings still work when browser storage is unavailable.
 		}
 	});
 	let storyWidths = $state<Record<DeviceFrameViewport, number | null>>({
-		mobile: 375,
-		tablet: 768,
-		desktop: 1440,
-		fullscreen: null
+		...PLAYGROUND_DEFAULTS.storyWidths
 	});
 	let deviceViewportVisible = $state(false);
 	const storyModuleCount = $derived(countDomainStories(props['tree']));
@@ -213,6 +271,12 @@ export function createStylistPlaygroundState(
 		},
 		set iconSizes(__nextValue: typeof iconSizes) {
 			iconSizes = __nextValue;
+		},
+		get componentMode(): typeof componentMode {
+			return componentMode;
+		},
+		set componentMode(__nextValue: typeof componentMode) {
+			componentMode = __nextValue;
 		},
 		get storyWidths(): typeof storyWidths {
 			return storyWidths;

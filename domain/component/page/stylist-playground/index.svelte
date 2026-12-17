@@ -10,17 +10,19 @@
 	import type { RecipeStylistPlayground } from '$stylist/domain/interface/recipe/stylist-playground';
 
 	import createStylistPlaygroundState from '$stylist/domain/component/page/stylist-playground/state.svelte';
+	import { PLAYGROUND_DEFAULTS } from '$stylist/domain/const/object/playground-defaults';
 
 	let {
 		tree = {},
 		initialScreen = DOMAIN_SCREEN.LANDING,
 		route,
 		onNavigate,
+		startEntity,
 		reports,
 		initialDomain,
 		initialCluster,
 		initialJoint,
-		initialPreviewMode,
+		initialPreviewMode = PLAYGROUND_DEFAULTS.previewMode,
 		class: className = ''
 	}: RecipeStylistPlayground = $props();
 
@@ -29,7 +31,8 @@
 		initialScreen: initialScreen,
 		route: route,
 		onNavigate: onNavigate,
-		reports: reports
+		reports: reports,
+		startEntity: startEntity
 	}));
 </script>
 
@@ -78,7 +81,7 @@
 	{#if state.screenState.currentScreen === DOMAIN_SCREEN.DOMAIN}
 		{#await state.loadDomainExplorer() then module}
 			{@const DomainExplorer = module.default}
-			{#key state.screenState.selectedStoryPath}
+			{#key state.screenState.explorerKey}
 				<DomainExplorer
 					{tree}
 					initialDomain={state.selectedStory[0] || initialDomain}
@@ -86,6 +89,9 @@
 					initialJoint={state.selectedStory[2] || initialJoint}
 					initialEntityPath={state.screenState.selectedStoryPath || undefined}
 					initialPreviewMode={state.screenState.selectedStoryPath ? 'story' : initialPreviewMode}
+					componentMode={state.componentMode}
+					onSelectionChange={(selection) =>
+						state.screenState.handleExplorerSelection(selection.entityPath)}
 					storyWidth={state.storyWidths[state.screenState.storyDevice]}
 					bind:storyDevice={state.screenState.storyDevice}
 					bind:fullscreen={state.screenState.fullscreen}
@@ -165,6 +171,7 @@
 			displaySettings={(state.screenState.mobile ? displaySettings : undefined) as
 				Snippet | undefined}
 			bind:iconSizes={state.iconSizes}
+			bind:componentMode={state.componentMode}
 			onClose={state.screenState.closeSettings}
 		/>
 	{/await}

@@ -9,6 +9,8 @@ export interface RecipeDomainSettings extends ComputeIntersectAll<
 			open?: boolean;
 			modal?: boolean;
 			iconSizes?: Record<'module' | 'domain' | 'cluster' | 'joint' | 'search', number>;
+			/** Component mode (`bind:componentMode`): the navigator hides cluster and joint panels. */
+			componentMode?: boolean;
 			onClose?: () => void;
 			class?: string;
 		}

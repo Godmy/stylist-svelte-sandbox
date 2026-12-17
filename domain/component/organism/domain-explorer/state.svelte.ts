@@ -6,6 +6,8 @@ import type { RecipeDomainExplorer } from '$stylist/domain/interface/recipe/doma
 import { MediaQuery } from 'svelte/reactivity';
 import type { TreeNode } from '$stylist/tree/type/object/tree-node';
 import { expandComponentTree } from '$stylist/domain/function/transform/expand-component-tree';
+import { resolvePlaygroundEntity } from '$stylist/domain/function/resolve/playground-entity';
+import { PLAYGROUND_DEFAULTS } from '$stylist/domain/const/object/playground-defaults';
 /** Reactive behavior of domain-explorer; props are read lazily when needed. */
 export function createDomainPageState(
 	getProps: () => Pick<
@@ -18,6 +20,7 @@ export function createDomainPageState(
 		| 'initialPreviewMode'
 		| 'onSelectionChange'
 		| 'deviceViewportVisible'
+		| 'componentMode'
 	> & { deviceViewportVisible: Exclude<RecipeDomainExplorer['deviceViewportVisible'], undefined> }
 ) {
 	type PreviewMode = 'file' | 'markdown' | 'story' | 'json-tree' | 'di';
@@ -31,6 +34,8 @@ export function createDomainPageState(
 		| 'initialEntityPath'
 	> {
 		storyModules: Record<string, () => Promise<StoryModule>>;
+		/** Last entity per scope (`domain`, `domain/cluster`, `domain/cluster/joint`, `module:<name>`). */
+		remembered: Record<string, string>;
 	}
 	interface SearchDomainEntry {
 		id: string;
@@ -94,6 +99,18 @@ export function createDomainPageState(
 		const activeJointNode = $derived(activeClusterNode?.joints.find((j) => j.name === activeJoint));
 		const availableJointNames = $derived(activeClusterNode?.joints.map((j) => j.name) ?? []);
 		const entities = $derived(activeJointNode?.entities ?? []);
+		// Inside `component` the list is named after its joint instead of `Entities`.
+		const listLabel = $derived(activeCluster === 'component' ? activeJoint : undefined);
+		const componentJoints: readonly string[] = PLAYGROUND_DEFAULTS.componentJoints;
+		// Component mode lists every component joint of the domain, largest first.
+		const entityGroups = $derived.by(() => {
+			const joints = activeDomainNode?.clusters.find((c) => c.name === 'component')?.joints ?? [];
+			const rank = (name: string) =>
+				componentJoints.includes(name) ? componentJoints.indexOf(name) : componentJoints.length;
+			return [...joints]
+				.sort((a, b) => rank(a.name) - rank(b.name))
+				.map((joint) => ({ label: joint.name, entities: joint.entities }));
+		});
 		const activeEntity = $derived(entities.find((e) => e.path === activeEntityPath));
 		const markdownFile = $derived(
 			activeEntity?.files.find((f) => f.name === 'readme.md') ??
@@ -355,22 +372,57 @@ export function createDomainPageState(
 				});
 		});
 
-		function handleDomainSelect(name: string) {
-			activeDomain = name;
+		/** Opens an entity by its address `<domain>/<cluster>/<joint>/<family>`. */
+		function openEntity(path: string) {
+			const [domain, cluster, joint] = path.split('/');
+			const entity = tree
+				.find((d) => d.name === domain)
+				?.clusters.find((c) => c.name === cluster)
+				?.joints.find((j) => j.name === joint)
+				?.entities.find((e) => e.path === path);
+			if (!entity) return false;
+			activeDomain = domain;
+			activeCluster = cluster;
+			activeJoint = joint;
+			activeFilePath = '';
+			handleEntitySelect(path, entity.files);
+			return true;
+		}
+
+		/** Navigator switch: the last entity of the scope, then its configured default, then the first one. */
+		function openScope(scope: { domain: string; cluster?: string; joint?: string }) {
+			const target = resolvePlaygroundEntity(tree, scope, {
+				remembered: input.remembered,
+				defaults: PLAYGROUND_DEFAULTS.domainEntities,
+				componentJoints
+			});
+			if (target && openEntity(target)) return;
+			activeDomain = scope.domain;
+			if (scope.cluster) activeCluster = scope.cluster;
+			if (scope.joint) activeJoint = scope.joint;
 			activeEntityPath = '';
 			activeFilePath = '';
+		}
+
+		function handleModuleSelect(name: string, domains: readonly string[]) {
+			const remembered = input.remembered[`module:${name}`];
+			const configured = (PLAYGROUND_DEFAULTS.moduleDomains as Record<string, string>)[name];
+			const domain = [remembered, configured, domains[0]].find(
+				(candidate) => candidate && domains.includes(candidate)
+			);
+			if (domain) handleDomainSelect(domain);
+		}
+
+		function handleDomainSelect(name: string) {
+			openScope({ domain: name });
 		}
 
 		function handleClusterSelect(name: string) {
-			activeCluster = name;
-			activeEntityPath = '';
-			activeFilePath = '';
+			openScope({ domain: activeDomain, cluster: name });
 		}
 
 		function handleJointSelect(name: string) {
-			activeJoint = name;
-			activeEntityPath = '';
-			activeFilePath = '';
+			openScope({ domain: activeDomain, cluster: activeCluster, joint: name });
 		}
 
 		function handleEntitySelect(
@@ -472,9 +524,18 @@ export function createDomainPageState(
 				drawerOpen = false;
 			},
 			selectNavigationEntity(path: string) {
-				handleEntitySelect(path);
+				// Component mode lists several joints at once, so the entity may sit in another joint.
+				if (!openEntity(path)) handleEntitySelect(path);
 				drawerOpen = false;
 			},
+			get listLabel(): typeof listLabel {
+				return listLabel;
+			},
+			get entityGroups(): typeof entityGroups {
+				return entityGroups;
+			},
+			handleModuleSelect,
+			openScope,
 			get activeDomain(): typeof activeDomain {
 				return activeDomain;
 			},
@@ -601,11 +662,26 @@ export function createDomainPageState(
 			load
 		])
 	);
+	const storageKey = PLAYGROUND_DEFAULTS.storage.lastEntities;
+	const remembered: Record<string, string> = {};
+	if (typeof localStorage !== 'undefined') {
+		try {
+			const saved = JSON.parse(localStorage.getItem(storageKey) ?? 'null');
+			if (saved && typeof saved === 'object') {
+				for (const [key, value] of Object.entries(saved)) {
+					if (typeof value === 'string') remembered[key] = value;
+				}
+			}
+		} catch {
+			// Storage can be unavailable or contain an outdated value.
+		}
+	}
 	// The tree and initial* props seed the explorer once; later navigation is internal state.
 	const s = untrack(() =>
 		createDomainPageState({
 			tree: props['tree'],
 			storyModules,
+			remembered,
 			initialDomain: props['initialDomain'],
 			initialCluster: props['initialCluster'],
 			initialJoint: props['initialJoint'],
@@ -619,6 +695,26 @@ export function createDomainPageState(
 			entry.domains.includes(s.activeDomain)
 		)?.name
 	);
+	const domainModule = (domain: string) =>
+		resolveModuleGroup(registries['/modules.json'] ?? {}, s.availableDomainNames).find((entry) =>
+			entry.domains.includes(domain)
+		)?.name;
+	// Remembers the last entity of every scope it belongs to, and the last domain of its module.
+	$effect(() => {
+		const path = s.activeEntityPath;
+		const [domain, cluster, joint] = path.split('/');
+		if (!path || !joint) return;
+		remembered[domain] = path;
+		remembered[`${domain}/${cluster}`] = path;
+		remembered[`${domain}/${cluster}/${joint}`] = path;
+		const module = untrack(() => domainModule(domain));
+		if (module) remembered[`module:${module}`] = domain;
+		try {
+			localStorage.setItem(storageKey, JSON.stringify(remembered));
+		} catch {
+			// Navigation still works when browser storage is unavailable.
+		}
+	});
 	$effect(() => {
 		props['onSelectionChange']?.({
 			domain: s.activeDomain,
@@ -639,6 +735,12 @@ export function createDomainPageState(
 		},
 		get activeModule(): typeof activeModule {
 			return activeModule;
+		},
+		get componentMode(): boolean {
+			return props['componentMode'] ?? false;
+		},
+		get modules() {
+			return resolveModuleGroup(registries['/modules.json'] ?? {}, s.availableDomainNames);
 		}
 	};
 }

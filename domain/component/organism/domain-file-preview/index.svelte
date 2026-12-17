@@ -3,7 +3,7 @@
 	import type { Component } from 'svelte';
 	import MarkdownRenderer from '$stylist/domain/component/organism/markdown-renderer/index.svelte';
 	import JsonTreeViewer from '$stylist/domain/component/molecule/json-tree-viewer/index.svelte';
-	import FlatTree from '$stylist/tree/component/molecule/flat-tree/index.svelte';
+	import Concept from '$stylist/tree/component/molecule/concept/index.svelte';
 	import StoryControls from '$stylist/domain/component/molecule/story-controls/index.svelte';
 
 	import type { RecipeDomainFilePreview } from '$stylist/domain/interface/recipe/domain-file-preview';
@@ -230,7 +230,7 @@
 				{:else if dependencyItems.length === 0}
 					<p class="dependency-empty">No dependencies found for this component.</p>
 				{:else}
-					<FlatTree
+					<Concept
 						nodes={dependencyTreeNodes}
 						selectedId={selectedDependencyKey}
 						onSelect={(node) => onDependencySelect?.(node.id)}

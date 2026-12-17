@@ -1887,7 +1887,7 @@
     },
     {
       "name": "domain",
-      "fileCount": 454,
+      "fileCount": 457,
       "components": {
         "atoms": 3,
         "molecules": 34,
@@ -1898,7 +1898,7 @@
       "clusters": [
         {
           "name": "component",
-          "fileCount": 217,
+          "fileCount": 218,
           "joints": [
             {
               "name": "atom",
@@ -1908,7 +1908,7 @@
             {
               "name": "molecule",
               "entityCount": 34,
-              "fileCount": 133
+              "fileCount": 134
             },
             {
               "name": "organism",
@@ -1976,12 +1976,17 @@
         },
         {
           "name": "function",
-          "fileCount": 34,
+          "fileCount": 35,
           "joints": [
             {
               "name": "capture",
               "entityCount": 1,
               "fileCount": 2
+            },
+            {
+              "name": "check",
+              "entityCount": 1,
+              "fileCount": 1
             },
             {
               "name": "clone",
@@ -2048,7 +2053,7 @@
         },
         {
           "name": "test",
-          "fileCount": 25,
+          "fileCount": 26,
           "joints": [
             {
               "name": "render",
@@ -2057,8 +2062,8 @@
             },
             {
               "name": "unit",
-              "entityCount": 11,
-              "fileCount": 11
+              "entityCount": 12,
+              "fileCount": 12
             }
           ]
         },
@@ -6150,7 +6155,7 @@
   ],
   "totals": {
     "domains": 54,
-    "files": 7898,
+    "files": 7901,
     "atoms": 301,
     "molecules": 211,
     "organisms": 289,

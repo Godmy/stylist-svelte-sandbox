@@ -13,12 +13,26 @@
 <SearchOverlay
 	bind:open={state.open}
 	bind:query={state.query}
-	placeholder="Search domain entities..."
+	placeholder="Search modules, domains, entities..."
 	class="c-domain-search {props.class ?? ''}"
+	onkeydown={state.handleKeydown}
 >
 	{#snippet results()}
 		<div class="c-domain-search__results" role="listbox" aria-label="Search results">
-			{#if state.filteredEntries.length === 0}
+			{#each state.filteredScopes as scope (`${scope.kind}:${scope.name}`)}
+				<HtmlButton
+					type="button"
+					class="c-domain-search__result c-domain-search__scope"
+					role="option"
+					aria-selected="false"
+					title={`Open ${scope.kind} ${scope.name}`}
+					onclick={() => state.handleScopeSelect(scope)}
+				>
+					<span class="c-domain-search__kind">{scope.kind}</span>
+					<span>{scope.name}</span>
+				</HtmlButton>
+			{/each}
+			{#if state.filteredEntries.length === 0 && state.filteredScopes.length === 0}
 				<p class="c-domain-search__empty">No matching entities.</p>
 			{:else}
 				{#each state.filteredEntries as entry (entry.id)}
@@ -87,6 +101,20 @@
 		:where(.c-domain-search__result:hover) {
 			border-color: var(--color-border-primary, GrayText);
 			background: var(--color-background-secondary, Canvas);
+		}
+		:where(.c-domain-search__scope) {
+			display: flex;
+			gap: var(--space-2, 0.5rem);
+			align-items: baseline;
+			padding: var(--space-2, 0.5rem) var(--space-2, 0.5rem);
+			font-family: var(--font-mono, monospace);
+			font-size: var(--font-size-3, 0.75rem);
+		}
+		:where(.c-domain-search__kind) {
+			color: var(--color-text-secondary, GrayText);
+			text-transform: uppercase;
+			font-size: 0.65rem;
+			letter-spacing: 0.08em;
 		}
 		:where(.c-domain-search__result .c-taxonomy-breadcrumbs) {
 			inline-size: 100%;

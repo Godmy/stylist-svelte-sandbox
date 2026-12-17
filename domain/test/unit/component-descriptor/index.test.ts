@@ -8,16 +8,22 @@ describe('resolveComponentDescriptor', () => {
 			tree: {
 				component: {
 					molecule: {
-						'flat-tree': 'DEFINED_STORY_COMPONENT',
+						concept: 'DEFINED_REACTIVE_STORY_COMPONENT',
 						'tree-composite': 'DEFINED_RENDERED_REACTIVE_STORY_COMPONENT'
 					}
 				},
-				interface: { recipe: { tree: 'INDEXED_INTERFACE', 'tree-component': 'INDEXED_INTERFACE' } }
+				interface: {
+					recipe: {
+						concept: 'INDEXED_INTERFACE',
+						tree: 'INDEXED_INTERFACE',
+						'tree-component': 'INDEXED_INTERFACE'
+					}
+				}
 			}
 		};
 		expect(
-			resolveComponentDescriptor(tree, 'tree/component/molecule/flat-tree')?.recipeTypePath
-		).toBe('tree/interface/recipe/tree/index.ts');
+			resolveComponentDescriptor(tree, 'tree/component/molecule/concept')?.recipeTypePath
+		).toBe('tree/interface/recipe/concept/index.ts');
 		expect(
 			resolveComponentDescriptor(tree, 'tree/component/molecule/tree-composite')?.recipeTypePath
 		).toBe('tree/interface/recipe/tree-component/index.ts');

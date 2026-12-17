@@ -20,6 +20,7 @@
 		initialEntityPath,
 		initialPreviewMode,
 		onSelectionChange,
+		componentMode = false,
 		storyDevice = $bindable('desktop'),
 		storyWidth,
 		fullscreen = $bindable(false),
@@ -35,6 +36,7 @@
 		initialEntityPath: initialEntityPath,
 		initialPreviewMode: initialPreviewMode,
 		onSelectionChange: onSelectionChange,
+		componentMode: componentMode,
 		get deviceViewportVisible() {
 			return deviceViewportVisible;
 		},
@@ -57,7 +59,11 @@
 		availableClusters={state.s.availableClusterNames}
 		availableJoints={state.s.availableJointNames}
 		entities={state.s.entities}
+		listLabel={state.s.listLabel}
+		componentMode={state.componentMode}
+		entityGroups={state.s.entityGroups.length > 0 ? state.s.entityGroups : undefined}
 		activeEntityPath={state.s.activeEntityPath}
+		onModuleSelect={state.s.handleModuleSelect}
 		onDomainSelect={state.s.handleDomainSelect}
 		onClusterSelect={state.s.handleClusterSelect}
 		onJointSelect={state.s.handleJointSelect}
@@ -118,6 +124,16 @@
 					/>
 					<DomainSearch
 						entries={state.s.searchEntries}
+						scopes={[
+							...state.modules.map((module) => ({ kind: 'module' as const, name: module.name })),
+							...state.s.availableDomainNames.map((name) => ({ kind: 'domain' as const, name }))
+						]}
+						onScopeSelect={(scope) => {
+							const module = state.modules.find((entry) => entry.name === scope.name);
+							if (scope.kind === 'module' && module)
+								state.s.handleModuleSelect(module.name, module.domains);
+							else state.s.handleDomainSelect(scope.name);
+						}}
 						currentPath={[
 							state.s.activeDomain,
 							state.s.activeCluster,

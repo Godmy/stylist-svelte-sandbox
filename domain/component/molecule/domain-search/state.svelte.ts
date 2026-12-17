@@ -38,6 +38,22 @@ export function createDomainSearchState(getProps: () => RecipeDomainSearch) {
 			.map((item) => item.entry);
 	});
 
+	// Modules and domains whose name starts with the query, listed above the entities.
+	const filteredScopes = $derived.by(() => {
+		const normalizedQuery = query.trim().toLowerCase();
+		if (!normalizedQuery) return [];
+		return (props.scopes ?? [])
+			.filter((scope) => scope.name.toLowerCase().startsWith(normalizedQuery))
+			.sort(
+				(left, right) =>
+					Number(right.name.toLowerCase() === normalizedQuery) -
+						Number(left.name.toLowerCase() === normalizedQuery) ||
+					(left.kind === right.kind ? 0 : left.kind === 'module' ? -1 : 1) ||
+					left.name.localeCompare(right.name)
+			)
+			.slice(0, 6);
+	});
+
 	function closeSearch(): void {
 		open = false;
 		query = '';
@@ -46,6 +62,32 @@ export function createDomainSearchState(getProps: () => RecipeDomainSearch) {
 	function handleSelect(entryId: string): void {
 		props.onSelect?.(entryId);
 		closeSearch();
+	}
+
+	function handleScopeSelect(scope: { kind: 'module' | 'domain'; name: string }): void {
+		props.onScopeSelect?.(scope);
+		closeSearch();
+	}
+
+	/** Enter: a module or domain named in full opens its default address, otherwise the best match. */
+	function handleKeydown(event: KeyboardEvent): void {
+		if (event.key !== 'Enter' || event.isComposing || !query.trim()) return;
+		const normalizedQuery = query.trim().toLowerCase();
+		const scope =
+			(props.scopes ?? []).find(
+				(candidate) => candidate.kind === 'module' && candidate.name.toLowerCase() === normalizedQuery
+			) ??
+			(props.scopes ?? []).find((candidate) => candidate.name.toLowerCase() === normalizedQuery);
+		if (scope) {
+			event.preventDefault();
+			handleScopeSelect(scope);
+			return;
+		}
+		const entry = filteredEntries[0];
+		if (entry) {
+			event.preventDefault();
+			handleSelect(entry.id);
+		}
 	}
 
 	async function handleCopyPath(): Promise<void> {
@@ -75,7 +117,12 @@ export function createDomainSearchState(getProps: () => RecipeDomainSearch) {
 		get filteredEntries() {
 			return filteredEntries;
 		},
+		get filteredScopes() {
+			return filteredScopes;
+		},
 		handleSelect,
+		handleScopeSelect,
+		handleKeydown,
 		handleCopyPath
 	};
 }

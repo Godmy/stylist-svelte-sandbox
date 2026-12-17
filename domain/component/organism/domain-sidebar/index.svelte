@@ -15,8 +15,12 @@
 		availableClusters,
 		availableJoints,
 		entities = [],
+		listLabel,
+		componentMode = false,
+		entityGroups,
 		activeEntityPath,
 		draggableEntities = false,
+		onModuleSelect,
 		onDomainSelect,
 		onClusterSelect,
 		onJointSelect,
@@ -33,7 +37,7 @@
 </script>
 
 <aside class="c-domain-sidebar {className}" aria-label="Taxonomy">
-	<div class="sidebar-grid">
+	<div class="sidebar-grid" class:component-mode={componentMode && !!entityGroups}>
 		<nav class="module-toolbar" aria-label="Modules">
 			{#each state.modules as module (module.name)}
 				<button
@@ -43,7 +47,9 @@
 					aria-current={state.activeModule === module.name ? 'page' : undefined}
 					class:active={state.activeModule === module.name}
 					onclick={() => {
-						if (state.activeModule !== module.name) onDomainSelect?.(module.domains[0]);
+						if (state.activeModule === module.name) return;
+						if (onModuleSelect) onModuleSelect(module.name, module.domains);
+						else onDomainSelect?.(module.domains[0]);
 					}}
 				>
 					{@html state.moduleIcons[`../../../data/icon/module/${module.name}.svg`] ??
@@ -60,22 +66,26 @@
 			onSelect={onDomainSelect}
 		/>
 
-		<ClusterToolbar
-			active={activeCluster}
-			{availableClusters}
-			showLabel={false}
-			onSelect={onClusterSelect}
-		/>
+		{#if !(componentMode && entityGroups)}
+			<ClusterToolbar
+				active={activeCluster}
+				{availableClusters}
+				showLabel={false}
+				onSelect={onClusterSelect}
+			/>
 
-		<JointToolbar
-			active={activeJoint}
-			{availableJoints}
-			showLabel={false}
-			onSelect={onJointSelect}
-		/>
+			<JointToolbar
+				active={activeJoint}
+				{availableJoints}
+				showLabel={false}
+				onSelect={onJointSelect}
+			/>
+		{/if}
 
 		<DomainList
 			{entities}
+			label={listLabel}
+			groups={componentMode ? entityGroups : undefined}
 			activePath={activeEntityPath}
 			draggable={draggableEntities}
 			onSelect={onEntitySelect}
@@ -134,6 +144,10 @@
 		min-height: 0;
 		min-width: 0;
 		contain: inline-size;
+	}
+	/* Component mode: without cluster and joint rows the list takes the whole column. */
+	.sidebar-grid.component-mode :global(.c-domain-list) {
+		grid-row: 1 / span 3;
 	}
 	.sidebar-grid :global(.c-icon-toolbar .toolbar-btn) {
 		width: calc(var(--taxonomy-icon-size, 16px) + 12px);

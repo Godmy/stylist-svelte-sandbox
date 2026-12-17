@@ -10,8 +10,15 @@ export interface RecipeDomainSidebar extends ComputeIntersectAll<
 			availableClusters?: readonly string[];
 			availableJoints?: readonly string[];
 			entities?: SlotDomainEntity[];
+			/** Header label of the entity list, for example the active joint. */
+			listLabel?: string;
+			/** Component mode: no cluster and joint panels; `entityGroups` are listed instead. */
+			componentMode?: boolean;
+			entityGroups?: { label: string; entities: SlotDomainEntity[] }[];
 			activeEntityPath?: string;
 			draggableEntities?: boolean;
+			/** A module button; without it the module opens its first domain through `onDomainSelect`. */
+			onModuleSelect?: (name: string, domains: readonly string[]) => void;
 			onDomainSelect?: (name: string) => void;
 			onClusterSelect?: (name: string) => void;
 			onJointSelect?: (name: string) => void;

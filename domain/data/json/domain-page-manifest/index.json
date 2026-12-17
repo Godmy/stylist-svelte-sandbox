@@ -1874,7 +1874,7 @@
           "samo-extension-walkthrough": "DEFINED_REACTIVE_STORY_COMPONENT",
           "samo-guide-hero": "DEFINED_STORY_COMPONENT",
           "samo-local-dev": "DEFINED_REACTIVE_STORY_COMPONENT",
-          "samo-mcp": "DEFINED_STORY_COMPONENT",
+          "samo-mcp": "DEFINED_REACTIVE_STORY_COMPONENT",
           "samo-morphology-box": "DEFINED_REACTIVE_STORY_COMPONENT",
           "samo-nested-methods": "DEFINED_REACTIVE_STORY_COMPONENT",
           "samo-overview": "DEFINED_REACTIVE_STORY_COMPONENT",
@@ -1951,6 +1951,9 @@
       "function": {
         "capture": {
           "element-image": "INDEXED_FUNCTION"
+        },
+        "check": {
+          "loopback-host": "INDEXED_FUNCTION"
         },
         "clone": {
           "styled-element": "INDEXED_FUNCTION"
@@ -2076,6 +2079,7 @@
           "content-area": "FUNCTION_TEST",
           "element-image": "FUNCTION_TEST",
           "family-icon": "FUNCTION_TEST",
+          "loopback-host": "FUNCTION_TEST",
           "module-group": "FUNCTION_TEST",
           "preview-skin": "FUNCTION_TEST",
           "story-controls": "FUNCTION_TEST",

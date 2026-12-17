@@ -21,6 +21,8 @@ export interface RecipeDomainExplorer extends ComputeIntersectAll<
 				entityPath: string;
 				files: { name: string; path: string }[];
 			}) => void;
+			/** Component mode: no cluster and joint panels; component joints are listed from page to atom. */
+			componentMode?: boolean;
 			storyDevice?: DeviceFrameViewport;
 			storyWidth?: number | null;
 			fullscreen?: boolean;

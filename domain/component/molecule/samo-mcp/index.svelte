@@ -1,12 +1,14 @@
 <script lang="ts">
 	import BaseIcon from '$stylist/svg/component/atom/icon/index.svelte';
 	import type { RecipeSamoMcp } from '$stylist/domain/interface/recipe/samo-mcp';
+	import stateSamoMcp from '$stylist/domain/component/molecule/samo-mcp/state.svelte';
 
-	let {
-		title = 'The library, in your assistant’s context.',
-		endpoint = 'https://stylist-svelte.online/mcp',
-		class: className = ''
-	}: RecipeSamoMcp = $props();
+	let props: RecipeSamoMcp = $props();
+	const title = $derived(props.title ?? 'The library, in your assistant’s context.');
+	const endpoint = $derived(props.endpoint ?? 'https://stylist-svelte.online/mcp');
+	const localEndpoint = $derived(props.localEndpoint ?? 'http://localhost:5183/mcp');
+	const className = $derived(props.class ?? '');
+	const state = stateSamoMcp(() => props);
 </script>
 
 <section class={`samo-mcp ${className}`} aria-label="Use MCP">
@@ -49,7 +51,9 @@
 				</div>
 			</dl>
 			<p class="mcp-local">
-				Working with a local checkout? Use <code>http://localhost:5183/mcp</code>.
+				Working with a local checkout? Run <code>yarn dev</code> and use
+				<code>{localEndpoint}</code>: it adds the full workspace catalog and the coordinator of
+				agent work.
 			</p>
 		</div>
 	</div>
@@ -109,6 +113,69 @@
 			</p>
 		</div>
 	</div>
+	{#if state.local}
+		<div class="mcp-tools mcp-workspace" aria-label="Local workspace MCP">
+			<div class="mcp-tools-heading">
+				<span class="mcp-step-label">Local dev server</span>
+				<h3>This site is also the coordinator</h3>
+				<p>
+					On <code>yarn dev</code>, <code>{localEndpoint}</code> serves the full workspace catalog,
+					private modules included, and coordinates agent work: tasks, original requests, leases
+					on library parts and messages, stored in <code>.local/coordination.sqlite</code>. It
+					answers only loopback requests and never exists on the public site. Projects outside the
+					workspace register once and lease paths under their own root.
+				</p>
+				<p>
+					Connect agents once, for every folder: Claude Code
+					<code>claude mcp add --transport http --scope user stylist-workspace {localEndpoint}</code>;
+					Codex: a <code>[mcp_servers.stylist-workspace]</code> table with
+					<code>url = "{localEndpoint}"</code> in <code>~/.codex/config.toml</code>.
+				</p>
+			</div>
+			<dl class="mcp-tool-list">
+				<div>
+					<dt>coordinator_status</dt>
+					<dd>Who coordinates, open works and registered projects. Call it first.</dd>
+				</div>
+				<div>
+					<dt>coordinator_begin</dt>
+					<dd>
+						Before the first change: records the user’s exact request as a task, leases the paths
+						you will edit and keeps the session alive.
+					</dd>
+				</div>
+				<div>
+					<dt>coordinator_check</dt>
+					<dd>After an interruption: are the leases still held, did the task change elsewhere.</dd>
+				</div>
+				<div>
+					<dt>coordinator_extend</dt>
+					<dd>More paths for the same work, without moving the task.</dd>
+				</div>
+				<div>
+					<dt>coordinator_finish</dt>
+					<dd>Outcome, changed paths and checks actually run; closed, acceptance or deferred.</dd>
+				</div>
+				<div>
+					<dt>coordinator_tasks · coordinator_task</dt>
+					<dd>Open tasks and one task with its original request and history.</dd>
+				</div>
+				<div>
+					<dt>coordinator_sessions</dt>
+					<dd>Live sessions and leases: who holds what when begin answers 409.</dd>
+				</div>
+				<div>
+					<dt>coordinator_message · coordinator_inbox</dt>
+					<dd>Messages between sessions of a project.</dd>
+				</div>
+				<div>
+					<dt>coordinator_register_project</dt>
+					<dd>Coordinate a project outside the workspace by its id and absolute root.</dd>
+				</div>
+			</dl>
+		</div>
+	{/if}
+
 	<p class="mcp-note">
 		MCP describes the catalog shipped with this website. Check candidate imports against your
 		installed npm version. Stories are examples; TypeScript props are not fully evaluated, and
@@ -255,6 +322,13 @@
 		margin: 0.4rem 0 0;
 		line-height: 1.6;
 		color: var(--color-text-secondary);
+	}
+	.mcp-workspace {
+		border-color: color-mix(in srgb, var(--mcp-accent) 45%, var(--color-border-primary));
+	}
+	.mcp-workspace code {
+		overflow-wrap: anywhere;
+		font-size: 0.875rem;
 	}
 	.mcp-workflow {
 		display: grid;
