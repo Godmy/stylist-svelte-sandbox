@@ -2327,7 +2327,8 @@
         "render": {
           "localization": "FUNCTION_TEST",
           "schema-gravity-controls": "FUNCTION_TEST",
-          "schema-view-navigation": "FUNCTION_TEST"
+          "schema-view-navigation": "FUNCTION_TEST",
+          "stylist-schema-source": "FUNCTION_TEST"
         },
         "unit": {
           "schema-dependency-routes": "FUNCTION_TEST",
@@ -3405,6 +3406,11 @@
           "aspect-ratio": "INDEXED_CONST",
           "cursor": "INDEXED_CONST"
         },
+        "record": {
+          "hero-banner-message": "INDEXED_CONST",
+          "nav-bar-message": "INDEXED_CONST",
+          "site-navigation-drawer-message": "INDEXED_CONST"
+        },
         "value": {
           "sidebar-collapsed-width": "INDEXED_CONST"
         }
@@ -3650,7 +3656,8 @@
         "resolve": {
           "localized-text": "INDEXED_FUNCTION",
           "message": "INDEXED_FUNCTION",
-          "text-direction": "INDEXED_FUNCTION"
+          "text-direction": "INDEXED_FUNCTION",
+          "translation-pack": "INDEXED_FUNCTION"
         },
         "transform": {
           "format-date": "INDEXED_FUNCTION",
@@ -3682,6 +3689,7 @@
       },
       "test": {
         "render": {
+          "design-system": "FUNCTION_TEST",
           "locale-provider": "FUNCTION_TEST",
           "localized-components": "INDEXED_RENDER_TEST_HARNESS"
         },
@@ -3694,6 +3702,7 @@
           "message": "FUNCTION_TEST",
           "message-catalog": "FUNCTION_TEST",
           "style-layer": "FUNCTION_TEST",
+          "translation-pack": "FUNCTION_TEST",
           "translation-seed": "FUNCTION_TEST"
         }
       },
@@ -3712,7 +3721,8 @@
           "message-catalog": "INDEXED_TYPE",
           "plural-message": "INDEXED_TYPE",
           "translatable-text": "INDEXED_TYPE",
-          "translation-locale": "INDEXED_TYPE"
+          "translation-locale": "INDEXED_TYPE",
+          "translation-tables": "INDEXED_TYPE"
         }
       }
     },
@@ -4864,10 +4874,22 @@
           "domain-builder": "INDEXED_CLASS",
           "domain-content-backlog": "INDEXED_CLASS",
           "file": "INDEXED_CLASS",
+          "planning-schema": "INDEXED_CLASS",
           "transcription": "INDEXED_CLASS"
+        },
+        "repository": {
+          "planning-estimation": "INDEXED_CLASS",
+          "planning-okr": "INDEXED_CLASS",
+          "planning-pattern": "INDEXED_CLASS",
+          "planning-plan": "INDEXED_CLASS",
+          "planning-skalar": "INDEXED_CLASS",
+          "planning-sputnik": "INDEXED_CLASS"
         }
       },
       "const": {
+        "object": {
+          "planning-demo-seed": "INDEXED_CONST"
+        },
         "value": {
           "backlog-default-json-path": "INDEXED_CONST",
           "backlog-history-directory-path": "INDEXED_CONST",
@@ -4876,7 +4898,8 @@
           "content-preview-max-file-size": "INDEXED_CONST",
           "error-log-file": "INDEXED_CONST",
           "issues-jsonl-path": "INDEXED_CONST",
-          "lib-directory-path": "INDEXED_CONST"
+          "lib-directory-path": "INDEXED_CONST",
+          "planning-schema-sql": "INDEXED_CONST"
         }
       },
       "data": {
@@ -4885,9 +4908,17 @@
           "function/script": "INDEX_JSON"
         }
       },
+      "test": {
+        "unit": {
+          "planning-repository": "FUNCTION_TEST"
+        }
+      },
       "type": {
         "object": {
-          "error-log": "INDEXED_TYPE"
+          "error-log": "INDEXED_TYPE",
+          "planning-estimation-question": "INDEXED_TYPE",
+          "planning-skalar-fields": "INDEXED_TYPE",
+          "planning-sql-row": "INDEXED_TYPE"
         },
         "struct": {
           "backlog-document": "INDEXED_TYPE",
@@ -4971,9 +5002,11 @@
           "svg-short-demo": "INDEXED_CONST"
         },
         "record": {
+          "flag-message": "INDEXED_CONST",
           "flag-registry": "INDEXED_CONST",
           "icon-registry": "INDEXED_CONST",
-          "icon-size": "INDEXED_CONST"
+          "icon-size": "INDEXED_CONST",
+          "svg-shorts-message": "INDEXED_CONST"
         }
       },
       "data": {
@@ -5073,6 +5106,7 @@
           "binoculars": "INDEX_SVG",
           "blender": "INDEX_SVG",
           "blockquote": "INDEX_SVG",
+          "blog": "INDEX_SVG",
           "blog-article": "INDEX_SVG",
           "blur": "INDEX_SVG",
           "boat": "INDEX_SVG",
@@ -5527,6 +5561,7 @@
           "number-input": "INDEX_SVG",
           "object": "INDEX_SVG",
           "object-registry": "INDEX_SVG",
+          "okr": "INDEX_SVG",
           "ontology-edge-component": "INDEX_SVG",
           "ontology-node-component": "INDEX_SVG",
           "opacity": "INDEX_SVG",
@@ -5551,6 +5586,7 @@
           "paragraph": "INDEX_SVG",
           "passport": "INDEX_SVG",
           "paste": "INDEX_SVG",
+          "pattern": "INDEX_SVG",
           "pause": "INDEX_SVG",
           "pavilion": "INDEX_SVG",
           "paw": "INDEX_SVG",
@@ -5564,6 +5600,7 @@
           "picture-toolbar": "INDEX_SVG",
           "placeholder": "INDEX_SVG",
           "placeholders": "INDEX_SVG",
+          "planning": "INDEX_SVG",
           "play": "INDEX_SVG",
           "playground": "INDEX_SVG",
           "playground-ai-assistant": "INDEX_SVG",
@@ -5681,6 +5718,7 @@
           "shopping-basket": "INDEX_SVG",
           "side-by-side-layout": "INDEX_SVG",
           "sidebar": "INDEX_SVG",
+          "skalar": "INDEX_SVG",
           "skeletons": "INDEX_SVG",
           "slack": "INDEX_SVG",
           "slider": "INDEX_SVG",
@@ -5703,6 +5741,7 @@
           "spinner": "INDEX_SVG",
           "split-layout": "INDEX_SVG",
           "sprout": "INDEX_SVG",
+          "sputnik": "INDEX_SVG",
           "square": "INDEX_SVG",
           "stack": "INDEX_SVG",
           "stacked-layout": "INDEX_SVG",
@@ -6130,13 +6169,18 @@
           "scheme-spanish": "INDEXED_CONST",
           "scheme-sunset": "INDEXED_CONST",
           "scheme-weoracle": "INDEXED_CONST",
+          "story-message": "INDEXED_CONST",
           "theme-layout": "INDEXED_CONST",
           "theme-mode-dark": "INDEXED_CONST",
           "theme-mode-default": "INDEXED_CONST",
           "theme-mode-light": "INDEXED_CONST",
+          "theme-mode-toggle-message": "INDEXED_CONST",
+          "theme-palette-message": "INDEXED_CONST",
           "theme-scheme": "INDEXED_CONST",
           "theme-schemes": "INDEXED_CONST",
-          "theme-storage-contract": "INDEXED_CONST"
+          "theme-settings-message": "INDEXED_CONST",
+          "theme-storage-contract": "INDEXED_CONST",
+          "theme-switcher-message": "INDEXED_CONST"
         },
         "value": {
           "story-viewport-context": "INDEXED_CONST",
@@ -6377,7 +6421,8 @@
           "build-catalog-tree": "INDEXED_FUNCTION",
           "filter-catalog-tree": "INDEXED_FUNCTION",
           "pretty-json": "INDEXED_FUNCTION",
-          "tree-keydown": "INDEXED_FUNCTION"
+          "tree-keydown": "INDEXED_FUNCTION",
+          "tree-text": "INDEXED_FUNCTION"
         },
         "state": {
           "tree": "REACTIVE_BARREL",
@@ -6413,6 +6458,9 @@
         },
         "script": {
           "catalog-tree": "FUNCTION_TEST"
+        },
+        "unit": {
+          "tree-text": "FUNCTION_TEST"
         }
       },
       "type": {
