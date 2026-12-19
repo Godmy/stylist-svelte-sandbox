@@ -1,7 +1,7 @@
 import { tick, type Component } from 'svelte';
 import type { ContractStory } from '$stylist/html/interface/contract/story';
 import type { RecipeStoryRunner } from '$stylist/domain/interface/recipe/story-runner';
-import { unique } from '$stylist/theme/function/script/collection/unique';
+import { unique } from '$stylist/theme/function/collection/unique';
 
 type StoryModule = {
 	default: unknown;

@@ -1,5 +1,5 @@
 import type { RecipeTokenSettings } from '$stylist/token/interface/recipe/token-settings';
-import { unique } from '$stylist/theme/function/script/collection/unique';
+import { unique } from '$stylist/theme/function/collection/unique';
 
 export function createTokenSettingsState(
 	getProps: () => Required<Pick<RecipeTokenSettings, 'settings'>>

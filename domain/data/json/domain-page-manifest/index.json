@@ -621,6 +621,12 @@
       }
     },
     "calendar": {
+      "class": {
+        "format": {
+          "calendar": "INDEXED_CLASS",
+          "date": "INDEXED_CLASS"
+        }
+      },
       "component": {
         "atom": {
           "calendar-day": "DEFINED_RENDERED_STORY_COMPONENT",
@@ -658,14 +664,23 @@
         }
       },
       "function": {
+        "datetime": {
+          "add-days": "INDEXED_FUNCTION",
+          "add-minutes": "INDEXED_FUNCTION",
+          "add-years": "INDEXED_FUNCTION",
+          "create-date": "INDEXED_FUNCTION",
+          "from-input-date-time": "INDEXED_FUNCTION",
+          "now": "INDEXED_FUNCTION",
+          "to-date": "INDEXED_FUNCTION",
+          "view-range-of": "INDEXED_FUNCTION",
+          "with-time": "INDEXED_FUNCTION"
+        },
+        "generate": {
+          "calendar-days": "INDEXED_FUNCTION",
+          "calendar-grid": "INDEXED_FUNCTION"
+        },
         "resolve": {
           "timetable-cell": "INDEXED_FUNCTION"
-        },
-        "script": {
-          "calendar-utils": "INDEXED_FUNCTION",
-          "date": "INDEX_BARREL",
-          "date-format": "INDEXED_FUNCTION",
-          "generate-calendar-days": "INDEXED_FUNCTION"
         }
       },
       "interface": {
@@ -704,6 +719,7 @@
           "month-range-picker": "FUNCTION_TEST"
         },
         "unit": {
+          "calendar-format": "FUNCTION_TEST",
           "timetable-cell": "FUNCTION_TEST"
         }
       },
@@ -1011,7 +1027,7 @@
           "chart-legend-item": "INDEXED_INTERFACE",
           "chart-point": "INDEXED_INTERFACE",
           "chart-series": "INDEXED_INTERFACE",
-          "heatmap": "INDEX_BARREL",
+          "heatmap-cell": "INDEXED_INTERFACE",
           "information-pie-chart-segment": "INDEXED_INTERFACE",
           "line-chart": "INDEXED_INTERFACE",
           "line-chart-data": "INDEXED_INTERFACE",
@@ -1403,7 +1419,7 @@
           "toggle-group-item-state-props": "INDEXED_TYPE"
         },
         "struct": {
-          "zoom": "INDEX_BARREL",
+          "zoom": "INDEXED_TYPE",
           "zoom-step": "INDEXED_TYPE"
         }
       }
@@ -1578,12 +1594,22 @@
           "html-supplement": "INDEXED_CONST"
         },
         "record": {
-          "colors-scales": "INDEX_BARREL",
           "elevation": "INDEXED_CONST",
           "html-requirement": "INDEXED_CONST",
           "spacing": "INDEXED_CONST",
           "token-alias": "INDEXED_CONST",
           "transition": "INDEXED_CONST"
+        },
+        "scale": {
+          "color-amber": "INDEXED_CONST",
+          "color-blue": "INDEXED_CONST",
+          "color-gray": "INDEXED_CONST",
+          "color-green": "INDEXED_CONST",
+          "color-neutral": "INDEXED_CONST",
+          "color-orange": "INDEXED_CONST",
+          "color-red": "INDEXED_CONST",
+          "color-slate": "INDEXED_CONST",
+          "color-teal": "INDEXED_CONST"
         },
         "value": {
           "font-family-math": "INDEXED_CONST"
@@ -2649,7 +2675,7 @@
           "graph-node": "INDEXED_INTERFACE",
           "graph-position-3d": "INDEXED_INTERFACE",
           "graph-scene-node": "INDEXED_INTERFACE",
-          "scene": "INDEX_BARREL",
+          "scene-architecture": "INDEXED_INTERFACE",
           "scene-atom": "INDEXED_INTERFACE",
           "scene-atom-geometry": "INDEXED_INTERFACE",
           "scene-atom-metadata": "INDEXED_INTERFACE",
@@ -6120,13 +6146,30 @@
         }
       },
       "function": {
+        "collection": {
+          "group-by": "INDEXED_FUNCTION",
+          "index-by": "INDEXED_FUNCTION",
+          "to-map": "INDEXED_FUNCTION",
+          "to-set": "INDEXED_FUNCTION",
+          "toggle-in-set": "INDEXED_FUNCTION",
+          "unique": "INDEXED_FUNCTION",
+          "with-map-entry": "INDEXED_FUNCTION"
+        },
+        "css": {
+          "apply-theme-to-dom": "INDEXED_FUNCTION",
+          "resolve-theme-mode": "INDEXED_FUNCTION",
+          "supports-theme-mode": "INDEXED_FUNCTION"
+        },
+        "dom": {
+          "apply-theme-mode": "INDEXED_FUNCTION",
+          "apply-theme-mode-and-scheme": "INDEXED_FUNCTION",
+          "resolve-theme-scheme": "INDEXED_FUNCTION",
+          "toggle-theme-mode": "INDEXED_FUNCTION"
+        },
         "resolve": {
           "aria-label": "INDEXED_FUNCTION"
         },
         "script": {
-          "collection": "INDEX_BARREL",
-          "css": "INDEX_BARREL",
-          "dom": "INDEX_BARREL",
           "format-label": "INDEXED_FUNCTION",
           "get-surface-style": "INDEXED_FUNCTION",
           "get-swatch-style": "INDEXED_FUNCTION",

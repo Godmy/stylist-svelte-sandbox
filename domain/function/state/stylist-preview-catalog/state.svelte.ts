@@ -3,9 +3,9 @@ import type { TypeDomainTreeInput } from '$stylist/domain/type/alias/domain-tree
 import type { StylistPreviewSortBy } from '$stylist/domain/type/alias/stylist-preview-sort-by';
 import type { StylistPreviewViewMode } from '$stylist/domain/type/alias/stylist-preview-view-mode';
 import type { StylistPreviewStory } from '$stylist/domain/type/object/stylist-preview-story';
-import { toSet } from '$stylist/theme/function/script/collection/to-set';
-import { toggleInSet } from '$stylist/theme/function/script/collection/toggle-in-set';
-import { unique } from '$stylist/theme/function/script/collection/unique';
+import { toSet } from '$stylist/theme/function/collection/to-set';
+import { toggleInSet } from '$stylist/theme/function/collection/toggle-in-set';
+import { unique } from '$stylist/theme/function/collection/unique';
 
 /** Catalog controls and component stories derived from the current workspace manifest. */
 export function createStylistPreviewCatalogState(getTree: () => TypeDomainTreeInput) {

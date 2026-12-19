@@ -1,8 +1,8 @@
 import { onMount, untrack } from 'svelte';
 
 import type { RecipeDomainBuilder } from '$stylist/token/interface/recipe/domain-builder';
-import { toMap } from '$stylist/theme/function/script/collection/to-map';
-import { toSet } from '$stylist/theme/function/script/collection/to-set';
+import { toMap } from '$stylist/theme/function/collection/to-map';
+import { toSet } from '$stylist/theme/function/collection/to-set';
 /** Reactive behavior of domain-builder; props are read lazily when needed. */
 export function createDomainBuilderComponentState(
 	getProps: () => Pick<RecipeDomainBuilder, 'tree' | 'descriptors'> & {

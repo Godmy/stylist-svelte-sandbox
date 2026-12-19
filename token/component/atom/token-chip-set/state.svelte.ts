@@ -1,5 +1,5 @@
 import type { RecipeTokenChipSet } from '$stylist/token/interface/recipe/token-chip-set';
-import { unique } from '$stylist/theme/function/script/collection/unique';
+import { unique } from '$stylist/theme/function/collection/unique';
 
 export function createTokenChipSetState(getProps: () => RecipeTokenChipSet) {
 	const props = $derived(getProps());

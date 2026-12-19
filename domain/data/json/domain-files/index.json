@@ -689,7 +689,7 @@
     },
     {
       "name": "calendar",
-      "fileCount": 156,
+      "fileCount": 160,
       "components": {
         "atoms": 2,
         "molecules": 7,
@@ -698,6 +698,17 @@
         "pages": 0
       },
       "clusters": [
+        {
+          "name": "class",
+          "fileCount": 4,
+          "joints": [
+            {
+              "name": "format",
+              "entityCount": 2,
+              "fileCount": 3
+            }
+          ]
+        },
         {
           "name": "component",
           "fileCount": 90,
@@ -732,17 +743,22 @@
         },
         {
           "name": "function",
-          "fileCount": 17,
+          "fileCount": 16,
           "joints": [
+            {
+              "name": "datetime",
+              "entityCount": 9,
+              "fileCount": 10
+            },
+            {
+              "name": "generate",
+              "entityCount": 2,
+              "fileCount": 3
+            },
             {
               "name": "resolve",
               "entityCount": 1,
               "fileCount": 2
-            },
-            {
-              "name": "script",
-              "entityCount": 4,
-              "fileCount": 14
             }
           ]
         },
@@ -769,7 +785,7 @@
         },
         {
           "name": "test",
-          "fileCount": 2,
+          "fileCount": 3,
           "joints": [
             {
               "name": "render",
@@ -778,8 +794,8 @@
             },
             {
               "name": "unit",
-              "entityCount": 1,
-              "fileCount": 1
+              "entityCount": 2,
+              "fileCount": 2
             }
           ]
         },
@@ -938,7 +954,7 @@
     },
     {
       "name": "chart",
-      "fileCount": 245,
+      "fileCount": 244,
       "components": {
         "atoms": 7,
         "molecules": 9,
@@ -1018,7 +1034,7 @@
         },
         {
           "name": "interface",
-          "fileCount": 57,
+          "fileCount": 56,
           "joints": [
             {
               "name": "behavior",
@@ -1033,7 +1049,7 @@
             {
               "name": "slot",
               "entityCount": 14,
-              "fileCount": 16
+              "fileCount": 15
             }
           ]
         },
@@ -1385,7 +1401,7 @@
     },
     {
       "name": "control",
-      "fileCount": 159,
+      "fileCount": 158,
       "components": {
         "atoms": 12,
         "molecules": 6,
@@ -1470,7 +1486,7 @@
         },
         {
           "name": "type",
-          "fileCount": 11,
+          "fileCount": 10,
           "joints": [
             {
               "name": "alias",
@@ -1480,7 +1496,7 @@
             {
               "name": "struct",
               "entityCount": 2,
-              "fileCount": 4
+              "fileCount": 3
             }
           ]
         }
@@ -1571,7 +1587,7 @@
     },
     {
       "name": "design-token",
-      "fileCount": 86,
+      "fileCount": 87,
       "components": {
         "atoms": 0,
         "molecules": 0,
@@ -1601,8 +1617,13 @@
             },
             {
               "name": "record",
-              "entityCount": 6,
-              "fileCount": 16
+              "entityCount": 5,
+              "fileCount": 6
+            },
+            {
+              "name": "scale",
+              "entityCount": 9,
+              "fileCount": 10
             },
             {
               "name": "value",
@@ -2581,7 +2602,7 @@
     },
     {
       "name": "graph",
-      "fileCount": 159,
+      "fileCount": 158,
       "components": {
         "atoms": 5,
         "molecules": 7,
@@ -2661,7 +2682,7 @@
         },
         {
           "name": "interface",
-          "fileCount": 46,
+          "fileCount": 45,
           "joints": [
             {
               "name": "recipe",
@@ -2671,7 +2692,7 @@
             {
               "name": "slot",
               "entityCount": 27,
-              "fileCount": 29
+              "fileCount": 28
             }
           ]
         },
@@ -5317,14 +5338,29 @@
           "fileCount": 26,
           "joints": [
             {
+              "name": "collection",
+              "entityCount": 7,
+              "fileCount": 8
+            },
+            {
+              "name": "css",
+              "entityCount": 3,
+              "fileCount": 4
+            },
+            {
+              "name": "dom",
+              "entityCount": 4,
+              "fileCount": 5
+            },
+            {
               "name": "resolve",
               "entityCount": 1,
               "fileCount": 2
             },
             {
               "name": "script",
-              "entityCount": 8,
-              "fileCount": 23
+              "entityCount": 5,
+              "fileCount": 6
             }
           ]
         },

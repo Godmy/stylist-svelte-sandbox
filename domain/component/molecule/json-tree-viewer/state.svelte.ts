@@ -1,6 +1,6 @@
 import type { RecipeJsonTreeViewer } from '$stylist/domain/interface/recipe/json-tree-viewer';
-import { toSet } from '$stylist/theme/function/script/collection/to-set';
-import { toggleInSet } from '$stylist/theme/function/script/collection/toggle-in-set';
+import { toSet } from '$stylist/theme/function/collection/to-set';
+import { toggleInSet } from '$stylist/theme/function/collection/toggle-in-set';
 /** Reactive behavior of json-tree-viewer; props are read lazily when needed. */
 export function createJsonTreeViewerComponentState(
 	getProps: () => Pick<RecipeJsonTreeViewer, 'content'> & {

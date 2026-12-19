@@ -3,8 +3,8 @@ import { ClassNamesManager } from '$stylist/layout/class/manager/class-names';
 import type { RecipeMockDataSelector } from '$stylist/development/interface/recipe/mock-data-selector';
 import type { SlotMockDataSelectorSelection } from '$stylist/development/interface/slot/mock-data-selector-selection';
 import type { TokenIconName } from '$stylist/svg/type/alias/icon-name';
-import { unique } from '$stylist/theme/function/script/collection/unique';
-import { toDate } from '$stylist/calendar/function/script/date/to-date';
+import { unique } from '$stylist/theme/function/collection/unique';
+import { toDate } from '$stylist/calendar/function/datetime/to-date';
 
 export function createMockDataSelectorState(getProps: () => RecipeMockDataSelector) {
 	const props = $derived(getProps());
