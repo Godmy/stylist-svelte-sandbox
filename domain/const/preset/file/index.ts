@@ -176,6 +176,7 @@ export const PRESET_FILE = {
 			'architecture.svg',
 			'auth.svg',
 			'blender.svg',
+			'blog.svg',
 			'booking.svg',
 			'business.svg',
 			'content-factory.svg',

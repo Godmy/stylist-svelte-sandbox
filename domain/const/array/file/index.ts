@@ -23,6 +23,7 @@ export const ARRAY_FILE = [
 	'base.frag',
 	'base.vert',
 	'blender.svg',
+	'blog.svg',
 	'booking.svg',
 	'business.svg',
 	'changelog.md',
