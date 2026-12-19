@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Fullscreen hides the panel behind a bookmark tab on the right edge; it opens as a drawer.
+	// Story controls open as a drawer from the right-edge tab in either preview mode.
 	import type { Component } from 'svelte';
 	import MarkdownRenderer from '$stylist/domain/component/organism/markdown-renderer/index.svelte';
 	import JsonTreeViewer from '$stylist/domain/component/molecule/json-tree-viewer/index.svelte';
@@ -62,11 +62,8 @@
 	{/snippet}
 
 	{#if previewMode === 'story' && storyPreviewLoading}
-		<!-- The panel column is reserved while the story module loads: the layout does not jump. -->
-		{@const reservePanel = !!storyPath?.endsWith('.story.ts') && !fullscreen}
-		<div class="story-preview-shell" class:story-preview-shell--controls={reservePanel}>
+		<div class="story-preview-shell">
 			<div class="story-frame-scroll">{@render storyLoading()}</div>
-			{#if reservePanel}<div class="story-panel" aria-hidden="true"></div>{/if}
 		</div>
 	{:else if previewMode === 'story' && storyPreviewError}
 		<div class="story-preview-shell">
@@ -104,10 +101,7 @@
 				</svg>
 			</button>
 		{/snippet}
-		<div
-			class="story-preview-shell"
-			class:story-preview-shell--controls={state.story && !fullscreen}
-		>
+		<div class="story-preview-shell">
 			{#if storyPath}
 				<div class="story-frame-scroll" bind:this={state.frameHost}>
 					{#if !state.frameReady}
@@ -126,7 +120,7 @@
 						style:transform={`translateX(-50%) scale(${state.frameScale})`}
 					></iframe>
 				</div>
-				{#if state.story && fullscreen}
+				{#if state.story}
 					<button
 						type="button"
 						class="story-panel-tab"
@@ -155,12 +149,11 @@
 					</button>
 				{/if}
 				{#if state.story}
-					<!-- Kept mounted in fullscreen (only hidden): control values survive the drawer. -->
+					<!-- Kept mounted (only hidden): control values survive the drawer. -->
 					<aside
 						id={panelId}
-						class="story-panel"
-						class:story-panel--drawer={fullscreen}
-						hidden={fullscreen && !state.panelOpen}
+						class="story-panel story-panel--drawer"
+						hidden={!state.panelOpen}
 						aria-label="Story controls"
 					>
 						<header class="story-panel__header">
@@ -333,13 +326,6 @@
 		height: 100%;
 		background: var(--color-background-primary);
 	}
-	/* Preview on the left, the story panel (title, screenshot, controls) on the right. */
-	.story-preview-shell--controls {
-		display: grid;
-		grid-template-columns: minmax(0, 1fr) minmax(18rem, 24rem);
-		gap: 1rem;
-	}
-
 	.story-panel {
 		display: flex;
 		flex-direction: column;
@@ -355,11 +341,10 @@
 		display: none;
 	}
 
-	/* Fullscreen: the panel is a drawer over the preview, opened from the bookmark tab. */
-	/* Starts below the fixed viewport toolbar so the title and screenshot stay reachable. */
+	/* The panel overlays the preview in both modes, opened from the bookmark tab. */
 	.story-panel--drawer {
 		position: absolute;
-		top: 5.5rem;
+		top: 1rem;
 		right: 0;
 		bottom: 1rem;
 		z-index: 2;
@@ -369,6 +354,11 @@
 		border-right: 0;
 		border-radius: 14px 0 0 14px;
 		box-shadow: -16px 0 38px rgba(15, 23, 42, 0.16);
+	}
+
+	/* Start below the fixed fullscreen toolbar so the header stays reachable. */
+	.fullscreen .story-panel--drawer {
+		top: 5.5rem;
 	}
 
 	.story-panel__header {
@@ -460,7 +450,7 @@
 		box-shadow: 0 8px 22px rgba(15, 23, 42, 0.14);
 	}
 
-	/* The bookmark: a small tab glued to the right edge of the fullscreen preview. */
+	/* The bookmark: a small tab glued to the right edge of the preview. */
 	.story-panel-tab {
 		position: absolute;
 		top: 50%;
@@ -476,20 +466,6 @@
 
 	.story-panel-tab--open {
 		right: min(24rem, calc(100% - 3rem));
-	}
-
-	@media (max-width: 760px) {
-		.story-preview-shell--controls {
-			grid-template-columns: 1fr;
-			grid-template-rows: minmax(0, 1fr) auto;
-		}
-
-		.story-preview-shell--controls .story-panel {
-			max-height: 45vh;
-			margin: 0 -1rem -1rem;
-			border-top: 1px solid var(--color-border-primary);
-			border-left: 0;
-		}
 	}
 
 	.story-frame-scroll iframe {

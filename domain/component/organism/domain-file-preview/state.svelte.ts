@@ -93,9 +93,6 @@ export function createDomainFilePreviewComponentState(
 			.join(' / ')
 	);
 	let panelOpen = $state(false);
-	$effect(() => {
-		if (!props['fullscreen']) panelOpen = false;
-	});
 	let capturing = $state(false);
 	let captureError = $state('');
 	/** One click: the painted component (not the whole frame) is saved as `<family>.png`. */
